@@ -13,6 +13,8 @@ interface MessageSenderProps {
   initialValue?: string;
   /** Shown at the right end of the composer's footer. */
   footerEnd?: ReactNode;
+  foldable?: boolean;
+  openFor?: string;
 }
 
 export function MessageSender({
@@ -21,6 +23,8 @@ export function MessageSender({
   placeholder = "무슨 일이 일어나고 있나요?",
   initialValue = "",
   footerEnd,
+  foldable,
+  openFor,
 }: MessageSenderProps) {
   const { currentProfile } = useAuth();
   const { currentInstance, isOwner, isModerator } = useCurrentInstance();
@@ -131,6 +135,8 @@ export function MessageSender({
       canBeAnnouncement={canBeAnnouncement}
       canSchedule={canSchedule}
       footerEnd={footerEnd}
+      foldable={foldable}
+      openFor={openFor}
       schedulingConfig={{
         minDate: new Date(),
         maxDate: communityEndsAt,

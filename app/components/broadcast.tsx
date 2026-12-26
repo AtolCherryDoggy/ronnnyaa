@@ -46,6 +46,15 @@ export function CameraFrame() {
       <i />
       <i />
       <i />
+      <OnAir />
+    </div>
+  );
+}
+
+/** LIVE and the time recorded: in the frame, or in the phone's header. */
+function OnAir() {
+  return (
+    <>
       <div className="camera-live">
         <b />
         LIVE
@@ -54,6 +63,17 @@ export function CameraFrame() {
         <em>REC</em>
         <Timecode />
       </div>
+    </>
+  );
+}
+
+/** The phone header's end: LIVE over the time, and the frame's top corners. */
+export function HeaderOnAir() {
+  return (
+    <div className="header-on-air" aria-hidden>
+      <i />
+      <i />
+      <OnAir />
     </div>
   );
 }

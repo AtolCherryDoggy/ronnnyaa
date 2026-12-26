@@ -1311,7 +1311,7 @@ h2 .profile-badge {
    the page: on phones LIVE and the scoreboard, elsewhere the scoreboard's
    strip of sky, lower where the camera's corners would meet the board. */
 :root {
-  --bar: 4.375rem;
+  --bar: 2.5rem;
   --ivory: #f4f1e6;
   --ivory-edge: #dcd6c4;
   --tile-back: #1f5a45;
@@ -1428,11 +1428,61 @@ h2 .profile-badge {
   letter-spacing: 0.08em;
   opacity: 0.85;
 }
-.live-strip {
-  position: relative;
-  z-index: 10;
-  height: 1.875rem;
+/* The phone's header: a black strip with LIVE at its end and the camera
+   frame's upper corners, which go with it when it slides away. */
+.phone-header {
   background: #0a0b0e;
+  --foreground: #efece4;
+  color: #efece4;
+}
+.phone-header button {
+  color: inherit;
+}
+.header-on-air {
+  flex: none;
+  color: #c4c2ba;
+}
+.header-on-air > i {
+  position: absolute;
+  top: 0.3125rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 0 solid #a3a19a;
+}
+.header-on-air > i:nth-child(1) {
+  left: 0.3125rem;
+  border-width: 1.5px 0 0 1.5px;
+}
+.header-on-air > i:nth-child(2) {
+  right: 0.3125rem;
+  border-width: 1.5px 1.5px 0 0;
+}
+.header-on-air > div {
+  position: static;
+  justify-content: flex-end;
+}
+.header-on-air .camera-live {
+  font-size: 0.75rem;
+}
+.header-on-air .camera-rec {
+  margin-top: 0.375rem;
+  font-size: 0.625rem;
+}
+.header-on-air .camera-rec em {
+  display: none;
+}
+@media (max-width: 767px) {
+  .camera > i:nth-child(-n + 2),
+  .camera > div {
+    display: none;
+  }
+  /* The composer folded to one line, over the timeline's tabs. */
+  .composer-folded > :not(.composer-fold, .composer-tabs-line) {
+    display: none;
+  }
+  .composer-folded .composer-hint {
+    visibility: hidden;
+  }
 }
 @media (min-width: 768px) {
   .camera {
@@ -1602,52 +1652,19 @@ h2 .profile-badge {
 .dark .tile {
   background: linear-gradient(#f3f0e4, var(--ivory) 60%);
 }
-/* Around an icon of the phone's bottom menu; the current page's is lifted
-   from the hand. */
-.tile-icon {
-  width: 1.5625rem;
-  height: 1.75rem;
-  margin: 0 2px 0.3125rem 0;
-  transition: transform 0.2s ease-out;
-}
-div:has(> .tile-icon) {
-  display: flex;
-}
-.tile-icon svg {
-  width: 1.0625rem;
-  height: 1.0625rem;
-}
-.hand a[aria-current="page"] .tile-icon {
-  --ink: #b3262b;
-}
-.dark .hand a[aria-current="page"] .tile-icon {
-  --ink: #1f5a45;
-}
-/* The phone's bottom menu: wider than the column of posts, on a dark strip
-   as LIVE's at the top, so no post shows around it. */
+/* The phone's bottom menu: a black strip, as the header's, whatever the
+   theme; the camera frame's lower corners are drawn over it. */
 .hand-bar {
-  padding: 0 0.5rem calc(env(safe-area-inset-bottom) + 0.5rem);
-  background: linear-gradient(transparent 0.5rem, #0a0b0e 0.5rem);
+  height: calc(4rem + env(safe-area-inset-bottom));
+  padding: 0 0.75rem env(safe-area-inset-bottom);
+  background: #0a0b0e;
+  color: #a3a19a;
 }
-.hand .tile-icon {
-  width: 2.125rem;
-  height: 2.5rem;
-  margin: 0 0 0.375rem;
+.hand-bar a[aria-current="page"] {
+  color: #fff;
 }
-.hand .tile-icon svg {
-  width: 1.3125rem;
-  height: 1.3125rem;
-}
-.hand a[aria-current="page"] .tile-icon {
-  transform: translateY(-0.5625rem);
-  box-shadow:
-    0 2px 0 var(--ivory-edge),
-    0 0.375rem 0 #b3262b;
-}
-.dark .hand a[aria-current="page"] .tile-icon {
-  box-shadow:
-    0 2px 0 var(--ivory-edge),
-    0 0.375rem 0 #3f8f6e;
+.hand-bar a[aria-current="page"] svg {
+  color: #ff5a52;
 }
 /* A tile's thickness under a button or a day. */
 button.tile-edge {
@@ -1661,11 +1678,6 @@ button.tile-edge {
   box-shadow:
     0 2px 0 var(--ivory-edge),
     0 4px 0 var(--tile-back);
-}
-@media (prefers-reduced-motion: reduce) {
-  .tile-icon {
-    transition: none;
-  }
 }
 
 /* A post tagged #작탁: a mahjong table, on green felt. */

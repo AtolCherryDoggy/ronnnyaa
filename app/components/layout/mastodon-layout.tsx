@@ -1,6 +1,6 @@
 import { type ReactNode, useRef } from "react";
 import { BackgroundPhoto } from "~/components/background-photo";
-import { CameraFrame, Scoreboard } from "~/components/broadcast";
+import { CameraFrame, HeaderOnAir, Scoreboard } from "~/components/broadcast";
 import { EventsRail } from "~/components/events-rail";
 import { OnboardingTour } from "~/components/onboarding-tour";
 import { usePageTransition } from "~/hooks/usePageTransition";
@@ -44,24 +44,24 @@ export function MastodonLayout({
         <>
           <CameraFrame />
 
-          {/* Phones: LIVE, the header (away while scrolling down) and the
+          {/* Phones: the header with LIVE (away while scrolling down) and the
               scoreboard, which stays */}
           <div className="sticky top-0 z-40 pointer-events-none md:hidden">
-            <div className="live-strip" />
             <header
-              className={`pointer-events-auto bg-card border-b border-[var(--frame)] px-4 h-14 flex items-center gap-3 transition-transform duration-300 ${headerHidden ? "-translate-y-full" : "translate-y-0"}`}
+              className={`phone-header relative pointer-events-auto px-[1.125rem] h-13 flex items-center gap-2 transition-transform duration-300 ${headerHidden ? "-translate-y-full" : "translate-y-0"}`}
             >
               <MobileNavDrawer
                 communityName={communityName}
                 unreadCount={unreadCount}
                 unreadMessageCount={unreadMessageCount}
               />
-              <h1 className="community-title font-display font-bold text-2xl tracking-tight truncate min-w-0">
+              <h1 className="community-title font-display text-xl truncate min-w-0 flex-1">
                 {communityName || "\u00A0"}
               </h1>
+              <HeaderOnAir />
             </header>
             <div
-              className={`relative z-10 pointer-events-auto transition-transform duration-300 ${headerHidden ? "-translate-y-14" : "translate-y-0"}`}
+              className={`relative z-10 pointer-events-auto transition-transform duration-300 ${headerHidden ? "-translate-y-13" : "translate-y-0"}`}
             >
               <Scoreboard />
             </div>

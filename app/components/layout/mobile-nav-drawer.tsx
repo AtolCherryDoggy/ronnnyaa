@@ -95,7 +95,15 @@ export function MobileNavDrawer({
               />
 
               {/* Compose Button */}
-              <Link to="/" onClick={() => setOpen(false)} className="mt-4">
+              <Link
+                to="/"
+                state={{ compose: true }}
+                onClick={() => {
+                  setOpen(false);
+                  window.scrollTo({ top: 0 });
+                }}
+                className="mt-4"
+              >
                 <Button className="w-full py-3 text-[0.9375rem]" size="lg">
                   <PenSquare className="h-5 w-5" />새 글
                 </Button>

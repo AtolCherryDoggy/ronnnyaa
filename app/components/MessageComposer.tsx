@@ -18,6 +18,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { flushSync } from "react-dom";
 import { Button } from "~/components/ui/button";
 import { Input } from "~/components/ui/input";
 import { Spinner } from "~/components/ui/spinner";
@@ -74,6 +75,10 @@ export interface MessageComposerProps {
   };
   /** Shown at the right end of the footer (the timeline's tabs). */
   footerEnd?: ReactNode;
+  /** On phones, one line until it is tapped, and again once it is empty. */
+  foldable?: boolean;
+  /** Opens it when this changes ("새 글" in the menu). */
+  openFor?: string;
 }
 
 export function MessageComposer({
@@ -93,6 +98,8 @@ export function MessageComposer({
   canSchedule = false,
   schedulingConfig,
   footerEnd,
+  foldable = false,
+  openFor,
 }: MessageComposerProps) {
   const { currentProfile } = useAuth();
 
@@ -189,6 +196,32 @@ export function MessageComposer({
   // Refs
   const fileInputRef = useRef<HTMLInputElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+
+  // Folded to one line on phones (app.css) while there is nothing in it.
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [isOpen, setIsOpen] = useState(!!openFor);
+  const isEmpty =
+    !message.trim() &&
+    images.length === 0 &&
+    !hasContentWarning &&
+    !isAnnouncement &&
+    !isScheduled;
+  const isFolded = foldable && !isOpen && isEmpty;
+  useEffect(() => {
+    if (openFor) setIsOpen(true);
+  }, [openFor]);
+  useEffect(() => {
+    if (!foldable || !isOpen || !isEmpty) return;
+    // Tapped elsewhere on the page; the help it opens lies over the page.
+    const onClick = ({ target }: MouseEvent) => {
+      if (!(target instanceof Element) || !target.isConnected) return;
+      if (rootRef.current?.contains(target)) return;
+      if (target.closest("[role=dialog], [data-slot=dialog-overlay]")) return;
+      setIsOpen(false);
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, [foldable, isOpen, isEmpty]);
 
   // Fetch profiles for mention autocomplete
   const fetchProfiles = useCallback(async (search: string) => {
@@ -453,6 +486,7 @@ export function MessageComposer({
         setHasContentWarning(false);
         setContentWarning("");
         setIsPreviewMode(false);
+        setIsOpen(false);
         if (fileInputRef.current) {
           fileInputRef.current.value = "";
         }
@@ -652,7 +686,29 @@ export function MessageComposer({
     ));
 
   return (
-    <div className="bg-card relative">
+    <div
+      ref={rootRef}
+      className={`bg-card relative ${isFolded ? "composer-folded" : ""}`}
+    >
+      {isFolded && currentProfile && (
+        <button
+          type="button"
+          onClick={() => {
+            // At once, so the phone's keyboard comes up with this tap.
+            flushSync(() => setIsOpen(true));
+            textareaRef.current?.focus();
+          }}
+          className="composer-fold flex w-full items-center gap-3 px-4 py-3 text-left md:hidden"
+        >
+          <ProfileAvatar
+            profilePictureUrl={currentProfile.profile_picture_url}
+            name={currentProfile.name}
+            username={currentProfile.username}
+            size="md"
+          />
+          <span className="text-muted-foreground">{placeholder}</span>
+        </button>
+      )}
       {/* Header with toggle buttons */}
       <div className="flex items-center justify-between px-4 py-3 border-b border-border bg-background">
         <div className="flex items-center gap-1 sm:gap-2">
@@ -1046,7 +1102,7 @@ export function MessageComposer({
       >
         <div className="flex items-center justify-between gap-2">
           <div
-            className={`flex flex-col sm:flex-row items-start sm:items-center gap-2 ${
+            className={`composer-hint flex flex-col sm:flex-row items-start sm:items-center gap-2 ${
               footerEnd ? "sm:gap-4" : "flex-1 justify-between sm:gap-0"
             }`}
           >

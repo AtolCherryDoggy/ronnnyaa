@@ -43,8 +43,8 @@ interface Step {
 const MENU_TARGETS = new Set([
   "profile-switcher",
   "balance",
-  "nav-uses",
-  "nav-events",
+  "nav-announcements",
+  "nav-boards",
   "nav-bookmarks",
   "nav-search",
   "nav-profiles",
@@ -144,14 +144,14 @@ const STEPS: Step[] = [
     body: "1:1로 대화하거나, 그룹 채팅을 할 수 있습니다.",
   },
   {
-    target: "nav-announcements",
-    title: "공지사항",
-    body: "운영진의 공지가 모여 있습니다. 새 공지는 꼭 확인해주시길 바랍니다.",
+    target: "nav-uses",
+    title: "사용 로그",
+    body: "아이템을 쓰거나 다른 멤버에게 넘긴 기록이 모여 있습니다.",
   },
   {
-    target: "nav-boards",
-    title: "게시판",
-    body: "게시판 기능을 이용할 수 있습니다.",
+    target: "nav-events",
+    title: "이벤트",
+    body: "매일 오전 출석체크로 코인을 받고, 도감과 업적을 볼 수 있습니다.",
   },
   {
     target: "menu",
@@ -169,14 +169,14 @@ const STEPS: Step[] = [
     body: "지금 가진 코인입니다. 누르면 상점으로 가서 아이템을 사고, 가진 아이템을 확인할 수 있습니다.",
   },
   {
-    target: "nav-uses",
-    title: "사용 로그",
-    body: "아이템을 쓰거나 다른 멤버에게 넘긴 기록이 모여 있습니다.",
+    target: "nav-announcements",
+    title: "공지사항",
+    body: "운영진의 공지가 모여 있습니다. 새 공지는 꼭 확인해주시길 바랍니다.",
   },
   {
-    target: "nav-events",
-    title: "이벤트",
-    body: "매일 오전 출석체크로 코인을 받고, 도감과 업적을 볼 수 있습니다.",
+    target: "nav-boards",
+    title: "게시판",
+    body: "게시판 기능을 이용할 수 있습니다.",
   },
   {
     target: "nav-bookmarks",

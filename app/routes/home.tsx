@@ -211,6 +211,8 @@ export default function Home() {
           <MessageSender
             key={currentProfile?.id || "no-profile"}
             onPostSuccess={handlePostSuccess}
+            foldable
+            openFor={location.state?.compose ? location.key : undefined}
             footerEnd={<TimelineTabs value={tab} onChange={changeTab} />}
           />
         </div>
