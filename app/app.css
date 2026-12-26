@@ -369,9 +369,9 @@ button:active,
    ====================================================================== */
 
 :root {
-  --ground: #dfe2e4;
-  --ground-raised: #ebedee;
-  --ground-sunk: #ced3d6;
+  --ground: #d3d6d6;
+  --ground-raised: #dfe1e0;
+  --ground-sunk: #c3c8c9;
   --theme: #17191c;
   --theme-soft: #50575e;
   --accent-color: #a81f26;
@@ -405,7 +405,7 @@ button:active,
   --accent: var(--ground-sunk);
   --accent-foreground: var(--theme);
   --destructive: var(--accent-color);
-  --border: #b0b7bc;
+  --border: #a6adb1;
   --input: var(--theme-soft);
   --ring: var(--accent-color);
   --sidebar: var(--ground-raised);
@@ -543,44 +543,6 @@ body,
   background-size: cover;
   background-repeat: no-repeat;
   pointer-events: none;
-}
-
-/* The page change (usePageTransition): strips over the page, framed in the
-   theme colour, the top one with the page's name and the date. */
-.page-blinds {
-  position: fixed;
-  z-index: 30;
-  overflow: hidden;
-  pointer-events: none;
-}
-.page-blinds-blank {
-  position: absolute;
-  inset: 0;
-}
-.page-blinds-strip {
-  position: absolute;
-  left: 0;
-  right: 0;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-  border-bottom: 1.5px solid var(--theme);
-}
-.page-blinds-title {
-  padding-left: 1.25rem;
-  color: var(--ground-raised);
-  font-size: clamp(1.25rem, 4vw, 1.875rem);
-  font-weight: 900;
-  letter-spacing: 0.25em;
-  white-space: nowrap;
-}
-.page-blinds-date {
-  margin-left: auto;
-  padding-right: 1.25rem;
-  color: var(--ground-raised);
-  font-size: 0.75rem;
-  font-weight: 900;
-  letter-spacing: 0.2em;
 }
 
 /* #tags in posts (markdown-hashtags.ts): the links' green, underlined on hover. */
@@ -1762,7 +1724,7 @@ button.tile-edge {
 /* A post tagged #작탁: a mahjong table, on green felt. */
 .bg-table {
   --felt: #1f5a45;
-  background-color: #dbe5df;
+  background-color: #cad7d0;
 }
 .dark .bg-table {
   --felt: #24664e;
