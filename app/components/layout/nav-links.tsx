@@ -82,6 +82,12 @@ export function NavLinks({
   ];
   const more: NavItem[] = [
     {
+      tour: "nav-events",
+      to: "/events",
+      icon: PartyPopper,
+      label: "이벤트",
+    },
+    {
       tour: "nav-bookmarks",
       to: "/bookmarks",
       icon: Bookmark,
@@ -100,12 +106,6 @@ export function NavLinks({
         ]
       : []),
     { tour: "nav-settings", to: "/settings", icon: Settings, label: "설정" },
-    {
-      tour: "nav-events",
-      to: "/events",
-      icon: PartyPopper,
-      label: "이벤트",
-    },
     ...(isModerator
       ? [
           {
