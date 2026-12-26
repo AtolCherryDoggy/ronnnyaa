@@ -21,6 +21,14 @@ export interface ReviewedApplication {
 }
 
 export const APPLICATIONS_KEY = ["applications"] as const;
+export const STATS_KEY = ["community-stats"] as const;
+
+/** Applications come in at any time: asked again whenever they are looked at. */
+export const KEEP_FRESH = {
+  refetchOnMount: "always",
+  refetchOnWindowFocus: "always",
+  refetchInterval: 30_000,
+} as const;
 
 /** The settings as `community:settings` answers them. */
 export interface CommunitySettings {

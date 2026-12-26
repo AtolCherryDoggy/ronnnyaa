@@ -19,27 +19,29 @@ export function getReadOnlyMarkdownInstance(): MarkdownIt {
     return readOnlyMarkdownInstance;
   }
 
-  readOnlyMarkdownInstance = new MarkdownIt({ linkify: true }).use(hashtags).use(mention, {
-    localDomain: (_bareHandle: string) => {
-      // Return the current app domain for bare handles like @miro
-      if (typeof window !== "undefined") {
-        return window.location.hostname;
-      }
-      return "localhost"; // fallback for SSR
-    },
-    link: (handle: string) => {
-      // Extract just the username part (before @domain if present)
-      const username = handle.startsWith("@")
-        ? (handle.slice(1).split("@")[0] ?? "")
-        : (handle.split("@")[0] ?? "");
+  readOnlyMarkdownInstance = new MarkdownIt({ linkify: true })
+    .use(hashtags)
+    .use(mention, {
+      localDomain: (_bareHandle: string) => {
+        // Return the current app domain for bare handles like @miro
+        if (typeof window !== "undefined") {
+          return window.location.hostname;
+        }
+        return "localhost"; // fallback for SSR
+      },
+      link: (handle: string) => {
+        // Extract just the username part (before @domain if present)
+        const username = handle.startsWith("@")
+          ? (handle.slice(1).split("@")[0] ?? "")
+          : (handle.split("@")[0] ?? "");
 
-      // Always create links for read-only mode (assume all mentions are valid)
-      return `/@${username}`;
-    },
-    linkAttributes: () => ({
-      class: "mention font-medium",
-    }),
-  });
+        // Always create links for read-only mode (assume all mentions are valid)
+        return `/@${username}`;
+      },
+      linkAttributes: () => ({
+        class: "mention font-medium",
+      }),
+    });
 
   return readOnlyMarkdownInstance;
 }

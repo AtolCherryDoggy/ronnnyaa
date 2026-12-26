@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { Link, useLocation } from "react-router";
 import { useAuth } from "~/hooks/useAuth";
+import { useCommunityStats } from "~/hooks/useCommunityStats";
 import { useCurrentInstance } from "~/hooks/useCurrentInstance";
 
 interface NavItem {
@@ -51,6 +52,8 @@ export function NavLinks({
   const { pathname } = useLocation();
   const { currentProfile } = useAuth();
   const { isModerator } = useCurrentInstance();
+  // Applications waiting for the staff.
+  const { data: stats } = useCommunityStats(isModerator);
 
   const main: NavItem[] = [
     { tour: "nav-home", to: "/", icon: Home, label: "홈" },
@@ -110,6 +113,7 @@ export function NavLinks({
             to: "/admin",
             icon: ShieldCheck,
             label: "커뮤 관리",
+            badge: stats?.applications.pending,
           },
         ]
       : []),

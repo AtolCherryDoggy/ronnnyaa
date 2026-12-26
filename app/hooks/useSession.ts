@@ -51,5 +51,10 @@ export function useSession() {
     queryFn: () => query<Session | null>("me:session"),
     staleTime: 10 * 60 * 1000,
     gcTime: 60 * 60 * 1000,
+    // An applicant waiting for an answer is let in without reloading.
+    refetchInterval: ({ state }) =>
+      state.data?.application?.status === "pending" && !state.data.is_member
+        ? 30_000
+        : false,
   });
 }

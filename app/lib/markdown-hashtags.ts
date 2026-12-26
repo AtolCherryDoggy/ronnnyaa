@@ -25,7 +25,11 @@ export function hashtags(md: MarkdownIt) {
       for (const token of block.children) {
         if (token.type === "link_open") inLink++;
         if (token.type === "link_close") inLink--;
-        if (token.type !== "text" || inLink > 0 || !token.content.includes("#")) {
+        if (
+          token.type !== "text" ||
+          inLink > 0 ||
+          !token.content.includes("#")
+        ) {
           out.push(token);
           continue;
         }

@@ -42,9 +42,10 @@ import {
 } from "~/components/ui/card";
 import { Spinner } from "~/components/ui/spinner";
 import { useAuth } from "~/hooks/useAuth";
+import { useCommunityStats } from "~/hooks/useCommunityStats";
 import { useCurrentInstance } from "~/hooks/useCurrentInstance";
 import { SESSION_KEY } from "~/hooks/useSession";
-import { errorMessage, ownerSession, ownerSignIn, query } from "~/lib/naru";
+import { errorMessage, ownerSession, ownerSignIn } from "~/lib/naru";
 
 export function meta() {
   return [{ title: "커뮤 관리" }];
@@ -53,11 +54,6 @@ export function meta() {
 interface OwnerStatus {
   is_set_up: boolean;
   owner_member: string | null;
-}
-
-interface Stats {
-  applications: { pending: number; approved: number; rejected: number };
-  members: { total: number };
 }
 
 const SECTIONS: {
@@ -315,10 +311,7 @@ function SiteOwnerPanel() {
 
 function StaffSections() {
   const { isOwner } = useCurrentInstance();
-  const { data: stats } = useQuery({
-    queryKey: ["community-stats"],
-    queryFn: () => query<Stats>("analytics:stats"),
-  });
+  const { data: stats } = useCommunityStats();
   return (
     <div className="space-y-6">
       {stats && (

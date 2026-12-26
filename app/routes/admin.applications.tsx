@@ -14,7 +14,9 @@ import { Link } from "react-router";
 import { toast } from "sonner";
 import {
   APPLICATIONS_KEY,
+  KEEP_FRESH,
   type ReviewedApplication,
+  STATS_KEY,
 } from "~/components/admin/types";
 import {
   AdminGate,
@@ -87,10 +89,12 @@ function ApplicationsTable() {
   } = useQuery({
     queryKey: APPLICATIONS_KEY,
     queryFn: () => query<ReviewedApplication[]>("applications:list"),
+    ...KEEP_FRESH,
   });
 
   const done = () => {
     queryClient.invalidateQueries({ queryKey: APPLICATIONS_KEY });
+    queryClient.invalidateQueries({ queryKey: STATS_KEY });
     setRejectDialogOpen(false);
     setSelectedApplicationId("");
     setRejectionReason("");

@@ -21,6 +21,7 @@ import {
 import {
   APPLICATIONS_KEY,
   type ReviewedApplication,
+  STATS_KEY,
 } from "~/components/admin/types";
 import {
   Markdown,
@@ -75,6 +76,7 @@ export default function ApplicationView() {
     toast.success(message);
     queryClient.invalidateQueries({ queryKey: applicationKey });
     queryClient.invalidateQueries({ queryKey: APPLICATIONS_KEY });
+    queryClient.invalidateQueries({ queryKey: STATS_KEY });
     queryClient.invalidateQueries({ queryKey: ["my-applications"] });
     queryClient.invalidateQueries({ queryKey: SESSION_KEY });
     if (to) navigate(to);
