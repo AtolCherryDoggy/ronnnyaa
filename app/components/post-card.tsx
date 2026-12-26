@@ -257,7 +257,7 @@ export const PostCard = memo(function PostCard({
   const { depth, isReply, cardSize, padding } = useMemo(() => {
     const depth = displayDepth ?? (post.depth || 0);
     const isReply = depth > 0;
-    const cardSize = isReply ? "text-[13px]" : "text-sm";
+    const cardSize = isReply ? "text-[0.8125rem]" : "text-sm";
     const hasReplies = post.replies && post.replies.length > 0;
     // Only add bottom padding to deepest replies (those without children)
     const padding = isReply

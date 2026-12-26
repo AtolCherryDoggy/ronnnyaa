@@ -124,7 +124,7 @@ export function Header({
           <Icon className="h-4 w-4" />
           {item.badge !== undefined && item.badge > 0 && (
             <div className="marsh-badge w-3.5 h-3.5 min-w-0 -top-1 -right-1">
-              <span className="text-[8px] font-bold">
+              <span className="text-[0.5rem] font-bold">
                 {item.badge > 9 ? "9+" : item.badge}
               </span>
             </div>
@@ -186,7 +186,7 @@ export function Header({
                   <Menu className="h-5 w-5" />
                 </Button>
               </SheetTrigger>
-              <SheetContent side="left" className="w-[280px]">
+              <SheetContent side="left" className="w-[17.5rem]">
                 <SheetHeader>
                   <SheetTitle>메뉴</SheetTitle>
                 </SheetHeader>

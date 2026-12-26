@@ -172,7 +172,9 @@ export function SidebarNav({
                 )}
               </div>
               {!collapsed && (
-                <span className="text-[15px] tracking-tight">{item.label}</span>
+                <span className="text-[0.9375rem] tracking-tight">
+                  {item.label}
+                </span>
               )}
             </Link>
           );
@@ -189,7 +191,7 @@ export function SidebarNav({
         {/* Compose Button */}
         <Link to="/" className="mt-2 pb-2">
           <Button
-            className={`tile-edge ${collapsed ? "w-12 h-12 p-0" : "w-full py-3 text-[15px]"}`}
+            className={`tile-edge ${collapsed ? "w-12 h-12 p-0" : "w-full py-3 text-[0.9375rem]"}`}
             size={collapsed ? "icon" : "lg"}
           >
             <PenSquare className={collapsed ? "h-5 w-5" : "h-5 w-5"} />

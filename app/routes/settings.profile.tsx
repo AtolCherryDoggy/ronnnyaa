@@ -476,7 +476,7 @@ export default function ProfileSettings() {
                       </Button>
                     )}
                     <p className="text-xs text-muted-foreground">
-                      프로필 화면에서 보이는 이미지입니다. 
+                      프로필 화면에서 보이는 이미지입니다.
                     </p>
                   </div>
                 </div>
@@ -637,7 +637,7 @@ export default function ProfileSettings() {
                   value={newBio}
                   onChange={(e) => setNewBio(e.target.value)}
                   placeholder="자신을 소개해보세요..."
-                  className="w-full min-h-[100px] text-base resize-none"
+                  className="w-full min-h-[6.25rem] text-base resize-none"
                   maxLength={500}
                 />
                 <div className="flex justify-between text-sm text-muted-foreground">

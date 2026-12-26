@@ -37,7 +37,7 @@ export function OnlineUsers() {
           <Link
             key={profile.id}
             to={`/@${profile.username}`}
-            className="flex flex-col items-center gap-1 min-w-[60px] group p-1"
+            className="flex flex-col items-center gap-1 min-w-[3.75rem] group p-1"
             title={profile.name}
           >
             <ProfileAvatar
@@ -49,7 +49,7 @@ export function OnlineUsers() {
               showOnlineStatus={true}
               className="ring-2 ring-online/30 group-hover:ring-online/50 transition-all"
             />
-            <span className="text-xs text-muted-foreground truncate max-w-[60px] group-hover:text-primary transition-colors">
+            <span className="text-xs text-muted-foreground truncate max-w-[3.75rem] group-hover:text-primary transition-colors">
               {profile.name}
             </span>
           </Link>

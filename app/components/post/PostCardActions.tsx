@@ -110,7 +110,7 @@ export function PostCardActions({
         data-tour="post-reply"
         onClick={onToggleReply}
         className={`inline-flex items-center gap-1 ${
-          isReply ? "text-[13px]" : "text-sm"
+          isReply ? "text-[0.8125rem]" : "text-sm"
         } text-muted-foreground hover:text-primary transition-colors`}
       >
         <MessageCircle className={isReply ? "h-3.5 w-3.5" : "h-4 w-4"} />
@@ -128,7 +128,7 @@ export function PostCardActions({
           onClick={toggleBookmark}
           disabled={isBookmarkLoading}
           className={`inline-flex items-center gap-1 ${
-            isReply ? "text-[13px]" : "text-sm"
+            isReply ? "text-[0.8125rem]" : "text-sm"
           } ${
             isBookmarked
               ? "text-primary"
@@ -151,7 +151,7 @@ export function PostCardActions({
           data-tour="post-message"
           onClick={onOpenDMModal}
           className={`inline-flex items-center gap-1 ${
-            isReply ? "text-[13px]" : "text-sm"
+            isReply ? "text-[0.8125rem]" : "text-sm"
           } text-muted-foreground hover:text-primary transition-colors`}
         >
           <SendIcon className={isReply ? "h-3.5 w-3.5" : "h-4 w-4"} />
@@ -164,7 +164,7 @@ export function PostCardActions({
           onClick={togglePin}
           disabled={isPinLoading}
           className={`inline-flex items-center gap-1 ${
-            isReply ? "text-[13px]" : "text-sm"
+            isReply ? "text-[0.8125rem]" : "text-sm"
           } ${
             isPinned
               ? "text-primary"

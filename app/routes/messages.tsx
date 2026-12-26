@@ -355,11 +355,11 @@ export default function Messages() {
                           index,
                       )
                       .map((group) => ({
-                      type: "group" as const,
-                      data: group,
-                      lastMessageTime:
-                        group.last_message?.created_at || group.created_at,
-                    })),
+                        type: "group" as const,
+                        data: group,
+                        lastMessageTime:
+                          group.last_message?.created_at || group.created_at,
+                      })),
                   ]
                     .sort(
                       (a, b) =>
@@ -422,7 +422,7 @@ export default function Messages() {
                                 <div className="flex items-center gap-2 ml-4">
                                   {parseInt(item.data.unread_count || "0", 10) >
                                     0 && (
-                                    <div className="bg-primary text-primary-foreground text-xs font-medium px-2 py-1 rounded-full min-w-[20px] text-center">
+                                    <div className="bg-primary text-primary-foreground text-xs font-medium px-2 py-1 rounded-full min-w-[1.25rem] text-center">
                                       {parseInt(
                                         item.data.unread_count || "0",
                                         10,
@@ -490,7 +490,7 @@ export default function Messages() {
 
                                     <div className="flex items-center gap-2 ml-4">
                                       {group.unread_count > 0 && (
-                                        <div className="bg-primary text-primary-foreground text-xs font-medium px-2 py-1 rounded-full min-w-[20px] text-center">
+                                        <div className="bg-primary text-primary-foreground text-xs font-medium px-2 py-1 rounded-full min-w-[1.25rem] text-center">
                                           {group.unread_count > 99
                                             ? "99+"
                                             : group.unread_count}

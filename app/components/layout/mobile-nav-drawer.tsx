@@ -139,7 +139,7 @@ export function MobileNavDrawer({
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetContent
           side="left"
-          className="w-[290px] p-0 border-r border-border/70 bg-sidebar"
+          className="w-[18.125rem] p-0 border-r border-border/70 bg-sidebar"
           // The tour's own buttons sit outside the menu; using them keeps it open.
           onInteractOutside={(e) => {
             if ((e.target as Element | null)?.closest?.(".tour-root"))
@@ -201,7 +201,7 @@ export function MobileNavDrawer({
                         </div>
                       )}
                     </div>
-                    <span className="text-[15px] tracking-tight">
+                    <span className="text-[0.9375rem] tracking-tight">
                       {item.label}
                     </span>
                   </Link>
@@ -210,7 +210,7 @@ export function MobileNavDrawer({
 
               {/* Compose Button */}
               <Link to="/" onClick={() => setOpen(false)} className="mt-4">
-                <Button className="w-full py-3 text-[15px]" size="lg">
+                <Button className="w-full py-3 text-[0.9375rem]" size="lg">
                   <PenSquare className="h-5 w-5" />새 글
                 </Button>
               </Link>

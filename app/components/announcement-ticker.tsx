@@ -58,7 +58,7 @@ export function AnnouncementTicker() {
 
   return (
     // The top of the timeline's column: on phones the column starts here.
-    <div className="timeline-item bg-background px-4 pt-4 pb-3 md:pt-0">
+    <div className="timeline-item bg-background px-4 pt-4 pb-3">
       <div className="flex items-center gap-3 border-[1.5px] border-[var(--frame)] bg-card px-3 h-10">
         <span className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-primary">
           <span className="relative">
@@ -86,7 +86,7 @@ export function AnnouncementTicker() {
           className="shrink-0 inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-primary"
         >
           {unseen > 0 && (
-            <span className="rounded-full bg-[#e5322d] px-1.5 text-[10px] font-semibold leading-4 text-white">
+            <span className="rounded-full bg-[#e5322d] px-1.5 text-[0.625rem] font-semibold leading-4 text-white">
               새 {unseen}
             </span>
           )}

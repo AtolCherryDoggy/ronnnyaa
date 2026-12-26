@@ -121,7 +121,7 @@ export function PostCardReactions({
             data-tour="post-react"
             onClick={() => setOpenReactionSelector(!openReactionSelector)}
             className={`reaction-selector inline-flex items-center gap-1 ${
-              isReply ? "text-[13px]" : "text-sm"
+              isReply ? "text-[0.8125rem]" : "text-sm"
             } text-muted-foreground hover:text-primary transition-colors`}
           >
             <Smile className={isReply ? "h-3.5 w-3.5" : "h-4 w-4"} />

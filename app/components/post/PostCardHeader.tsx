@@ -114,7 +114,7 @@ export function PostCardHeader({
           <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
             <Link to={`/@${author.username}`} className="hover:underline">
               <span
-                className={`${isReply ? "text-[13px]" : "text-sm"} whitespace-nowrap font-semibold text-foreground ${nameColor}`}
+                className={`${isReply ? "text-[0.8125rem]" : "text-sm"} whitespace-nowrap font-semibold text-foreground ${nameColor}`}
               >
                 {author.name}
               </span>

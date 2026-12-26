@@ -170,7 +170,7 @@ export function PostCardContent({
         <div
           ref={bodyRef}
           className={`post-body prose${folded && overflowing ? " post-body-folded" : ""}${weather ? " post-weather" : ""} dark:prose-invert ${
-            isReply ? "prose-sm text-[14px]" : "prose-sm text-[15px]"
+            isReply ? "prose-sm text-[0.875rem]" : "prose-sm text-[0.9375rem]"
           } max-w-none text-foreground leading-relaxed`}
           // biome-ignore lint/security/noDangerouslySetInnerHtml: sanitized html
           dangerouslySetInnerHTML={{ __html: html }}
@@ -181,7 +181,7 @@ export function PostCardContent({
             type="button"
             onClick={() => setExpanded(true)}
             className={`post-more absolute right-0 bottom-0 ${
-              isReply ? "text-[14px]" : "text-[15px]"
+              isReply ? "text-[0.875rem]" : "text-[0.9375rem]"
             } leading-relaxed text-primary font-medium hover:underline`}
           >
             <span className="text-foreground">…</span> 더보기

@@ -3,11 +3,7 @@ import { Link } from "react-router";
 import type { Post } from "~/types/post";
 
 /** "Reply to …" above a reply shown on its own, linking to its parent. */
-export function ReplyContext({
-  parent,
-}: {
-  parent: Post["parent_summary"];
-}) {
+export function ReplyContext({ parent }: { parent: Post["parent_summary"] }) {
   if (!parent) return null;
   return (
     <Link

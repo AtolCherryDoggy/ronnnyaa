@@ -199,7 +199,7 @@ export default function Home() {
   }
 
   return (
-    <main className="home-timeline py-4">
+    <main className="home-timeline pt-4 pb-4 md:pt-0">
       <div className="space-y-0">
         <AnnouncementTicker />
         {/* Message Composer */}

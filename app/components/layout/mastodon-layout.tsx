@@ -21,7 +21,7 @@ interface MastodonLayoutProps {
 
 /** The page's columns; the scoreboard lines up with them. */
 const GRID =
-  "md:grid md:grid-cols-[76px_1fr] lg:grid-cols-[260px_1fr] xl:grid-cols-[260px_1fr_230px] md:gap-5 max-w-[1000px] xl:max-w-[1270px] mx-auto md:px-5";
+  "md:grid md:grid-cols-[4.75rem_1fr] lg:grid-cols-[16.25rem_1fr] xl:grid-cols-[16.25rem_1fr_14.375rem] md:gap-5 max-w-[62.5rem] xl:max-w-[79.375rem] mx-auto md:px-5";
 
 export function MastodonLayout({
   children,
@@ -83,7 +83,7 @@ export function MastodonLayout({
       <div className={showAuthenticatedLayout ? GRID : ""}>
         {/* Sidebar: hidden on mobile, sticky on tablet+ */}
         {showAuthenticatedLayout && (
-          <div className="framed hidden md:block sticky top-[var(--bar)] self-start mt-[var(--bar)] mb-6 max-h-[calc(100vh-var(--bar)-1.5rem)] overflow-y-auto overflow-x-hidden">
+          <div className="framed hidden md:block sticky top-[var(--bar)] self-start mt-[var(--bar)] mb-6 max-h-[calc(100vh-var(--bar)-1.5rem)] overflow-y-auto overflow-x-hidden rail-scroll">
             {/* Tablet: collapsed sidebar */}
             <div className="lg:hidden">
               <SidebarNav

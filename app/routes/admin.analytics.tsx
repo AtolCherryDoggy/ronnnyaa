@@ -78,7 +78,7 @@ function Timeline({ bars, width }: { bars: Bar[]; width: number }) {
   return (
     <div ref={scrollRef} className="w-full overflow-x-auto">
       <div
-        className="flex items-end gap-1 h-[320px] pt-4"
+        className="flex items-end gap-1 h-[20rem] pt-4"
         style={{ width: Math.max(600, bars.length * width) }}
       >
         {bars.map((bar, index) => {
@@ -103,7 +103,7 @@ function Timeline({ bars, width }: { bars: Bar[]; width: number }) {
                   />
                 ))}
               </div>
-              <div className="h-[15%] text-[10px] text-muted-foreground whitespace-nowrap pt-1 -rotate-45 origin-top-left translate-x-2">
+              <div className="h-[15%] text-[0.625rem] text-muted-foreground whitespace-nowrap pt-1 -rotate-45 origin-top-left translate-x-2">
                 {index % labelEvery === 0 ? bar.label : ""}
               </div>
             </div>
@@ -158,7 +158,7 @@ function Heatmap({
               {HOURS.map((hour) => (
                 <div
                   key={hour}
-                  className="w-5 text-[10px] text-muted-foreground text-center"
+                  className="w-5 text-[0.625rem] text-muted-foreground text-center"
                 >
                   {hour % 3 === 0 ? hour : ""}
                 </div>

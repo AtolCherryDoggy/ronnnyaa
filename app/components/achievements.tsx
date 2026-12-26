@@ -117,7 +117,9 @@ function AchievementCard({
         {r.badge?.emoji ?? "🏆"}
       </span>
       <span className="min-w-0 text-left">
-        <span className="block text-[11px] text-[#8f98a0]">업적 달성!</span>
+        <span className="block text-[0.6875rem] text-[#8f98a0]">
+          업적 달성!
+        </span>
         <span className="block truncate font-semibold text-white">
           {r.name} {r.tier_name ?? TIER[r.tier - 1]}
         </span>

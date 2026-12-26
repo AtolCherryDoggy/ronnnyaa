@@ -169,7 +169,7 @@ function Conversation({ pair }: { pair: Pair }) {
                         .join("  ")}
                     </p>
                   )}
-                  <p className="mt-0.5 text-[11px] text-muted-foreground">
+                  <p className="mt-0.5 text-[0.6875rem] text-muted-foreground">
                     {formatDateTime(message.created_at)}
                     {message.read_at ? " · 읽음" : ""}
                   </p>

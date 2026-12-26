@@ -874,13 +874,13 @@ export function MessageComposer({
                 (showMentionDropdown && mentionProfiles.length > 0) ||
                 (showSlashDropdown && slashCommands.length > 0) ||
                 (showTagDropdown && tagSuggestions.length > 0)
-                  ? "min-h-[120px] rounded-t-none"
-                  : "min-h-[120px] rounded-none"
+                  ? "min-h-[7.5rem] rounded-t-none"
+                  : "min-h-[7.5rem] rounded-none"
               }`}
             />
           </div>
         ) : (
-          <div className="min-h-[120px] p-4">
+          <div className="min-h-[7.5rem] p-4">
             {message.trim() ? (
               <div
                 className="prose prose-sm dark:prose-invert max-w-none text-base leading-relaxed"

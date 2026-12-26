@@ -219,7 +219,7 @@ export function BoardPostForm({
 
           <TabsContent value="preview" className="mt-3">
             {content.trim() ? (
-              <div className="min-h-[200px] rounded-md border border-border bg-background p-4">
+              <div className="min-h-[12.5rem] rounded-md border border-border bg-background p-4">
                 <div
                   className="prose dark:prose-invert prose-sm max-w-none text-foreground"
                   // biome-ignore lint/security/noDangerouslySetInnerHtml: sanitized by markdown-it
@@ -227,7 +227,7 @@ export function BoardPostForm({
                 />
               </div>
             ) : (
-              <div className="min-h-[200px] rounded-md border border-border bg-background p-4 flex items-center justify-center">
+              <div className="min-h-[12.5rem] rounded-md border border-border bg-background p-4 flex items-center justify-center">
                 <p className="text-muted-foreground text-sm">
                   미리보기할 내용이 없습니다
                 </p>

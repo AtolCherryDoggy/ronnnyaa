@@ -468,7 +468,7 @@ export default function Notifications() {
                         </span>
                       </div>
                       {excerpt && (
-                        <p className="text-[13px] text-muted-foreground truncate mt-0.5">
+                        <p className="text-[0.8125rem] text-muted-foreground truncate mt-0.5">
                           {excerpt.replace(/\s+/g, " ")}
                         </p>
                       )}
