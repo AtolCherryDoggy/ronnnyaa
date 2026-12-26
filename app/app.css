@@ -1,0 +1,1945 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --breakpoint-md: 700px;
+  /* Korean first: a Latin display face ahead of it drew mixed sentences in
+     two typefaces, which reads unevenly. */
+  --font-sans:
+    "Pretendard Variable", "Pretendard", "Noto Sans KR", ui-sans-serif,
+    system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+    "Segoe UI Symbol", "Noto Color Emoji";
+  --font-display:
+    "Gowun Batang", "Pretendard Variable", "Pretendard", "Noto Sans KR",
+    ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-marsh: 0 1px 2px oklch(0.6 0.02 255 / 0.08);
+  --shadow-marsh-lg: 0 4px 16px -6px oklch(0.5 0.03 255 / 0.18);
+  --shadow-marsh-inset: inset 0 1px 0 oklch(1 0 0 / 0.6);
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 8px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-blossom: var(--blossom);
+  --color-mint: var(--mint);
+  --color-butter: var(--butter);
+  --color-lilac: var(--lilac);
+  --color-sky-soft: var(--sky-soft);
+  --color-blossom-ink: var(--blossom-ink);
+  --color-mint-ink: var(--mint-ink);
+  --color-butter-ink: var(--butter-ink);
+  --color-lilac-ink: var(--lilac-ink);
+  --color-lilac-strong: var(--lilac-strong);
+  --color-warning: var(--warning);
+  --color-online: var(--online);
+  --color-star: var(--star);
+  --color-mute: var(--mute);
+  --color-mute-strong: var(--mute-strong);
+  --color-mute-strong-hover: var(--mute-strong-hover);
+  --color-masquerade: var(--masquerade);
+  --color-announce-from: var(--announce-from);
+  --color-announce-to: var(--announce-to);
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: oklch(0.975 0.004 255);
+  --foreground: oklch(0.22 0.02 255);
+  --card: oklch(0.995 0.003 255);
+  --card-foreground: oklch(0.27 0.02 255);
+  --popover: oklch(0.995 0.003 255);
+  --popover-foreground: oklch(0.27 0.02 255);
+  --primary: oklch(0.52 0.06 255);
+  --primary-foreground: oklch(0.99 0.003 255);
+  --secondary: oklch(0.94 0.008 255);
+  --secondary-foreground: oklch(0.32 0.03 255);
+  --muted: oklch(0.955 0.005 255);
+  --muted-foreground: oklch(0.47 0.02 255);
+  --accent: oklch(0.945 0.005 255);
+  --accent-foreground: oklch(0.32 0.02 255);
+  --destructive: oklch(0.58 0.2 22);
+  --border: oklch(0.9 0.006 255);
+  --input: oklch(0.92 0.005 255);
+  --ring: oklch(0.65 0.06 255);
+  --chart-1: oklch(0.78 0.1 255);
+  --chart-2: oklch(0.78 0.12 150);
+  --chart-3: oklch(0.78 0.08 290);
+  --chart-4: oklch(0.86 0.13 90);
+  --chart-5: oklch(0.78 0.1 230);
+  --sidebar: oklch(0.98 0.005 255);
+  --sidebar-foreground: oklch(0.27 0.02 255);
+  --sidebar-primary: oklch(0.52 0.06 255);
+  --sidebar-primary-foreground: oklch(0.99 0.003 255);
+  --sidebar-accent: oklch(0.94 0.005 255);
+  --sidebar-accent-foreground: oklch(0.32 0.02 255);
+  --sidebar-border: oklch(0.92 0.005 255);
+  --sidebar-ring: oklch(0.65 0.06 255);
+
+  --blossom: oklch(0.88 0.09 75);
+  --mint: oklch(0.86 0.08 165);
+  --butter: oklch(0.92 0.1 95);
+  --lilac: oklch(0.88 0.03 255);
+  --sky-soft: oklch(0.88 0.07 230);
+
+  --blossom-ink: oklch(0.5 0.13 75);
+  --mint-ink: oklch(0.42 0.08 165);
+  --butter-ink: oklch(0.4 0.13 70);
+  --lilac-ink: oklch(0.42 0.05 255);
+  --lilac-strong: oklch(0.5 0.06 255);
+  --warning: oklch(0.55 0.15 75);
+  --online: oklch(0.7 0.16 155);
+  --star: oklch(0.75 0.15 85);
+  --mute: oklch(0.55 0.03 255);
+  --mute-strong: oklch(0.5 0.04 255);
+  --mute-strong-hover: oklch(0.45 0.05 255);
+  --masquerade: oklch(0.65 0.15 55);
+  --announce-from: oklch(0.96 0.03 95);
+  --announce-to: oklch(0.94 0.03 220);
+
+  --logo-gradient: linear-gradient(
+    135deg,
+    oklch(0.58 0.05 255),
+    oklch(0.45 0.06 250)
+  );
+  --badge-gradient: linear-gradient(
+    135deg,
+    oklch(0.58 0.06 255),
+    oklch(0.5 0.07 260)
+  );
+  --badge-shadow: 0 2px 6px -1px oklch(0.45 0.06 255 / 0.4);
+}
+
+.dark {
+  --background: oklch(0.19 0.015 255);
+  --foreground: oklch(0.95 0.005 255);
+  --card: oklch(0.225 0.015 255);
+  --card-foreground: oklch(0.96 0.005 255);
+  --popover: oklch(0.255 0.02 255);
+  --popover-foreground: oklch(0.96 0.005 255);
+  --primary: oklch(0.78 0.06 255);
+  --primary-foreground: oklch(0.22 0.02 255);
+  --secondary: oklch(0.33 0.03 255);
+  --secondary-foreground: oklch(0.94 0.01 255);
+  --muted: oklch(0.28 0.02 255);
+  --muted-foreground: oklch(0.76 0.015 255);
+  --accent: oklch(0.33 0.015 255);
+  --accent-foreground: oklch(0.94 0.01 255);
+  --destructive: oklch(0.71 0.18 22);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 14%);
+  --ring: oklch(0.72 0.06 255);
+  --chart-1: oklch(0.78 0.12 255);
+  --chart-2: oklch(0.78 0.13 155);
+  --chart-3: oklch(0.78 0.1 290);
+  --chart-4: oklch(0.85 0.13 90);
+  --chart-5: oklch(0.78 0.12 230);
+  --sidebar: oklch(0.225 0.02 255);
+  --sidebar-foreground: oklch(0.96 0.005 255);
+  --sidebar-primary: oklch(0.78 0.06 255);
+  --sidebar-primary-foreground: oklch(0.22 0.02 255);
+  --sidebar-accent: oklch(0.33 0.015 255);
+  --sidebar-accent-foreground: oklch(0.94 0.01 255);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.72 0.06 255);
+
+  --blossom: oklch(0.8 0.12 75);
+  --mint: oklch(0.74 0.1 165);
+  --butter: oklch(0.85 0.12 92);
+  --lilac: oklch(0.74 0.03 255);
+  --sky-soft: oklch(0.78 0.09 230);
+
+  --blossom-ink: oklch(0.8 0.12 75);
+  --mint-ink: oklch(0.74 0.1 165);
+  --butter-ink: oklch(0.85 0.12 92);
+  --lilac-ink: oklch(0.74 0.04 255);
+  --lilac-strong: oklch(0.72 0.06 255);
+  --warning: oklch(0.78 0.14 75);
+  --online: oklch(0.74 0.16 155);
+  --star: oklch(0.82 0.15 85);
+  --mute: oklch(0.68 0.04 255);
+  --mute-strong: oklch(0.7 0.05 255);
+  --mute-strong-hover: oklch(0.75 0.06 255);
+  --masquerade: oklch(0.72 0.15 55);
+  --announce-from: oklch(0.32 0.04 95);
+  --announce-to: oklch(0.3 0.04 220);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    word-break: keep-all;
+    /* Plain background: decorative glows sat behind text and lowered
+       contrast. Long unbroken text (links, ㅋㅋㅋ…) wraps instead of
+       pushing boxes wider than the screen. */
+    overflow-wrap: anywhere;
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+
+  .marsh-card {
+    @apply bg-card text-card-foreground rounded-2xl border border-border;
+    box-shadow: var(--shadow-marsh);
+  }
+
+  .marsh-pill {
+    @apply inline-flex items-center gap-1 rounded-full border border-border bg-card px-3 py-1 text-xs font-medium;
+  }
+
+  .marsh-badge {
+    @apply absolute -top-1 -right-1 min-w-[18px] h-[18px] rounded-full flex items-center justify-center px-1
+      text-[10px] font-bold text-primary-foreground;
+    background: var(--badge-gradient);
+    box-shadow: var(--badge-shadow);
+  }
+
+  .bg-logo {
+    background: var(--logo-gradient);
+  }
+
+  .bg-announce {
+    background: linear-gradient(
+      135deg,
+      var(--announce-from),
+      var(--announce-to)
+    );
+  }
+}
+
+html.theme-transitioning,
+html.theme-transitioning *,
+html.theme-transitioning *::before,
+html.theme-transitioning *::after {
+  transition:
+    background-color 400ms ease,
+    background-image 400ms ease,
+    color 400ms ease,
+    border-color 400ms ease,
+    fill 400ms ease,
+    stroke 400ms ease,
+    box-shadow 400ms ease;
+}
+
+@keyframes nav-progress {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Tap feedback: briefly dim links and buttons on press so users feel the click
+   registered, even before navigation/data resolves. */
+a:active,
+button:active,
+[role="button"]:active {
+  opacity: 0.75;
+  transition: opacity 0.05s;
+}
+
+/* Post text: a little more air between lines and paragraphs. */
+.post-body p {
+  margin-top: 0.35em;
+  margin-bottom: 0.35em;
+}
+
+/* The timeline's 홈/게시물 tabs, on the composer's bottom edge: a line in
+   the deep green of the frames (in dark mode the yellow of the posts'
+   times) runs under them, and the active tab's outline rises out of it,
+   open at the bottom into the timeline. */
+:root {
+  --tab-line: var(--theme, var(--primary));
+  --tab-line-width: 2px;
+}
+.dark {
+  --tab-line: #f2c94c;
+}
+.composer-tabs-line {
+  border-bottom: var(--tab-line-width) solid var(--tab-line);
+}
+.timeline-tabs {
+  margin-bottom: calc(-0.75rem - var(--tab-line-width));
+}
+.timeline-tab {
+  margin-bottom: var(--tab-line-width);
+}
+.timeline-tab-active {
+  border: var(--tab-line-width) solid var(--tab-line);
+  border-bottom: 0;
+  padding-bottom: calc(0.5rem + var(--tab-line-width));
+}
+
+/* Long posts on the timeline: four lines (cut where the fourth line ends,
+   see PostCardContent), then "… 더보기" at the end of the fourth line, over
+   a fade into the post's own background. */
+/* The daily weather post's code block wraps on a phone, between its items. */
+.post-weather pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.post-body-folded {
+  overflow: hidden;
+}
+.post-more {
+  padding-left: 2.5em;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--post-bg, var(--card)) 2em
+  );
+}
+/* Where the browser knows a line's height, the text itself fades out under
+   the button instead (only on a post that is cut, where the button is), so it sits on whatever the post's background is (the
+   announcements' gradient, an owner's own colours) with no box of its own. */
+@supports (height: 1lh) {
+  .post-body-folded {
+    mask-image:
+      linear-gradient(#000, #000),
+      linear-gradient(to right, #000 calc(100% - 8em), transparent calc(100% - 5.5em));
+    mask-size:
+      100% calc(100% - 1lh),
+      100% 1lh;
+    mask-position: top, bottom;
+    mask-repeat: no-repeat;
+  }
+  .post-more {
+    background: none;
+  }
+}
+
+/* ======================================================================
+   BLOCKS: three colours and framed blocks.
+   Ground (cream), theme (deep green: text, frames) and one accent (red).
+   No blur and no soft shadows: each block has a thin solid frame and its
+   top right corner cut off. Greys are the theme colour at lower strength.
+   ====================================================================== */
+
+:root {
+  --ground: #efe8cb;
+  --ground-raised: #f7f2de;
+  --ground-sunk: #e4dbb4;
+  --theme: #324e44;
+  --theme-soft: #55695f;
+  --accent-color: #c2361a;
+  --frame: var(--theme);
+  --cut: 12px;
+
+  --radius: 0.375rem;
+  --radius-2xl: 0.375rem;
+  --radius-3xl: 0.375rem;
+
+  --background: var(--ground);
+  --foreground: var(--theme);
+  --card: var(--ground-raised);
+  --card-foreground: var(--theme);
+  --popover: var(--ground-raised);
+  --popover-foreground: var(--theme);
+  --primary: var(--accent-color);
+  --primary-foreground: var(--ground-raised);
+  --secondary: var(--ground-sunk);
+  --secondary-foreground: var(--theme);
+  --muted: var(--ground-sunk);
+  --muted-foreground: var(--theme-soft);
+  --accent: var(--ground-sunk);
+  --accent-foreground: var(--theme);
+  --destructive: var(--accent-color);
+  --border: #bfb692;
+  --input: var(--theme-soft);
+  --ring: var(--accent-color);
+  --sidebar: var(--ground-raised);
+  --sidebar-foreground: var(--theme);
+  --sidebar-primary: var(--accent-color);
+  --sidebar-primary-foreground: var(--ground-raised);
+  --sidebar-accent: var(--ground-sunk);
+  --sidebar-accent-foreground: var(--theme);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--accent-color);
+
+  --blossom: color-mix(in srgb, var(--accent-color) 18%, transparent);
+  --mint: color-mix(in srgb, var(--theme) 14%, transparent);
+  --butter: color-mix(in srgb, var(--accent-color) 14%, transparent);
+  --lilac: color-mix(in srgb, var(--theme) 12%, transparent);
+  --sky-soft: color-mix(in srgb, var(--theme) 12%, transparent);
+  --blossom-ink: var(--accent-color);
+  --mint-ink: var(--theme);
+  --butter-ink: var(--accent-color);
+  --lilac-ink: var(--theme-soft);
+  --lilac-strong: var(--theme);
+  --warning: var(--accent-color);
+  --online: #3f7d5c;
+  --star: var(--accent-color);
+  --mute: var(--theme-soft);
+  --mute-strong: var(--theme);
+  --mute-strong-hover: var(--theme);
+  --masquerade: var(--accent-color);
+  --announce-from: var(--ground-raised);
+  --announce-to: var(--ground-raised);
+  --logo-gradient: linear-gradient(var(--theme), var(--theme));
+  --badge-gradient: linear-gradient(var(--accent-color), var(--accent-color));
+  --badge-shadow: none;
+  --shadow-marsh: none;
+  --shadow-marsh-lg: none;
+}
+
+.dark {
+  --ground: #18211d;
+  --ground-raised: #1f2b26;
+  --ground-sunk: #2a3832;
+  --theme: #efe8cb;
+  --theme-soft: #bdb79c;
+  --accent-color: #ec6146;
+  --frame: #8f9984;
+  --background: var(--ground);
+  --foreground: var(--theme);
+  --card: var(--ground-raised);
+  --card-foreground: var(--theme);
+  --popover: var(--ground-raised);
+  --popover-foreground: var(--theme);
+  --primary: var(--accent-color);
+  --primary-foreground: var(--ground);
+  --secondary: var(--ground-sunk);
+  --secondary-foreground: var(--theme);
+  --muted: var(--ground-sunk);
+  --muted-foreground: var(--theme-soft);
+  --accent: var(--ground-sunk);
+  --accent-foreground: var(--theme);
+  --destructive: var(--accent-color);
+  --border: #3d4d45;
+  --input: #6f7a6c;
+  --ring: var(--accent-color);
+  --blossom-ink: var(--accent-color);
+  --mint-ink: var(--theme);
+  --butter-ink: var(--accent-color);
+  --lilac-ink: var(--theme-soft);
+  --online: #7fc09a;
+  --announce-from: var(--ground-raised);
+  --announce-to: var(--ground-raised);
+}
+
+body,
+.dark body {
+  background: var(--background);
+  background-image: none;
+}
+
+/* Background photo behind the windows: a snowy forest at sunset. A fixed
+   layer rather than background-attachment: fixed, which mobile Safari
+   ignores. A wash of the ground colour keeps it calm behind the frames.
+   The photo itself is set inline in root.tsx: Naru serves this stylesheet
+   from another host, where a url() written here would not resolve. */
+.bg-photo {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--ground);
+  background-position: center top;
+  background-size: cover;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+/* The page change (usePageTransition): strips over the page, framed in the
+   theme colour, the top one with the page's name and the date. */
+.page-blinds {
+  position: fixed;
+  z-index: 30;
+  overflow: hidden;
+  pointer-events: none;
+}
+.page-blinds-blank {
+  position: absolute;
+  inset: 0;
+}
+.page-blinds-strip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border-bottom: 1.5px solid var(--theme);
+}
+.page-blinds-title {
+  padding-left: 1.25rem;
+  color: var(--ground-raised);
+  font-size: clamp(1.25rem, 4vw, 1.875rem);
+  font-weight: 900;
+  letter-spacing: 0.25em;
+  white-space: nowrap;
+}
+.page-blinds-date {
+  margin-left: auto;
+  padding-right: 1.25rem;
+  color: var(--ground-raised);
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+}
+
+/* #tags in posts (markdown-hashtags.ts): the accent, underlined on hover. */
+.prose a.hashtag {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+.prose a.hashtag:hover {
+  text-decoration: underline;
+}
+
+/* Search: the searched words marked in the results (search.tsx). */
+::highlight(search-match) {
+  background-color: color-mix(in srgb, var(--accent-color) 28%, transparent);
+  color: inherit;
+}
+
+/* Snow over the background photo and under the page (Snowfall): each flake
+   falls the height of the screen, drifting sideways by its own --drift. */
+.snowfall {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.snowfall span {
+  position: absolute;
+  top: -10px;
+  border-radius: 50%;
+  background: #fff;
+  animation: snowfall linear infinite;
+  will-change: transform;
+}
+@keyframes snowfall {
+  to {
+    transform: translate3d(var(--drift), 105vh, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .snowfall {
+    display: none;
+  }
+}
+/* Hidden behind a gift arriving, so the phone draws only the gift. */
+body:has(.gift-arrival) .snowfall {
+  display: none;
+}
+
+/* Phones: the home timeline lets the photo through. The page itself goes
+   clear, and the composer and the posts become one framed column of paper,
+   inset from the edges: the photo and the snow show at the sides, while the
+   posts stay joined so the timeline reads as one. */
+@media (max-width: 767px) {
+  .app-main:has(.home-timeline) {
+    background: transparent;
+  }
+  /* The column's sides and top in the frame colour; between the blocks the
+     posts' own light lines, as on wide screens. */
+  .home-timeline .timeline-item {
+    margin: 0 0.75rem;
+    border-left: 1.5px solid var(--frame);
+    border-right: 1.5px solid var(--frame);
+    overflow: hidden;
+  }
+  .home-timeline > div > .timeline-item:first-child {
+    border-top: 1.5px solid var(--frame);
+  }
+}
+
+/* Scrollbars: thin, square, in the frame colour. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--frame) transparent;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--frame);
+  border: 3px solid transparent;
+  background-clip: content-box;
+  border-radius: 0;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-color);
+  background-clip: content-box;
+}
+
+/* No blur anywhere: every surface is solid. */
+* {
+  backdrop-filter: none !important;
+}
+
+/* A framed block with its top right corner cut. The diagonal is drawn by
+   ::before so the frame runs unbroken around the cut. */
+@utility framed {
+  position: relative;
+  background: var(--card);
+  border: 1.5px solid var(--frame);
+  border-radius: 0;
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--cut)) 0,
+    100% var(--cut),
+    100% 100%,
+    0 100%
+  );
+  &::before {
+    content: "";
+    position: absolute;
+    top: -1.5px;
+    right: -1.5px;
+    width: var(--cut);
+    height: var(--cut);
+    background: linear-gradient(
+      to bottom left,
+      transparent calc(50% - 1px),
+      var(--frame) calc(50% - 1px),
+      var(--frame) calc(50% + 0.75px),
+      transparent calc(50% + 0.75px)
+    );
+    pointer-events: none;
+    z-index: 2;
+  }
+}
+.framed-sm {
+  --cut: 8px;
+}
+
+/* Announcements: a Christmas card. Pine green warming into gold toward the
+   bottom right, with snow-white writing, a candy-cane stripe along the top,
+   a holly-red bar on the left and a gold badge, so they stand apart from
+   every other post. The colours inside are
+   swapped through the theme's own variables, so the text, links and
+   buttons follow without touching the post card. */
+.bg-announce {
+  --pine: #1f4a37;
+  --pine-light: #2a5c46;
+  --holly: #c8102e;
+  --gold: #f2c94c;
+  --snow: #fbf7ea;
+  /* Where the gradient ends: gold dark enough for the white writing. */
+  --announce-end: #8c7418;
+  /* Under the "더보기" button where the text cannot fade (old browsers). */
+  --post-bg: var(--announce-end);
+  --foreground: var(--snow);
+  --card-foreground: var(--snow);
+  --muted-foreground: #c8d9c1;
+  --border: color-mix(in srgb, var(--snow) 22%, transparent);
+  --card: var(--pine-light);
+  --background: var(--pine-light);
+  --primary: var(--gold);
+  --primary-foreground: var(--pine);
+  --accent: color-mix(in srgb, var(--snow) 12%, transparent);
+  --accent-foreground: var(--snow);
+  position: relative;
+  padding-top: 6px;
+  background: linear-gradient(135deg, var(--pine) 20%, var(--announce-end));
+  border-left-color: var(--holly);
+  color: var(--foreground);
+}
+/* The post text's own typography colours (headings, bold, code, list marks,
+   quotes) follow the card too, in both the light and the dark set. */
+.bg-announce .prose {
+  --tw-prose-body: var(--snow);
+  --tw-prose-headings: var(--snow);
+  --tw-prose-bold: var(--snow);
+  --tw-prose-links: var(--gold);
+  --tw-prose-code: var(--snow);
+  --tw-prose-quotes: var(--snow);
+  --tw-prose-quote-borders: var(--gold);
+  --tw-prose-bullets: var(--gold);
+  --tw-prose-counters: var(--gold);
+  --tw-prose-hr: color-mix(in srgb, var(--snow) 30%, transparent);
+  --tw-prose-invert-body: var(--snow);
+  --tw-prose-invert-headings: var(--snow);
+  --tw-prose-invert-bold: var(--snow);
+  --tw-prose-invert-links: var(--gold);
+  --tw-prose-invert-code: var(--snow);
+  --tw-prose-invert-quotes: var(--snow);
+  --tw-prose-invert-quote-borders: var(--gold);
+  --tw-prose-invert-bullets: var(--gold);
+  --tw-prose-invert-counters: var(--gold);
+  --tw-prose-invert-hr: color-mix(in srgb, var(--snow) 30%, transparent);
+}
+.bg-announce .prose :where(code):not(:where(pre *)) {
+  background: color-mix(in srgb, var(--snow) 16%, transparent);
+  padding: 0.1em 0.35em;
+}
+.bg-announce .prose :where(code):not(:where(pre *))::before,
+.bg-announce .prose :where(code):not(:where(pre *))::after {
+  content: none;
+}
+.bg-announce::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--holly) 0 8px,
+    var(--snow) 8px 16px
+  );
+}
+.announce-badge {
+  background: var(--gold);
+  color: var(--pine);
+}
+
+/* In the dark the page itself is pine-dark, so the card turns a dim sunset
+   instead, dark gold into deep rose, with a holly bar and stripe. */
+.dark .bg-announce {
+  --snow: #fbefe0;
+  --gold: #ffc95c;
+  --announce-end: #4a1820;
+  --card: #4d2d1c;
+  --background: #4d2d1c;
+  --muted-foreground: #e2c2bd;
+  --primary-foreground: #4a1418;
+  background: linear-gradient(135deg, #4f4318, var(--announce-end));
+  border-left-color: var(--holly);
+}
+.dark .bg-announce::before {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--holly) 0 8px,
+    var(--snow) 8px 16px
+  );
+}
+.dark .announce-badge {
+  color: #4a1418;
+}
+
+/* Links and focus: accent, clearly visible. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+/* But not the post and reply box: it fills its frame, which cuts the
+   outline down to a stray line along the edge. */
+textarea.composer-input:focus-visible {
+  outline: none;
+}
+
+/* The UI kit's primary buttons: solid accent with a frame, no glow. */
+button.bg-primary,
+a.bg-primary {
+  border: 1.5px solid var(--frame);
+}
+
+.font-display {
+  letter-spacing: -0.01em;
+}
+
+/* Small touches: selected text and the typing caret in the theme's colours. */
+::selection {
+  background: var(--accent-color);
+  color: var(--ground);
+}
+input,
+textarea,
+[contenteditable] {
+  caret-color: var(--accent-color);
+}
+
+/* Timeline posts: the block gives a little when pressed (not where something
+   is being written). New posts drop in from above. */
+.timeline-item {
+  position: relative;
+  animation: timeline-in 0.35s ease-out backwards;
+  transition: transform 0.1s ease-out;
+}
+.timeline-item:active {
+  transform: translateY(1px);
+}
+.timeline-item:has(textarea.composer-input):active {
+  transform: none;
+}
+@keyframes timeline-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .timeline-item {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* A softer mood: paper with a faint grain, the photo dimmed at its edges,
+   and quotes set in the serif of the titles. */
+.bg-card,
+.app-main {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.28 0 0 0 0 0.18 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.dark .bg-card,
+.dark .app-main {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 0.95 0 0 0 0 0.85 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.bg-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 55%,
+    rgb(30 22 12 / 0.35) 100%
+  );
+}
+.prose blockquote {
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 400;
+  border-left: 2px solid var(--accent-color);
+  color: inherit;
+  opacity: 0.85;
+}
+.prose blockquote p::before,
+.prose blockquote p::after {
+  content: none;
+}
+
+/* Firelight (campfire.tsx): a warm wash over the whole page, glowing from
+   the corner where the fire sits, stronger and flickering once it is lit. */
+.cozy-filter {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  mix-blend-mode: soft-light;
+  background:
+    radial-gradient(
+      circle at 100% 100%,
+      rgb(255 140 50 / 0.35),
+      transparent 55%
+    ), rgb(255 170 90 / 0.18);
+  transition: opacity 1.5s ease;
+  opacity: 0.8;
+}
+.fire-lit .cozy-filter {
+  opacity: 1;
+  background:
+    radial-gradient(circle at 100% 100%, rgb(255 130 40 / 0.6), transparent 65%),
+    rgb(255 160 80 / 0.25);
+  animation: firelight 3s ease-in-out infinite;
+}
+@keyframes firelight {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  20% {
+    opacity: 0.88;
+  }
+  35% {
+    opacity: 0.97;
+  }
+  60% {
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.95;
+  }
+}
+
+.campfire {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 55;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+/* On phones with the top bar the fire sits inside it (CampfireHeaderButton)
+   and the corner one goes; the warm light glows from the top-left there. */
+@media (max-width: 767px) {
+  body:has([data-campfire-header]) .campfire {
+    display: none;
+  }
+  .cozy-filter {
+    background:
+      radial-gradient(circle at 0% 0%, rgb(255 140 50 / 0.35), transparent 55%),
+      rgb(255 170 90 / 0.18);
+  }
+  .fire-lit .cozy-filter {
+    background:
+      radial-gradient(circle at 0% 0%, rgb(255 130 40 / 0.6), transparent 65%),
+      rgb(255 160 80 / 0.25);
+  }
+}
+.campfire-header-button {
+  image-rendering: pixelated;
+}
+.fire-lit .campfire-header-button svg {
+  filter: drop-shadow(0 0 6px rgb(255 140 40 / 0.7));
+}
+/* The first-visit tour (onboarding-tour.tsx): the page dims around the lit
+   element, which a pulsing ring outlines. */
+.tour-spotlight {
+  position: absolute;
+  border-radius: 14px;
+  box-shadow: 0 0 0 9999px rgb(0 0 0 / 0.7);
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+  transition:
+    top 0.3s ease,
+    left 0.3s ease,
+    width 0.3s ease,
+    height 0.3s ease;
+  animation: tour-pulse 1.6s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes tour-pulse {
+  0%,
+  100% {
+    outline-color: var(--primary);
+    outline-offset: 2px;
+  }
+  50% {
+    outline-color: color-mix(in srgb, var(--primary) 40%, transparent);
+    outline-offset: 6px;
+  }
+}
+.tour-card {
+  transition:
+    top 0.3s ease,
+    left 0.3s ease;
+  animation: timeline-in 0.3s ease-out backwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tour-spotlight,
+  .tour-card {
+    animation: none;
+    transition: none;
+  }
+}
+/* A gift arriving (gift-arrival.tsx): the card drops in from above with a
+   little bounce, and turns over to show the gift. Both faces share one
+   grid cell, so the card is as tall as the taller face. */
+.gift-drop {
+  animation: gift-drop 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards;
+}
+@keyframes gift-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-110vh) rotate(-8deg);
+  }
+  70% {
+    opacity: 1;
+  }
+}
+.gift-flip {
+  perspective: 1400px;
+}
+.gift-flip-inner {
+  display: grid;
+  transition: transform 0.8s cubic-bezier(0.3, 0.7, 0.3, 1);
+  transform-style: preserve-3d;
+}
+.gift-flip-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+.gift-face {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.gift-back {
+  transform: rotateY(180deg);
+}
+.gift-bounce {
+  animation: gift-bounce 1.6s ease-in-out infinite;
+}
+@keyframes gift-bounce {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  20% {
+    transform: translateY(-8px) rotate(-6deg);
+  }
+  40% {
+    transform: translateY(0) rotate(4deg);
+  }
+}
+/* After the box, letter or ornament opens: the gift card rises into view. */
+.gift-rise {
+  animation: gift-rise 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.15) backwards;
+}
+@keyframes gift-rise {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.85);
+  }
+}
+
+/* The Lottie gift box: it drops in and hops now and then; opened, it plays
+   its own animation and the line under it fades. */
+.lottie-box {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  aspect-ratio: 4 / 3;
+  animation:
+    gift-drop 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards,
+    gift-hop 2.2s ease-in-out 1s infinite;
+}
+.gift-stage-lottie.is-opening .lottie-box {
+  animation: none;
+}
+.arrived-line {
+  transition: opacity 0.3s;
+}
+.gift-stage.is-opening .arrived-line {
+  opacity: 0;
+}
+
+/* The gift box: red, ribboned in gold, a bow on top. It hops now and then;
+   opened, the lid flies off. */
+.gift-box {
+  position: relative;
+  display: block;
+  width: 180px;
+  height: 170px;
+  animation:
+    gift-drop 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards,
+    gift-hop 2.2s ease-in-out 1s infinite;
+}
+.gift-box-body,
+.gift-box-lid {
+  position: absolute;
+  border-radius: 6px;
+  background:
+    linear-gradient(90deg, transparent 42%, #f2c94c 42% 58%, transparent 58%),
+    #c8102e;
+  box-shadow: inset 0 -6px 0 rgb(0 0 0 / 0.15);
+}
+.gift-box-body {
+  bottom: 0;
+  left: 14px;
+  right: 14px;
+  height: 118px;
+}
+.gift-box-lid {
+  top: 26px;
+  left: 0;
+  right: 0;
+  height: 38px;
+  background:
+    linear-gradient(90deg, transparent 42%, #f2c94c 42% 58%, transparent 58%),
+    #e0233f;
+  z-index: 1;
+}
+.gift-box-bow {
+  position: absolute;
+  top: -42px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 3rem;
+  line-height: 1;
+}
+@keyframes gift-hop {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  70% {
+    transform: translateY(-14px) rotate(-4deg);
+  }
+  80% {
+    transform: translateY(0) rotate(3deg);
+  }
+  90% {
+    transform: translateY(-5px) rotate(0);
+  }
+}
+.gift-stage-box.is-opening .gift-box {
+  animation: none;
+}
+.gift-stage-box.is-opening .gift-box-lid {
+  animation: lid-off 0.65s ease-in forwards;
+}
+@keyframes lid-off {
+  to {
+    opacity: 0;
+    transform: translateY(-180px) rotate(-30deg);
+  }
+}
+
+/* The letter: a cream envelope sealed with wax. It floats in on a tilt;
+   opened, the flap folds back and the letter slides up. */
+.envelope {
+  position: relative;
+  display: block;
+  width: 260px;
+  height: 170px;
+  animation:
+    letter-in 1s cubic-bezier(0.2, 0.9, 0.3, 1.1) backwards,
+    letter-float 3s ease-in-out 1s infinite;
+}
+.envelope-body {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  background: #fbf7ea;
+  box-shadow: 0 10px 24px rgb(0 0 0 / 0.35);
+  z-index: 1;
+}
+.envelope-letter {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  top: 14px;
+  height: 140px;
+  border-radius: 4px;
+  background: #fff;
+  color: #1f4a37;
+  font-weight: 700;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 14px;
+  z-index: 0;
+  transition: transform 0.6s ease-out;
+}
+.envelope-flap {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 100px;
+  background: #e9dfc6;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top;
+  z-index: 2;
+  transition: transform 0.4s ease-in;
+}
+.envelope-seal {
+  position: absolute;
+  top: 74px;
+  left: 50%;
+  width: 46px;
+  height: 46px;
+  margin-left: -23px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #e0233f, #8e1a2b);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  z-index: 3;
+  transition: opacity 0.2s;
+}
+@keyframes letter-in {
+  from {
+    opacity: 0;
+    transform: translate(-60vw, -30vh) rotate(-25deg);
+  }
+}
+@keyframes letter-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(2deg);
+  }
+}
+.gift-stage-letter.is-opening .envelope {
+  animation: none;
+}
+.gift-stage-letter.is-opening .envelope-seal {
+  opacity: 0;
+}
+.gift-stage-letter.is-opening .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 0;
+}
+.gift-stage-letter.is-opening .envelope-letter {
+  transform: translateY(-90px);
+  z-index: 2;
+  transition-delay: 0.2s;
+}
+
+/* The ornament: a glass bauble on a gold string, swinging; opened, it
+   swells and bursts. */
+.ornament {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center;
+  animation:
+    ornament-down 1s cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards,
+    ornament-swing 2.6s ease-in-out 1s infinite;
+}
+.ornament-string {
+  width: 2px;
+  height: 90px;
+  background: #f2c94c;
+}
+.ornament-cap {
+  width: 34px;
+  height: 18px;
+  border-radius: 4px 4px 2px 2px;
+  background: linear-gradient(90deg, #b8912f, #f2c94c, #b8912f);
+}
+.ornament-ball {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle at 32% 28%,
+      rgb(255 255 255 / 0.75) 0 8%,
+      transparent 22%
+    ), radial-gradient(circle at 50% 50%, #ff5a6e, #c8102e 60%, #7a0f1f);
+  box-shadow: 0 0 40px rgb(232 93 117 / 0.45);
+  overflow: hidden;
+}
+.ornament-band {
+  position: absolute;
+  inset: 44% 0;
+  background: repeating-linear-gradient(
+    90deg,
+    #f2c94c 0 10px,
+    #fbf7ea 10px 20px
+  );
+  opacity: 0.85;
+}
+@keyframes ornament-down {
+  from {
+    transform: translateY(-60vh);
+  }
+}
+@keyframes ornament-swing {
+  0%,
+  100% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+}
+.gift-stage-ornament.is-opening .ornament {
+  animation: none;
+}
+.gift-stage-ornament.is-opening .ornament-ball {
+  animation: ornament-pop 0.65s ease-in forwards;
+}
+@keyframes ornament-pop {
+  40% {
+    transform: scale(1.25);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.8);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gift-drop,
+  .gift-bounce,
+  .gift-rise,
+  .gift-box,
+  .lottie-box,
+  .envelope,
+  .ornament {
+    animation: none;
+  }
+  .gift-flip-inner {
+    transition: none;
+  }
+}
+
+/* The fireplace itself is the button: no frame around it, its action
+   written underneath, and it lifts under the pointer. */
+.campfire-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  image-rendering: pixelated;
+  cursor: pointer;
+  color: #fbf1dc;
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.45));
+  transition:
+    transform 0.15s ease,
+    filter 0.6s ease;
+}
+.campfire-button:hover {
+  transform: translateY(-2px);
+}
+.campfire-button:active {
+  transform: translateY(1px);
+}
+.campfire-label {
+  font-size: 11px;
+  line-height: 1.2;
+  font-weight: 600;
+  white-space: nowrap;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.8);
+}
+.fire-lit .campfire-button {
+  filter: drop-shadow(0 0 12px rgb(255 140 40 / 0.7));
+}
+.campfire-frame-b {
+  animation: campfire-flip 0.5s steps(1) infinite;
+}
+.campfire-frame-a {
+  animation: campfire-flip 0.5s steps(1) infinite reverse;
+}
+@keyframes campfire-flip {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.campfire-track {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  color: #fbf1dc;
+  background: rgb(40 24 12 / 0.75);
+  padding: 0.25rem 0.6rem;
+  white-space: nowrap;
+  animation: timeline-in 0.6s ease-out backwards;
+}
+/* Held down for the sliders: no text selection or callout menu on phones. */
+.campfire-button,
+.campfire-header-button {
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+/* The volume sliders (held down or right-clicked open): above the corner
+   fire, or under the phone's top bar. */
+.campfire-levels-panel {
+  font-family: var(--font-display);
+  color: #fbf1dc;
+  background: rgb(40 24 12 / 0.9);
+  padding: 0.5rem 0.7rem;
+  animation: timeline-in 0.3s ease-out backwards;
+}
+.campfire-levels-corner {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 0.5rem);
+}
+.campfire-levels-top {
+  position: fixed;
+  z-index: 56;
+  top: 3.75rem;
+  right: 0.75rem;
+}
+.campfire-levels {
+  display: grid;
+  gap: 0.25rem;
+}
+.campfire-level {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.6875rem;
+}
+.campfire-level span {
+  width: 2rem;
+}
+.campfire-level input {
+  width: 6.5rem;
+  accent-color: #f28a1d;
+}
+/* The sparkles' switch: computers only, where the sparkles are. */
+.campfire-sparkle-toggle {
+  margin-top: 0.15rem;
+}
+.campfire-sparkle-toggle input {
+  width: auto;
+}
+@media not ((hover: hover) and (pointer: fine)) {
+  .campfire-sparkle-toggle {
+    display: none;
+  }
+}
+/* The sparkles that follow the pointer (sparkle-cursor.tsx): over
+   everything, never in the way of a click. */
+.sparkle-cursor {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 100;
+  pointer-events: none;
+}
+.campfire-credit {
+  display: block;
+  font-family: var(--font-sans, inherit);
+  font-size: 0.625rem;
+  opacity: 0.75;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fire-lit .cozy-filter,
+  .campfire-frame-a,
+  .campfire-frame-b {
+    animation: none;
+  }
+  .campfire-frame-b {
+    display: none;
+  }
+}
+
+/* 온글잎 박다현체 (Ownglyph, via noonnu): a handwritten face for the
+   community's name; its license allows embedding it in a website. */
+@font-face {
+  font-family: "OngleipParkDahyeon";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2")
+    format("woff2");
+  font-weight: normal;
+  font-display: swap;
+}
+
+/* The community's name: it wraps between words instead of being cut off,
+   and a thread of gold runs through it now and then. */
+.community-title {
+  font-family: "OngleipParkDahyeon", var(--font-display);
+  /* The face comes in one weight; no made-up bold over it. */
+  font-weight: 400;
+  letter-spacing: 0;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  color: var(--foreground);
+  background:
+    linear-gradient(
+      100deg,
+      var(--foreground) 42%,
+      #f2c94c 50%,
+      var(--foreground) 58%
+    )
+    0 0 / 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: title-shimmer 7s ease-in-out infinite;
+}
+@keyframes title-shimmer {
+  0%,
+  55% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: 0 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .community-title {
+    animation: none;
+  }
+}
+
+/* Badges (badges.tsx): a small pill by a name; on a profile page, larger,
+   the featured one filled in. */
+.profile-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.05rem 0.45rem;
+  border: 1px solid color-mix(in srgb, var(--primary) 45%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--primary) 10%, transparent);
+  color: var(--primary);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.profile-badge-lg {
+  padding: 0.2rem 0.65rem;
+  border-color: rgb(255 255 255 / 0.55);
+  background: rgb(255 255 255 / 0.12);
+  color: #fff;
+  font-size: 0.8125rem;
+}
+.profile-badge-lg.is-featured {
+  background: #fff;
+  color: #1f4a37;
+}
+button.profile-badge-lg:hover {
+  background: rgb(255 255 255 / 0.25);
+}
+button.profile-badge-lg.is-featured:hover {
+  background: #fff;
+}
+h2 .profile-badge {
+  border-color: rgb(255 255 255 / 0.55);
+  background: rgb(255 255 255 / 0.15);
+  color: #fff;
+  font-size: 0.8125rem;
+}
+
+/* The random box's book (box-collection.tsx): a notebook of cream paper
+   with its rings down the left, tabs along the top, ruled lines inside. */
+.box-notebook {
+  position: relative;
+  background: #fbf3dc;
+  color: #2e2a20;
+  border: 1.5px solid #6b5a3a;
+  padding-left: 1.4rem;
+  font-size: 0.875rem;
+}
+.box-notebook::before {
+  content: "";
+  position: absolute;
+  top: 0.6rem;
+  bottom: 0.6rem;
+  left: 0.45rem;
+  width: 0.5rem;
+  background:
+    radial-gradient(circle, #6b5a3a 0 0.18rem, transparent 0.2rem) 0 0 / 0.5rem
+    1.1rem repeat-y;
+}
+.box-notebook-head {
+  color: inherit;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.75rem 0.3rem 0.2rem;
+}
+.box-notebook-tabs {
+  display: flex;
+  gap: 0.25rem;
+  overflow-x: auto;
+  padding: 0.35rem 0.5rem 0 0.2rem;
+  scrollbar-width: none;
+}
+.box-notebook-tabs::-webkit-scrollbar {
+  display: none;
+}
+.box-notebook-tab {
+  position: relative;
+  flex-shrink: 0;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.75rem;
+  background: #e9dcb8;
+  border: 1px solid #b8a57a;
+  border-bottom: none;
+  color: #5a4b2c;
+}
+.box-notebook-tab.is-open {
+  background: #fffaf0;
+  color: #2e2a20;
+  font-weight: 600;
+}
+.box-notebook-page {
+  overflow-y: auto;
+  background-color: #fffaf0;
+  background-image: repeating-linear-gradient(
+    transparent 0 1.55rem,
+    #e8d9b5 1.55rem 1.6rem
+  );
+  border-top: 1px solid #b8a57a;
+  padding: 0 0.75rem 0 0.4rem;
+  margin-right: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+.box-notebook-line {
+  line-height: 1.6rem;
+  min-height: 1.6rem;
+}
+.box-notebook-foot {
+  padding: 0 0.75rem 0.6rem 0.2rem;
+  text-align: right;
+}
+.box-notebook-foot button {
+  font-size: 0.75rem;
+  color: #a32d2d;
+  text-decoration: underline;
+}
+/* Something new: a small red dot on the tab or the title. */
+.box-dot {
+  position: absolute;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: #e24b4a;
+}
+
+/* The events page's two tabs (events.tsx): the events, and the book. */
+.events-tabs {
+  display: flex;
+  gap: 0.25rem;
+  border-bottom: 1.5px solid var(--frame);
+}
+.events-tabs button {
+  padding: 0.45rem 1.1rem;
+  margin-bottom: -1.5px;
+  font-weight: 600;
+  color: var(--muted-foreground);
+  border: 1.5px solid transparent;
+  border-bottom: none;
+}
+.events-tabs button.is-open {
+  color: var(--foreground);
+  background: var(--card);
+  border-color: var(--frame);
+}
+
+/* The right rail scrolls on its own when taller than the screen, its
+   scrollbar hidden; its foot clears the fireplace in the corner. */
+.rail-scroll {
+  scrollbar-width: none;
+}
+.rail-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* The carol player's small window (carol-player.tsx), for the whole site:
+   bottom left on computers, above the bottom bar on phones. Folded, its
+   player is moved out of sight but stays loaded, so it keeps playing. */
+.carol-dock {
+  position: fixed;
+  z-index: 57;
+  left: 1rem;
+  bottom: 1rem;
+  width: 20rem;
+  max-width: calc(100vw - 2rem);
+  background: var(--card);
+  color: var(--foreground);
+  border: 1.5px solid var(--frame);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.35);
+}
+.carol-dock-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.6rem;
+  font-size: 0.8125rem;
+}
+.carol-dock-head svg {
+  color: var(--primary);
+}
+.carol-dock-body {
+  position: relative;
+  aspect-ratio: 16 / 9;
+}
+.carol-dock-body iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+/* Folded: a slim bar flush with the bottom edge, below the side menu. */
+.carol-dock.is-folded {
+  bottom: 0;
+  width: auto;
+  border-bottom: none;
+  box-shadow: none;
+}
+.carol-dock.is-folded .carol-dock-head {
+  padding: 0.2rem 0.6rem;
+  font-size: 0.75rem;
+}
+.carol-dock.is-folded .carol-dock-body {
+  position: fixed;
+  left: -10000px;
+  width: 320px;
+}
+@media (max-width: 767px) {
+  .carol-dock {
+    left: 0.75rem;
+    right: 0.75rem;
+    width: auto;
+    bottom: 5.5rem;
+  }
+  .carol-dock.is-folded {
+    bottom: 5.5rem;
+    border-bottom: 1.5px solid var(--frame);
+  }
+}
+
+/* Achievements (achievements.tsx): a tier's chip, filled once reached. */
+.achievement-tier {
+  padding: 0.05rem 0.45rem;
+  border: 1px dashed var(--frame);
+  border-radius: 999px;
+  color: var(--muted-foreground);
+}
+.achievement-tier.is-reached {
+  border-style: solid;
+  border-color: color-mix(in srgb, var(--primary) 50%, transparent);
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* Nickname colours (name-color.tsx): a deeper shade on light pages, a
+   paler one on dark, both easy to read. `is-light`/`is-dark` fix one for
+   the dialog's two previews. */
+.name-color-red {
+  --name: #c62828;
+  --name-dark: #ff8a80;
+}
+.name-color-green {
+  --name: #2e7d32;
+  --name-dark: #81c784;
+}
+.name-color-gold {
+  --name: #9a6200;
+  --name-dark: #ffd54f;
+}
+.name-color-blue {
+  --name: #1565c0;
+  --name-dark: #90caf9;
+}
+.name-color-pink {
+  --name: #c2185b;
+  --name-dark: #f48fb1;
+}
+.name-color-purple {
+  --name: #6a1b9a;
+  --name-dark: #ce93d8;
+}
+.name-color,
+.name-color-red.is-light,
+.name-color-green.is-light,
+.name-color-gold.is-light,
+.name-color-blue.is-light,
+.name-color-pink.is-light,
+.name-color-purple.is-light {
+  color: var(--name) !important;
+}
+.dark .name-color,
+.name-color-red.is-dark,
+.name-color-green.is-dark,
+.name-color-gold.is-dark,
+.name-color-blue.is-dark,
+.name-color-pink.is-dark,
+.name-color-purple.is-dark {
+  color: var(--name-dark) !important;
+}
+.name-color-swatch {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  background: var(--name);
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+.name-color-swatch.is-on {
+  outline-color: var(--foreground);
+}
+
+/* An achievement reached (achievements.tsx): a dark card as on Steam,
+   sliding up above the fireplace, staying a few seconds, sliding away. */
+.achievement-pop {
+  position: fixed;
+  right: 1rem;
+  bottom: 6.5rem;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: min(19rem, calc(100vw - 2rem));
+  padding: 0.6rem 0.75rem;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  border-radius: 4px;
+  background: linear-gradient(135deg, #2a475e, #1b2838);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.45);
+  animation: achievement-pop 5.2s ease-in-out forwards;
+}
+.achievement-pop-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 3px;
+  background: linear-gradient(135deg, #e2b33c, #9a6a12);
+  font-size: 1.6rem;
+}
+@keyframes achievement-pop {
+  0% {
+    transform: translateY(calc(100% + 7rem));
+    opacity: 0;
+  }
+  8%,
+  90% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(calc(100% + 7rem));
+    opacity: 0;
+  }
+}
+@media (max-width: 767px) {
+  .achievement-pop {
+    bottom: 5rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .achievement-pop {
+    animation: none;
+  }
+}
+
+/* The cropper (image-cropper.tsx): the picture behind its frame, and a
+   round guide darkening what a round picture will not show. */
+.cropper-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #111;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.cropper-frame:active {
+  cursor: grabbing;
+}
+.cropper-frame img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none;
+  pointer-events: none;
+}
+.cropper-round {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  box-shadow: 0 0 0 999px rgb(0 0 0 / 0.55);
+  outline: 2px solid rgb(255 255 255 / 0.8);
+  pointer-events: none;
+}
+
+/* A profile's big picture (portrait) in its page's header: tall on the
+   left, across the top on phones. */
+.profile-portrait {
+  flex: none;
+  width: 100%;
+  height: 20rem;
+  object-fit: cover;
+  object-position: top;
+}
+@media (min-width: 640px) {
+  .profile-portrait {
+    width: 38%;
+    height: auto;
+    min-height: 100%;
+    aspect-ratio: 3 / 4;
+    align-self: stretch;
+  }
+}
+
+/* A profile's header background (cover) behind the top of its page, under
+   a veil that keeps the white name and badges readable whatever the
+   picture. With a big picture it spreads behind that too, so a see-through
+   picture stands in the scene: on phones the veil darkens only below it,
+   where the name is. */
+.profile-cover {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+.profile-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.profile-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.55));
+}
+.profile-cover.has-portrait::after {
+  background: linear-gradient(
+    to bottom,
+    rgb(0 0 0 / 0.05),
+    rgb(0 0 0 / 0.1) 14rem,
+    rgb(0 0 0 / 0.6) 22rem
+  );
+}
+@media (min-width: 640px) {
+  .profile-cover.has-portrait::after {
+    background: linear-gradient(
+      to right,
+      rgb(0 0 0 / 0.15),
+      rgb(0 0 0 / 0.6) 45%
+    );
+  }
+}
+.profile-on-cover {
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.5);
+}
