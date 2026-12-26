@@ -4,7 +4,6 @@ import { CalendarCheck, PartyPopper } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router";
 import { AchievementsTab } from "~/components/achievements";
-import { BoxCollectionBook } from "~/components/box-collection";
 import { CheckInButton } from "~/components/events-rail";
 import { LoadingState } from "~/components/shared/LoadingState";
 import { useEventsStatus } from "~/lib/events";
@@ -14,6 +13,16 @@ export function meta() {
     { title: "이벤트" },
     { name: "description", content: "출석체크, 도감, 업적" },
   ];
+}
+
+/** The book and the events of the second season are still being made. The
+ * random box's book is components/box-collection.tsx. */
+function ComingSoon() {
+  return (
+    <p className="border-[1.5px] border-dashed border-[var(--frame)] px-4 py-16 text-center text-sm text-muted-foreground">
+      준비 중입니다.
+    </p>
+  );
 }
 
 export default function EventsPage() {
@@ -72,18 +81,21 @@ export default function EventsPage() {
       {tab === "achievements" ? (
         <AchievementsTab />
       ) : tab === "book" ? (
-        <BoxCollectionBook />
+        <ComingSoon />
       ) : (
-        <section className="framed bg-card p-5 space-y-3">
-          <h2 className="flex items-center gap-2 text-lg font-semibold">
-            <CalendarCheck className="h-5 w-5 text-primary" />
-            출석체크
-          </h2>
-          <p className="text-sm text-muted-foreground">
-            출석체크 시 {coin} {data.check_in.coins}개를 받습니다.
-          </p>
-          <CheckInButton />
-        </section>
+        <>
+          <section className="framed bg-card p-5 space-y-3">
+            <h2 className="flex items-center gap-2 text-lg font-semibold">
+              <CalendarCheck className="h-5 w-5 text-primary" />
+              출석체크
+            </h2>
+            <p className="text-sm text-muted-foreground">
+              출석체크 시 {coin} {data.check_in.coins}개를 받습니다.
+            </p>
+            <CheckInButton />
+          </section>
+          <ComingSoon />
+        </>
       )}
     </div>
   );

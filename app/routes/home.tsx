@@ -200,8 +200,8 @@ export default function Home() {
 
   return (
     <main className="home-timeline py-4">
-      <AnnouncementTicker />
       <div className="space-y-0">
+        <AnnouncementTicker />
         {/* Message Composer */}
         <div
           data-tour="composer"

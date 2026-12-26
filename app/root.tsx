@@ -38,8 +38,8 @@ const queryClient = new QueryClient({
 
 export function meta() {
   return [
-    { title: "크리스마스, 집" },
-    { name: "description", content: "커뮹! 커뮤 플랫폼" },
+    { title: "Showtime! 리치 케이지" },
+    { name: "description", content: "마작 커뮤니티 <Showtime! 리치 케이지> 2기" },
     { name: "theme-color", content: "#111215" },
   ];
 }

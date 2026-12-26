@@ -1462,13 +1462,14 @@ h2 .profile-badge {
   inset: 5px;
   z-index: 45;
   pointer-events: none;
-  color: #f1efe8;
+  /* A soft grey, not white: it is on screen all the time. */
+  color: #c4c2ba;
 }
 .camera > i {
   position: absolute;
   width: 20px;
   height: 20px;
-  border: 0 solid currentColor;
+  border: 0 solid #a3a19a;
   filter: drop-shadow(0 0 1px rgb(0 0 0 / 0.6));
 }
 .camera > i:nth-child(1) {
@@ -1709,9 +1710,9 @@ h2 .profile-badge {
 }
 /* Around a menu's icon; the current page's is lifted from the hand. */
 .tile-icon {
-  width: 26px;
-  height: 30px;
-  margin: 0 2px 4px 0;
+  width: 25px;
+  height: 28px;
+  margin: 0 2px 5px 0;
   transition: transform 0.2s ease-out;
 }
 div:has(> .tile-icon) {
@@ -1723,7 +1724,6 @@ div:has(> .tile-icon) {
 }
 a:is(.nav-active-block, .nav-active-tint, [aria-current="page"]) .tile-icon {
   --ink: #b3262b;
-  transform: translateY(-1px);
 }
 .dark
   a:is(.nav-active-block, .nav-active-tint, [aria-current="page"])

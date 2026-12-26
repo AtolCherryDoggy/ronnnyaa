@@ -50,7 +50,7 @@ export function SidebarNav({
 
     const baseClasses = collapsed
       ? "flex items-center justify-center px-3 py-1.5 rounded-md transition-colors"
-      : "flex items-center gap-3 px-3 py-px text-base rounded-md transition-colors w-full";
+      : "flex items-center gap-3 px-3 py-1 text-base rounded-md transition-colors w-full";
 
     if (isActive) {
       return `${baseClasses} text-primary-foreground nav-active-block font-bold`;
@@ -150,7 +150,7 @@ export function SidebarNav({
       </div>
 
       {/* Navigation Links */}
-      <nav className="flex flex-col gap-1 mt-4 flex-1 overflow-y-auto overflow-x-hidden">
+      <nav className="flex flex-col mt-4 flex-1 overflow-y-auto overflow-x-hidden">
         {navigationItems.map((item) => {
           const Icon = item.icon;
           return (
