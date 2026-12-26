@@ -59,7 +59,7 @@ export function AnnouncementTicker() {
   return (
     // The top of the timeline's column: on phones the column starts here.
     <div className="timeline-item bg-background px-4 pt-4 pb-3">
-      <div className="flex items-center gap-3 border-[1.5px] border-[var(--frame)] bg-card px-3 h-10">
+      <div className="flex items-center gap-3 border border-[var(--frame)] bg-card px-3 h-10">
         <span className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-primary">
           <span className="relative">
             <Megaphone className="h-4 w-4" />

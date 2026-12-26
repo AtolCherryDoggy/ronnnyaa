@@ -1,8 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { Package } from "lucide-react";
 import { Badge } from "~/components/ui/badge";
-import { query } from "~/lib/naru";
 import { getReadOnlyMarkdownInstance } from "~/lib/markdown-utils";
+import { query } from "~/lib/naru";
 
 interface InventoryEntry {
   itemId: string;

@@ -405,7 +405,7 @@ button:active,
   --accent: var(--ground-sunk);
   --accent-foreground: var(--theme);
   --destructive: var(--accent-color);
-  --border: #a6adb1;
+  --border: color-mix(in srgb, var(--theme) 13%, transparent);
   --input: var(--theme-soft);
   --ring: var(--accent-color);
   --sidebar: var(--ground-raised);
@@ -473,7 +473,7 @@ button:active,
   --accent: var(--ground-sunk);
   --accent-foreground: var(--theme);
   --destructive: var(--accent-color);
-  --border: #2f3338;
+  --border: color-mix(in srgb, var(--theme) 13%, transparent);
   --input: #73797f;
   --ring: var(--accent-color);
   --blossom-ink: var(--accent-color);
@@ -503,7 +503,6 @@ button.bg-primary:hover {
 a.nav-active-block,
 a.nav-active-block:hover {
   background-color: var(--nav-active);
-  border: 1.5px solid var(--frame);
 }
 .nav-active-tint {
   background-color: color-mix(in srgb, var(--nav-active-text) 14%, transparent);
@@ -561,36 +560,9 @@ body,
   color: inherit;
 }
 
-/* Snow over the background photo and under the page (Snowfall): each flake
-   falls the height of the screen, drifting sideways by its own --drift. */
-.snowfall {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-}
-.snowfall span {
-  position: absolute;
-  top: -0.625rem;
-  border-radius: 50%;
-  background: #fff;
-  animation: snowfall linear infinite;
-  will-change: transform;
-}
-@keyframes snowfall {
-  to {
-    transform: translate3d(var(--drift), 105vh, 0);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .snowfall {
-    display: none;
-  }
-}
 /* Phones: the home timeline lets the photo through. The page itself goes
    clear, and the composer and the posts become one framed column of paper,
-   inset from the edges: the photo and the snow show at the sides, while the
+   inset from the edges: the photo shows at the sides, while the
    posts stay joined so the timeline reads as one. */
 @media (max-width: 767px) {
   .app-main:has(.home-timeline) {
@@ -600,12 +572,12 @@ body,
      posts' own light lines, as on wide screens. */
   .home-timeline .timeline-item {
     margin: 0 0.75rem;
-    border-left: 1.5px solid var(--frame);
-    border-right: 1.5px solid var(--frame);
+    border-left: 1px solid var(--frame);
+    border-right: 1px solid var(--frame);
     overflow: hidden;
   }
   .home-timeline > div > .timeline-item:first-child {
-    border-top: 1.5px solid var(--frame);
+    border-top: 1px solid var(--frame);
   }
 }
 
@@ -643,7 +615,7 @@ body,
   position: relative;
   isolation: isolate;
   background: var(--card);
-  border: 1.5px solid var(--frame);
+  border: 1px solid var(--frame);
   border-radius: 0;
 }
 
@@ -762,12 +734,6 @@ textarea.composer-input:focus-visible {
   outline: none;
 }
 
-/* The UI kit's primary buttons: solid accent with a frame, no glow. */
-button.bg-primary,
-a.bg-primary {
-  border: 1.5px solid var(--frame);
-}
-
 .font-display {
   letter-spacing: -0.01em;
 }
@@ -827,11 +793,14 @@ textarea,
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(
-    ellipse at center,
-    transparent 55%,
-    rgb(0 0 0 / 0.3) 100%
-  );
+  /* A quiet light over the table, and the edges in the dark. */
+  background:
+    radial-gradient(
+      ellipse 58% 70% at 50% 38%,
+      rgb(178 200 214 / 0.13),
+      transparent 70%
+    ),
+    radial-gradient(ellipse at center, transparent 45%, rgb(0 0 0 / 0.5) 100%);
 }
 .prose blockquote {
   font-family: var(--font-display);
@@ -1008,7 +977,7 @@ h2 .profile-badge {
   position: relative;
   background: #fbf3dc;
   color: #2e2a20;
-  border: 1.5px solid #6b5a3a;
+  border: 1px solid #6b5a3a;
   padding-left: 1.4rem;
   font-size: 0.875rem;
 }
@@ -1093,14 +1062,14 @@ h2 .profile-badge {
 .events-tabs {
   display: flex;
   gap: 0.25rem;
-  border-bottom: 1.5px solid var(--frame);
+  border-bottom: 1px solid var(--frame);
 }
 .events-tabs button {
   padding: 0.45rem 1.1rem;
-  margin-bottom: -1.5px;
+  margin-bottom: -1px;
   font-weight: 600;
   color: var(--muted-foreground);
-  border: 1.5px solid transparent;
+  border: 1px solid transparent;
   border-bottom: none;
 }
 .events-tabs button.is-open {
@@ -1270,7 +1239,7 @@ h2 .profile-badge {
 .cropper-round {
   position: absolute;
   inset: 0;
-  border-radius: 999px;
+  border-radius: 28%;
   box-shadow: 0 0 0 999px rgb(0 0 0 / 0.55);
   outline: 2px solid rgb(255 255 255 / 0.8);
   pointer-events: none;
@@ -1529,7 +1498,7 @@ h2 .profile-badge {
   height: 2.5rem;
   background: #0d0f11;
   border: 0 solid #4e5359;
-  border-width: 1.5px 0;
+  border-width: 1px 0;
   color: #efece4;
 }
 .scoreboard > div {
@@ -1542,7 +1511,7 @@ h2 .profile-badge {
   padding: 0 0.5625rem;
 }
 .scoreboard > div + div {
-  border-left: 1.5px solid #2f3338;
+  border-left: 1px solid #2f3338;
 }
 .scoreboard .tile {
   width: 1.25rem;
@@ -1584,10 +1553,13 @@ h2 .profile-badge {
   display: none;
 }
 @media (min-width: 768px) {
+  /* Joined to the column below it. */
+  .board-bar {
+    padding-top: calc(var(--bar) - 3rem);
+  }
   .scoreboard {
     height: 3rem;
-    border-width: 1.5px;
-    box-shadow: inset 0 0 0 3px #15181b;
+    border-width: 1px 1px 0;
   }
   .scoreboard > div {
     gap: 0.875rem;
@@ -1617,7 +1589,6 @@ h2 .profile-badge {
   flex: none;
   align-items: center;
   justify-content: center;
-  border: 1px solid #c9c2ad;
   border-radius: 4px;
   background: linear-gradient(#fffdf6, var(--ivory) 60%);
   box-shadow:

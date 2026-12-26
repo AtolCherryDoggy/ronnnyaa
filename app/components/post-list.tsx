@@ -197,7 +197,7 @@ export const PostList = forwardRef<PostListRef, PostListProps>(
       <div>
         {allPosts.length === 0 ? (
           // In the timeline's column, so phones keep it framed like the posts
-          <div className="timeline-item bg-card border-b-[1.5px] border-[var(--frame)] md:border-b-0">
+          <div className="timeline-item bg-card border-b border-[var(--frame)] md:border-b-0">
             <EmptyState
               iconElement={<span className="text-2xl">📝</span>}
               title="아직 게시물이 없습니다"

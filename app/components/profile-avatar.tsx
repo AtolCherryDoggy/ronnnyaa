@@ -44,7 +44,7 @@ export function ProfileAvatar({
   showOnlineStatus = false,
 }: ProfileAvatarProps) {
   const gradient = getGradientForUser(username, name);
-  const baseClasses = `bg-gradient-to-br ${gradient} rounded-full flex items-center justify-center overflow-hidden`;
+  const baseClasses = `bg-gradient-to-br ${gradient} rounded-[28%] flex items-center justify-center overflow-hidden`;
   const sizeClass = sizeClasses[size];
   const iconSizeClass = iconSizeClasses[size];
   const onlineIndicatorSizeClass = onlineIndicatorSizeClasses[size];

@@ -28,8 +28,8 @@ import {
   BackToAdmin,
   formatDateTime,
   PageHeader,
-  type Role,
   ROLE_CONFIG,
+  type Role,
   RoleBadge,
 } from "~/components/admin/ui";
 import { LoadingState } from "~/components/shared/LoadingState";
@@ -426,7 +426,7 @@ function MemberCard({
         <CardContent className="p-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3 flex-1 min-w-0">
-              <div className="w-10 h-10 bg-gradient-to-br from-primary to-lilac rounded-full flex items-center justify-center text-primary-foreground font-medium flex-shrink-0">
+              <div className="w-10 h-10 bg-gradient-to-br from-primary to-lilac rounded-[28%] flex items-center justify-center text-primary-foreground font-medium flex-shrink-0">
                 {displayName.charAt(0).toUpperCase()}
               </div>
               <div className="flex-1 min-w-0">

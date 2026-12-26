@@ -13,6 +13,10 @@ import { useId, useState } from "react";
 import { Link } from "react-router";
 import { toast } from "sonner";
 import {
+  APPLICATIONS_KEY,
+  type ReviewedApplication,
+} from "~/components/admin/types";
+import {
   AdminGate,
   BackToAdmin,
   formatDateTime,
@@ -25,10 +29,6 @@ import {
   TableHeader,
   TableRow,
 } from "~/components/admin/ui";
-import {
-  APPLICATIONS_KEY,
-  type ReviewedApplication,
-} from "~/components/admin/types";
 import { LoadingState } from "~/components/shared/LoadingState";
 import { Button } from "~/components/ui/button";
 import {

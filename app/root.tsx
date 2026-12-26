@@ -8,14 +8,13 @@ import {
   Scripts,
   ScrollRestoration,
 } from "react-router";
+import { AchievementWatcher } from "~/components/achievements";
 import { AppLayout } from "~/components/app-layout";
 import { BackgroundPhoto } from "~/components/background-photo";
-import { AchievementWatcher } from "~/components/achievements";
 import {
   CommunityOwnerLook,
   CommunityThemeInjector,
 } from "~/components/community-theme-injector";
-import { Snowfall } from "~/components/snowfall";
 import { SparkleCursor } from "~/components/sparkle-cursor";
 import { Toaster } from "~/components/ui/sonner";
 import { UpdateNotifier } from "~/components/update-notifier";
@@ -39,7 +38,10 @@ const queryClient = new QueryClient({
 export function meta() {
   return [
     { title: "Showtime! 리치 케이지" },
-    { name: "description", content: "마작 커뮤니티 <Showtime! 리치 케이지> 2기" },
+    {
+      name: "description",
+      content: "마작 커뮤니티 <Showtime! 리치 케이지> 2기",
+    },
     { name: "theme-color", content: "#111215" },
   ];
 }
@@ -77,7 +79,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
       </head>
       <body>
         <BackgroundPhoto />
-        <Snowfall />
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           {children}
           <SparkleCursor />

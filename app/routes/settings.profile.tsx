@@ -22,13 +22,13 @@ import { Spinner } from "~/components/ui/spinner";
 import { Textarea } from "~/components/ui/textarea";
 import { useAuth } from "~/hooks/useAuth";
 import { SESSION_KEY } from "~/hooks/useSession";
+import { getGradientForUser } from "~/lib/gradient-utils";
 import { errorMessage, mutate, query } from "~/lib/naru";
 import {
   ALLOWED_IMAGE_TYPES,
   MAX_IMAGE_FILE_SIZE,
   uploadImage,
 } from "~/lib/upload-image";
-import { getGradientForUser } from "~/lib/gradient-utils";
 
 import type { Profile } from "~/types/profile";
 
@@ -399,7 +399,7 @@ export default function ProfileSettings() {
                       className="border-2 border-border"
                     />
                     {isUploadingProfilePicture && (
-                      <div className="absolute inset-0 bg-black bg-opacity-50 rounded-full flex items-center justify-center">
+                      <div className="absolute inset-0 bg-black bg-opacity-50 rounded-[28%] flex items-center justify-center">
                         <Spinner className="h-5 w-5 text-white" />
                       </div>
                     )}
@@ -746,7 +746,7 @@ export default function ProfileSettings() {
                             <img
                               src={profile.profile_picture_url}
                               alt="현재 프로필 사진"
-                              className="w-6 h-6 rounded-full object-cover border"
+                              className="w-6 h-6 rounded-[28%] object-cover border"
                             />
                             <span className="text-mint-ink font-medium">
                               설정됨

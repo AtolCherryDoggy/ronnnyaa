@@ -1,6 +1,6 @@
+import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft, LayoutList, MessageSquare } from "lucide-react";
 import { Link } from "react-router";
-import { useQuery } from "@tanstack/react-query";
 import { Spinner } from "~/components/ui/spinner";
 import { useAuth } from "~/hooks/useAuth";
 import { errorMessage, query } from "~/lib/naru";

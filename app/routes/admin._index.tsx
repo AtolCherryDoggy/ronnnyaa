@@ -18,8 +18,8 @@ import {
   ShieldCheck,
   ShoppingBag,
   SquareSlash,
-  UserCog,
   Trophy,
+  UserCog,
   Users,
   XCircle,
 } from "lucide-react";

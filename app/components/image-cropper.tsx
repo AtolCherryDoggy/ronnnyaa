@@ -15,7 +15,7 @@ interface Props {
   file: File;
   /** Width over height of what is kept: 1 for a square, 3 / 4 for tall. */
   aspect: number;
-  /** Shows a round guide (the picture is still saved square). */
+  /** Shows the profile picture's rounded square as a guide (the picture is still saved square). */
   round?: boolean;
   /** Width of the saved picture, in pixels. */
   outputWidth: number;

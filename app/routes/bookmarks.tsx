@@ -5,14 +5,14 @@ import { Link } from "react-router";
 import { LoginButton } from "~/components/LoginButton";
 import { PostCard } from "~/components/post-card";
 import { LoadingState } from "~/components/shared/LoadingState";
-import { Spinner } from "~/components/ui/spinner";
 import {
   Empty,
-  EmptyHeader,
-  EmptyTitle,
   EmptyDescription,
+  EmptyHeader,
   EmptyMedia,
+  EmptyTitle,
 } from "~/components/ui/empty";
+import { Spinner } from "~/components/ui/spinner";
 import { useAuth } from "~/hooks/useAuth";
 import { useCurrentInstance } from "~/hooks/useCurrentInstance";
 import { query } from "~/lib/naru";

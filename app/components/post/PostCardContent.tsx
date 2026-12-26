@@ -170,7 +170,9 @@ export function PostCardContent({
         <div
           ref={bodyRef}
           className={`post-body prose${folded && overflowing ? " post-body-folded" : ""}${weather ? " post-weather" : ""} dark:prose-invert ${
-            isReply ? "prose-sm text-[0.875rem]" : "prose-sm text-[0.9375rem]"
+            isReply
+              ? "prose-sm text-[0.875rem]"
+              : "prose-sm text-[0.9375rem] lg:text-[1.0625rem]"
           } max-w-none text-foreground leading-relaxed`}
           // biome-ignore lint/security/noDangerouslySetInnerHtml: sanitized html
           dangerouslySetInnerHTML={{ __html: html }}

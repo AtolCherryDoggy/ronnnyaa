@@ -4,23 +4,23 @@ import { useCallback, useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import { FeaturedBadge, ProfileBadges } from "~/components/badges";
 import { PostCard } from "~/components/post-card";
-import { ReplyContext } from "~/components/reply-context";
 import { ProfileAvatar } from "~/components/profile-avatar";
 import { ProfileInventory } from "~/components/profile-inventory";
+import { ReplyContext } from "~/components/reply-context";
 import { LoadingState } from "~/components/shared/LoadingState";
-import { Spinner } from "~/components/ui/spinner";
 import {
   Empty,
-  EmptyHeader,
-  EmptyTitle,
   EmptyDescription,
+  EmptyHeader,
   EmptyMedia,
+  EmptyTitle,
 } from "~/components/ui/empty";
+import { Spinner } from "~/components/ui/spinner";
 import { useAuth } from "~/hooks/useAuth";
 import { useCurrentInstance } from "~/hooks/useCurrentInstance";
-import { query, reasonOf } from "~/lib/naru";
 import { getGradientForUser } from "~/lib/gradient-utils";
 import { getReadOnlyMarkdownInstance } from "~/lib/markdown-utils";
+import { query, reasonOf } from "~/lib/naru";
 import type { Page, Post } from "~/types/post";
 import type { Profile } from "~/types/profile";
 

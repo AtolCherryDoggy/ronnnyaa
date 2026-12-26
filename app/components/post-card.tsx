@@ -262,7 +262,7 @@ export const PostCard = memo(function PostCard({
     // Only add bottom padding to deepest replies (those without children)
     const padding = isReply
       ? `${hasReplies ? "pt-2.5" : "py-2.5"} ${isContinuation ? "" : "pl-4"}`
-      : "px-5 py-4";
+      : "px-5 py-4 lg:px-6 lg:py-5";
     return { depth, isReply, cardSize, padding };
   }, [displayDepth, post.depth, post.replies, isContinuation]);
 
@@ -345,10 +345,10 @@ export const PostCard = memo(function PostCard({
 
         {/* Reply actions and reactions */}
         {!showEditForm && (
-          <div className={isReply ? "mt-1" : "mt-3"}>
+          <div className={isReply ? "mt-1" : "mt-2"}>
             {/* Action buttons row */}
             <div
-              className={`flex items-center flex-wrap ${
+              className={`flex items-center flex-wrap leading-none ${
                 isReply ? "gap-2" : "gap-4"
               }`}
             >
@@ -442,7 +442,7 @@ export const PostCard = memo(function PostCard({
             }
 
             return (
-              <div className="mt-2">
+              <div className={isReply ? "mt-2" : "mt-4"}>
                 {/* Show toggle button only if there are hidden replies */}
                 {hasHiddenReplies && !showAllReplies && !isReply && (
                   <button

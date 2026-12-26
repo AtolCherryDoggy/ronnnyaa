@@ -19,7 +19,7 @@ export function meta() {
  * random box's book is components/box-collection.tsx. */
 function ComingSoon() {
   return (
-    <p className="border-[1.5px] border-dashed border-[var(--frame)] px-4 py-16 text-center text-sm text-muted-foreground">
+    <p className="border border-dashed border-[var(--frame)] px-4 py-16 text-center text-sm text-muted-foreground">
       준비 중입니다.
     </p>
   );

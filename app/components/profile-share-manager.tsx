@@ -186,10 +186,10 @@ export function ProfileShareManager({
                               <img
                                 src={displayProfile.profile_picture_url}
                                 alt={displayProfile.name}
-                                className="w-10 h-10 rounded-full object-cover"
+                                className="w-10 h-10 rounded-[28%] object-cover"
                               />
                             ) : (
-                              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-400 to-purple-500 flex items-center justify-center text-white font-semibold">
+                              <div className="w-10 h-10 rounded-[28%] bg-gradient-to-br from-blue-400 to-purple-500 flex items-center justify-center text-white font-semibold">
                                 {displayProfile.name.charAt(0).toUpperCase()}
                               </div>
                             )}
@@ -227,7 +227,7 @@ export function ProfileShareManager({
                           </>
                         ) : (
                           <>
-                            <div className="w-10 h-10 rounded-full bg-muted flex items-center justify-center">
+                            <div className="w-10 h-10 rounded-[28%] bg-muted flex items-center justify-center">
                               <Users className="h-5 w-5 text-muted-foreground" />
                             </div>
                             <div className="flex-1">
@@ -305,10 +305,10 @@ export function ProfileShareManager({
                                 <img
                                   src={displayProfile.profile_picture_url}
                                   alt={displayProfile.name}
-                                  className="w-10 h-10 rounded-full object-cover"
+                                  className="w-10 h-10 rounded-[28%] object-cover"
                                 />
                               ) : (
-                                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-400 to-purple-500 flex items-center justify-center text-white font-semibold">
+                                <div className="w-10 h-10 rounded-[28%] bg-gradient-to-br from-blue-400 to-purple-500 flex items-center justify-center text-white font-semibold">
                                   {displayProfile.name.charAt(0).toUpperCase()}
                                 </div>
                               )}
@@ -362,7 +362,7 @@ export function ProfileShareManager({
                             </>
                           ) : (
                             <>
-                              <div className="w-10 h-10 rounded-full bg-muted flex items-center justify-center">
+                              <div className="w-10 h-10 rounded-[28%] bg-muted flex items-center justify-center">
                                 <Users className="h-5 w-5 text-muted-foreground" />
                               </div>
                               <div className="flex-1">
@@ -465,10 +465,10 @@ export function ProfileShareManager({
                                     <img
                                       src={primaryProfile.profile_picture_url}
                                       alt={primaryProfile.name}
-                                      className="w-6 h-6 rounded-full object-cover"
+                                      className="w-6 h-6 rounded-[28%] object-cover"
                                     />
                                   ) : (
-                                    <div className="w-6 h-6 rounded-full bg-gradient-to-br from-blue-400 to-purple-500 flex items-center justify-center text-white text-xs font-semibold">
+                                    <div className="w-6 h-6 rounded-[28%] bg-gradient-to-br from-blue-400 to-purple-500 flex items-center justify-center text-white text-xs font-semibold">
                                       {primaryProfile.name
                                         .charAt(0)
                                         .toUpperCase()}

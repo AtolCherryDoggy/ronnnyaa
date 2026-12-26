@@ -29,7 +29,7 @@ export function ProfileSwitcher({ compact = false }: ProfileSwitcherProps) {
   if (!currentProfile || availableProfiles.length === 0) {
     if (isLoading) {
       return compact ? (
-        <Skeleton className="h-10 w-10 rounded-full" />
+        <Skeleton className="h-10 w-10 rounded-[28%]" />
       ) : (
         <Skeleton className="h-10 w-full rounded-full" />
       );
@@ -55,8 +55,8 @@ export function ProfileSwitcher({ compact = false }: ProfileSwitcherProps) {
           variant="outline"
           className={
             compact
-              ? "h-auto p-2 rounded-full"
-              : "h-auto p-2 justify-start space-x-2 rounded-md"
+              ? "h-auto p-2 border-transparent bg-foreground/6"
+              : "h-auto p-2 justify-start space-x-2 rounded-md border-transparent bg-foreground/6"
           }
         >
           <ProfileAvatar

@@ -209,10 +209,10 @@ function ProfileList({
                 <img
                   src={profile.avatar_url}
                   alt={profile.profile_name}
-                  className="w-12 h-12 rounded-full object-cover"
+                  className="w-12 h-12 rounded-[28%] object-cover"
                 />
               ) : (
-                <div className="w-12 h-12 rounded-full bg-muted flex items-center justify-center text-muted-foreground font-semibold">
+                <div className="w-12 h-12 rounded-[28%] bg-muted flex items-center justify-center text-muted-foreground font-semibold">
                   {profile.profile_name.charAt(0).toUpperCase()}
                 </div>
               )}

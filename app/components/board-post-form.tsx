@@ -7,8 +7,8 @@ import { errorMessage, mutate } from "~/lib/naru";
 import {
   ALLOWED_IMAGE_TYPES,
   MAX_IMAGE_FILE_SIZE,
-  uploadImage,
   pastedImages,
+  uploadImage,
 } from "~/lib/upload-image";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";

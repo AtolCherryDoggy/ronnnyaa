@@ -3,6 +3,12 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Bot, Copy, Eye, EyeOff, Key, Plus, Trash2 } from "lucide-react";
 import { useId, useState } from "react";
+import { toast } from "sonner";
+import {
+  AdminGate,
+  BackToAdmin,
+  PageHeader,
+} from "~/components/community-admin-kit";
 import { Button } from "~/components/ui/button";
 import {
   Card,
@@ -20,16 +26,10 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "~/components/ui/dialog";
-import {
-  AdminGate,
-  BackToAdmin,
-  PageHeader,
-} from "~/components/community-admin-kit";
 import { Input } from "~/components/ui/input";
 import { Label } from "~/components/ui/label";
 import { Skeleton } from "~/components/ui/skeleton";
 import { Textarea } from "~/components/ui/textarea";
-import { toast } from "sonner";
 import { useCurrentInstance } from "~/hooks/useCurrentInstance";
 import { errorMessage, mutate, query } from "~/lib/naru";
 

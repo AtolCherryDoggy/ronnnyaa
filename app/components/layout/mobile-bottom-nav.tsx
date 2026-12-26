@@ -44,7 +44,7 @@ export function MobileBottomNav({
 
   return (
     <nav className="hand-bar fixed bottom-0 left-0 right-0 z-[44] md:hidden">
-      <div className="hand mx-auto flex items-center justify-around h-[3.75rem] rounded-lg bg-card border-[1.5px] border-[var(--frame)] px-2">
+      <div className="hand mx-auto flex items-center justify-around h-[3.75rem] rounded-lg bg-card border border-[var(--frame)] px-2">
         {navItems.map((item) => {
           const Icon = item.icon;
           const active = isActivePath(item.to);

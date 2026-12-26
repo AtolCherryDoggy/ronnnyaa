@@ -75,7 +75,7 @@ export function PostPreview({ postUrl, currentProfileId }: PostPreviewProps) {
     return (
       <div className="border border-border rounded-lg p-3 bg-card my-2">
         <div className="flex items-start gap-3">
-          <Skeleton className="h-10 w-10 rounded-full" />
+          <Skeleton className="h-10 w-10 rounded-[28%]" />
           <div className="flex-1 space-y-2">
             <Skeleton className="h-4 w-32" />
             <Skeleton className="h-4 w-full" />

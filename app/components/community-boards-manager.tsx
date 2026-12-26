@@ -3,6 +3,7 @@
 import { Edit2, LayoutList, Plus, Save, Trash2, X } from "lucide-react";
 import { useCallback, useEffect, useId, useState } from "react";
 import { toast } from "sonner";
+import { Checkbox } from "~/components/community-admin-kit";
 import { Button } from "~/components/ui/button";
 import {
   Card,
@@ -21,7 +22,6 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "~/components/ui/dialog";
-import { Checkbox } from "~/components/community-admin-kit";
 import { Input } from "~/components/ui/input";
 import { Label } from "~/components/ui/label";
 import { Skeleton } from "~/components/ui/skeleton";

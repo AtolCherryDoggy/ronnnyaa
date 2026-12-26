@@ -2,18 +2,18 @@ import { CheckCheck, Clock, MessageCircle, Plus, Users } from "lucide-react";
 import { useCallback, useEffect, useId, useState } from "react";
 import { Link } from "react-router";
 import { LoginButton } from "~/components/LoginButton";
+import { useLive } from "~/components/messages/useLive";
 import { ProfileAvatar } from "~/components/profile-avatar";
+import { LoadingState } from "~/components/shared/LoadingState";
 import {
   Empty,
-  EmptyHeader,
-  EmptyTitle,
   EmptyDescription,
+  EmptyHeader,
   EmptyMedia,
+  EmptyTitle,
 } from "~/components/ui/empty";
-import { LoadingState } from "~/components/shared/LoadingState";
 import { useAuth } from "~/hooks/useAuth";
 import { useCurrentInstance } from "~/hooks/useCurrentInstance";
-import { useLive } from "~/components/messages/useLive";
 import { errorMessage, mutate, query } from "~/lib/naru";
 import type { Conversation, GroupChat } from "~/types/message";
 import type { Profile } from "~/types/profile";

@@ -49,7 +49,7 @@ export function MastodonLayout({
           <div className="sticky top-0 z-40 pointer-events-none md:hidden">
             <div className="live-strip" />
             <header
-              className={`pointer-events-auto bg-card border-b-[1.5px] border-[var(--frame)] px-4 h-14 flex items-center gap-3 transition-transform duration-300 ${headerHidden ? "-translate-y-full" : "translate-y-0"}`}
+              className={`pointer-events-auto bg-card border-b border-[var(--frame)] px-4 h-14 flex items-center gap-3 transition-transform duration-300 ${headerHidden ? "-translate-y-full" : "translate-y-0"}`}
             >
               <MobileNavDrawer
                 communityName={communityName}

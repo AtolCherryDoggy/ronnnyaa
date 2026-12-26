@@ -13,8 +13,8 @@ import { useState } from "react";
 import { Link } from "react-router";
 import { toast } from "sonner";
 import {
-  type ApplicationFormValues,
   ApplicationFormFields,
+  type ApplicationFormValues,
 } from "~/components/admin/application-form";
 import { Markdown, PageHeader, StatusBadge } from "~/components/admin/ui";
 import { LoadingState } from "~/components/shared/LoadingState";

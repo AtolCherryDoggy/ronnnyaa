@@ -1,13 +1,3 @@
-import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { useAuth } from "~/hooks/useAuth";
-import { useCurrentInstance } from "~/hooks/useCurrentInstance";
-import { useImageUpload } from "~/hooks/useImageUpload";
-import { pastedImages } from "~/lib/upload-image";
-import { useLive } from "~/components/messages/useLive";
-import { errorMessage, mutate } from "~/lib/naru";
-import type { GroupChatInfo, GroupChatMessagePage } from "~/types/message";
-import type { Route } from "./+types/group-chats.$group_chat_id";
-
 import {
   ArrowLeft,
   Check,
@@ -21,13 +11,14 @@ import {
   Users,
   X,
 } from "lucide-react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import { toast } from "sonner";
 import { GroupChatMessageReactions } from "~/components/GroupChatMessageReactions";
 import { LoginButton } from "~/components/LoginButton";
 import { MessageBubble } from "~/components/MessageBubble";
+import { useLive } from "~/components/messages/useLive";
 import { ProfileAvatar } from "~/components/profile-avatar";
-import { Spinner } from "~/components/ui/spinner";
 import {
   Dialog,
   DialogContent,
@@ -35,6 +26,14 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "~/components/ui/dialog";
+import { Spinner } from "~/components/ui/spinner";
+import { useAuth } from "~/hooks/useAuth";
+import { useCurrentInstance } from "~/hooks/useCurrentInstance";
+import { useImageUpload } from "~/hooks/useImageUpload";
+import { errorMessage, mutate } from "~/lib/naru";
+import { pastedImages } from "~/lib/upload-image";
+import type { GroupChatInfo, GroupChatMessagePage } from "~/types/message";
+import type { Route } from "./+types/group-chats.$group_chat_id";
 
 export function meta(_args: Route.MetaArgs) {
   return [

@@ -11,12 +11,12 @@ import {
 } from "lucide-react";
 import {
   lazy,
+  type ReactNode,
   Suspense,
   useCallback,
   useEffect,
   useRef,
   useState,
-  type ReactNode,
 } from "react";
 import { Button } from "~/components/ui/button";
 import { Input } from "~/components/ui/input";
@@ -24,9 +24,9 @@ import { Spinner } from "~/components/ui/spinner";
 import { Textarea } from "~/components/ui/textarea";
 import { useAuth } from "~/hooks/useAuth";
 import { useImageUpload } from "~/hooks/useImageUpload";
-import { pastedImages } from "~/lib/upload-image";
 import { useMarkdownWithMentions } from "~/hooks/useMarkdownWithMentions";
 import { query } from "~/lib/naru";
+import { pastedImages } from "~/lib/upload-image";
 import type { PostImage } from "~/types/post";
 import type { Profile } from "~/types/profile";
 import { MarkdownHelpModal } from "./markdown-help-modal";

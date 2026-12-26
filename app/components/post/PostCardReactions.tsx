@@ -121,7 +121,7 @@ export function PostCardReactions({
             data-tour="post-react"
             onClick={() => setOpenReactionSelector(!openReactionSelector)}
             className={`reaction-selector inline-flex items-center gap-1 ${
-              isReply ? "text-[0.8125rem]" : "text-sm"
+              isReply ? "text-[0.8125rem]" : "text-sm leading-none"
             } text-muted-foreground hover:text-primary transition-colors`}
           >
             <Smile className={isReply ? "h-3.5 w-3.5" : "h-4 w-4"} />
@@ -129,7 +129,7 @@ export function PostCardReactions({
           </button>
 
           {openReactionSelector && (
-            <div className="reaction-selector basis-full mt-1 bg-popover border-[1.5px] border-[var(--frame)] p-2 flex flex-wrap gap-1">
+            <div className="reaction-selector basis-full mt-1 bg-popover border border-[var(--frame)] p-2 flex flex-wrap gap-1">
               {reactionsByRecent().map(({ emoji, label }) => (
                 <button
                   type="button"

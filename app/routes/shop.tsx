@@ -518,7 +518,7 @@ export default function ShopPage() {
                   </div>
                   {using === entry.itemId && (
                     <form
-                      className="mb-3 space-y-2 border-[1.5px] border-[var(--frame)] bg-background p-3"
+                      className="mb-3 space-y-2 border border-[var(--frame)] bg-background p-3"
                       onSubmit={(e) => {
                         e.preventDefault();
                         if (mode === "transfer") transfer.mutate(entry);

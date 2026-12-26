@@ -10,27 +10,27 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router";
 import { toast } from "sonner";
 import { DirectMessageReactions } from "~/components/DirectMessageReactions";
+import { LoginButton } from "~/components/LoginButton";
+import { MessageBubble } from "~/components/MessageBubble";
+import { useLive } from "~/components/messages/useLive";
+import { ProfileAvatar } from "~/components/profile-avatar";
+import {
+  Empty,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "~/components/ui/empty";
+import { Spinner } from "~/components/ui/spinner";
+import { useAuth } from "~/hooks/useAuth";
+import { useCurrentInstance } from "~/hooks/useCurrentInstance";
+import { errorMessage, mutate, reasonOf } from "~/lib/naru";
 import {
   ALLOWED_IMAGE_TYPES,
   MAX_IMAGE_FILE_SIZE,
-  uploadImage,
   pastedImages,
+  uploadImage,
 } from "~/lib/upload-image";
-import { LoginButton } from "~/components/LoginButton";
-import { MessageBubble } from "~/components/MessageBubble";
-import { ProfileAvatar } from "~/components/profile-avatar";
-import { Spinner } from "~/components/ui/spinner";
-import {
-  Empty,
-  EmptyHeader,
-  EmptyTitle,
-  EmptyDescription,
-  EmptyMedia,
-} from "~/components/ui/empty";
-import { useAuth } from "~/hooks/useAuth";
-import { useCurrentInstance } from "~/hooks/useCurrentInstance";
-import { useLive } from "~/components/messages/useLive";
-import { errorMessage, mutate, reasonOf } from "~/lib/naru";
 import type { ConversationThread } from "~/types/message";
 import type { Route } from "./+types/messages.$username";
 

@@ -15,19 +15,19 @@ import { useId, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import { toast } from "sonner";
 import {
-  type ApplicationFormValues,
   ApplicationFormFields,
+  type ApplicationFormValues,
 } from "~/components/admin/application-form";
+import {
+  APPLICATIONS_KEY,
+  type ReviewedApplication,
+} from "~/components/admin/types";
 import {
   Markdown,
   Notice,
   PageHeader,
   StatusBadge,
 } from "~/components/admin/ui";
-import {
-  APPLICATIONS_KEY,
-  type ReviewedApplication,
-} from "~/components/admin/types";
 import { LoadingState } from "~/components/shared/LoadingState";
 import { Button } from "~/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/card";

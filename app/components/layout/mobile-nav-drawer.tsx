@@ -1,24 +1,24 @@
-import { useEffect, useState } from "react";
 import {
   Bell,
   Bookmark,
   Home,
-  LogOut,
   LayoutList,
+  LogOut,
   Megaphone,
   Menu,
   MessageCircle,
   MessagesSquare,
   PartyPopper,
   PenSquare,
+  ScrollText,
   Search,
   Settings,
-  ScrollText,
-  ShoppingBag,
   ShieldCheck,
+  ShoppingBag,
   User,
   UserCheck,
 } from "lucide-react";
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router";
 import { BalancePill } from "~/components/balance-pill";
 import { MENU_EVENT } from "~/components/onboarding-tour";

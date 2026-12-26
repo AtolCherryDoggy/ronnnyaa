@@ -168,7 +168,7 @@ export function AchievementsTab() {
             return (
               <li
                 key={a.key}
-                className="flex items-center gap-2 border-[1.5px] border-dashed border-[var(--frame)] bg-background p-3 text-muted-foreground"
+                className="flex items-center gap-2 border border-dashed border-[var(--frame)] bg-background p-3 text-muted-foreground"
               >
                 <Lock className="h-4 w-4" />
                 <span className="font-semibold">숨겨진 업적</span>
@@ -182,7 +182,7 @@ export function AchievementsTab() {
           return (
             <li
               key={a.key}
-              className="border-[1.5px] border-[var(--frame)] bg-background p-3"
+              className="border border-[var(--frame)] bg-background p-3"
             >
               <span className="font-semibold">{a.name}</span>
               <div className="mt-2 flex items-center gap-2">

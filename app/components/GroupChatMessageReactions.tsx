@@ -128,7 +128,7 @@ export function GroupChatMessageReactions({
           {openReactionSelector && (
             <div
               ref={pickerRef}
-              className={`absolute ${openBelow ? "top-full mt-2" : "bottom-full mb-2"} bg-popover border-[1.5px] border-[var(--frame)] p-2 grid grid-cols-7 gap-1 w-max max-h-56 overflow-y-auto z-10 ${
+              className={`absolute ${openBelow ? "top-full mt-2" : "bottom-full mb-2"} bg-popover border border-[var(--frame)] p-2 grid grid-cols-7 gap-1 w-max max-h-56 overflow-y-auto z-10 ${
                 isFromMe ? "right-0" : "left-0"
               }`}
             >
