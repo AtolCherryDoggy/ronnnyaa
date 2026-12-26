@@ -783,34 +783,12 @@ textarea,
   caret-color: var(--accent-color);
 }
 
-/* Timeline posts: a bar slides in at the left edge under the pointer, and
-   the block gives a little when pressed (not where something is being
-   written). New posts drop in from above. */
+/* Timeline posts: the block gives a little when pressed (not where something
+   is being written). New posts drop in from above. */
 .timeline-item {
   position: relative;
   animation: timeline-in 0.35s ease-out backwards;
   transition: transform 0.1s ease-out;
-}
-.timeline-item:has([data-post-card])::before {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 4px;
-  background: var(--accent-color);
-  transform: scaleY(0);
-  transform-origin: top;
-  transition: transform 0.2s ease-out;
-  pointer-events: none;
-  z-index: 1;
-}
-/* An announcement's left edge is red already: ivory there, as its stick. */
-.timeline-item:has(.bg-announce)::before {
-  background: #f6f3ea;
-}
-@media (hover: hover) {
-  .timeline-item:hover::before {
-    transform: scaleY(1);
-  }
 }
 .timeline-item:active {
   transform: translateY(1px);
@@ -829,18 +807,17 @@ textarea,
     animation: none;
     transition: none;
   }
-  .timeline-item:has([data-post-card])::before {
-    transition: none;
-  }
 }
 
 /* A softer mood: paper with a faint grain, the photo dimmed at its edges,
    and quotes set in the serif of the titles. */
+.framed,
 .bg-card,
 .bg-table,
 .app-main {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.28 0 0 0 0 0.18 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
+.dark .framed,
 .dark .bg-card,
 .dark .bg-table,
 .dark .app-main {
