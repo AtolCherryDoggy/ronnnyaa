@@ -365,8 +365,7 @@ button:active,
    BLOCKS: three colours and framed blocks.
    Light: marble greys, ink text; dark: ink black. In both, the accent is the
    red of the mahjong tiles, with small touches of their green.
-   No blur and no soft shadows: each block has a thin solid frame and its
-   top right corner cut off. 
+   No blur and no soft shadows: each block has a thin solid frame. 
    ====================================================================== */
 
 :root {
@@ -386,7 +385,6 @@ button:active,
   /* The menu's current page: its block, and its tint and text on phones. */
   --nav-active: var(--fill);
   --nav-active-text: var(--accent-color);
-  --cut: 0.75rem;
 
   --radius: 0.375rem;
   --radius-2xl: 0.375rem;
@@ -677,40 +675,14 @@ body,
   backdrop-filter: none !important;
 }
 
-/* A framed block with its top right corner cut. The diagonal is drawn by
-   ::before so the frame runs unbroken around the cut. */
+/* A framed block: square, with a thin solid frame. It stays a layer of its
+   own, so what is stacked inside never rises over its neighbours. */
 @utility framed {
   position: relative;
+  isolation: isolate;
   background: var(--card);
   border: 1.5px solid var(--frame);
   border-radius: 0;
-  clip-path: polygon(
-    0 0,
-    calc(100% - var(--cut)) 0,
-    100% var(--cut),
-    100% 100%,
-    0 100%
-  );
-  &::before {
-    content: "";
-    position: absolute;
-    top: -1.5px;
-    right: -1.5px;
-    width: var(--cut);
-    height: var(--cut);
-    background: linear-gradient(
-      to bottom left,
-      transparent calc(50% - 1px),
-      var(--frame) calc(50% - 1px),
-      var(--frame) calc(50% + 0.75px),
-      transparent calc(50% + 0.75px)
-    );
-    pointer-events: none;
-    z-index: 2;
-  }
-}
-.framed-sm {
-  --cut: 0.5rem;
 }
 
 /* Announcements: a card of its own. Pine green warming into gold toward the
