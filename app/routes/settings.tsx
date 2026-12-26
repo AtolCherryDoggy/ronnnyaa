@@ -176,11 +176,11 @@ export default function Settings() {
                     <Sparkles className="h-6 w-6 text-primary-foreground" />
                   </div>
                   <h2 className="text-xl font-bold text-foreground">
-                    반짝이 커서 {sparkles.on ? "끄기" : "켜기"}
+                    별가루 커서 {sparkles.on ? "끄기" : "켜기"}
                   </h2>
                 </div>
                 <p className="text-muted-foreground ml-16">
-                  마우스를 따라다니는 반짝이를 켜고 끕니다
+                  마우스를 따라다니는 별가루를 켜고 끕니다
                 </p>
               </div>
             </button>

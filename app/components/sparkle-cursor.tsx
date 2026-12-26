@@ -1,14 +1,16 @@
 import { useEffect, useSyncExternalStore } from "react";
 
-// Red, green, gold and white sparkles shaken off the pointer as it moves,
-// twinkling as they fall and fading to specks of dust. Computers only (a
+// Stardust shaken off the pointer as it moves: white and pale gold specks,
+// with a small star now and then, drifting down and fading. Computers only (a
 // fine pointer that hovers), not for those who ask for less motion, and
 // off when the viewer turns it off (kept in this browser). The canvas is
 // drawn only while sparkles are in the air, so a still page costs nothing.
 
-const COLOURS = ["#E24B4A", "#97C459", "#FAC775", "#ffffff"];
+const COLOURS = ["#ffffff", "#fff3d2", "#f1d492", "#d6deea"];
+// Deeper gold on the light theme, where pale specks would not show.
+const COLOURS_LIGHT = ["#b98d34", "#cfa448", "#e4c67c", "#ffffff"];
 const KEY = "commung-sparkle-cursor";
-const EVERY_MS = 40; // at most one sparkle this often
+const EVERY_MS = 40; // at most one pinch of dust this often
 
 let enabled = true;
 try {
@@ -45,6 +47,7 @@ interface Sparkle {
   vy: number;
   life: number;
   size: number;
+  star: boolean;
   colour: string;
   twinkle: number;
 }
@@ -85,23 +88,22 @@ export function SparkleCursor() {
         s.x += s.vx;
         s.y += s.vy;
         s.vx *= 0.98;
-        s.twinkle += 0.3;
-        s.life -= 0.014;
-        ctx.globalAlpha = Math.max(s.life, 0);
-        ctx.strokeStyle = s.colour;
+        s.twinkle += 0.16;
+        s.life -= 0.013;
+        const glow = 0.6 + 0.4 * Math.abs(Math.sin(s.twinkle));
+        ctx.globalAlpha = Math.max(s.life, 0) * glow;
         ctx.fillStyle = s.colour;
-        if (s.life > 0.45) {
-          // A twinkling cross, then (below) a speck of dust.
-          const r = s.size * (0.6 + 0.4 * Math.abs(Math.sin(s.twinkle)));
-          ctx.lineWidth = 1.2;
-          ctx.beginPath();
-          ctx.moveTo(s.x - r, s.y);
-          ctx.lineTo(s.x + r, s.y);
+        ctx.beginPath();
+        if (s.star) {
+          // Four thin points, shrinking as the star fades.
+          const r = s.size * (0.4 + 0.6 * Math.max(s.life, 0));
           ctx.moveTo(s.x, s.y - r);
-          ctx.lineTo(s.x, s.y + r);
-          ctx.stroke();
-          ctx.fillRect(s.x - 1, s.y - 1, 2, 2);
-        } else ctx.fillRect(s.x - 0.8, s.y - 0.8, 1.6, 1.6);
+          ctx.quadraticCurveTo(s.x, s.y, s.x + r, s.y);
+          ctx.quadraticCurveTo(s.x, s.y, s.x, s.y + r);
+          ctx.quadraticCurveTo(s.x, s.y, s.x - r, s.y);
+          ctx.quadraticCurveTo(s.x, s.y, s.x, s.y - r);
+        } else ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+        ctx.fill();
       }
       ctx.globalAlpha = 1;
       frame = sparkles.length ? requestAnimationFrame(draw) : 0;
@@ -112,16 +114,23 @@ export function SparkleCursor() {
       const now = performance.now();
       if (now - last < EVERY_MS) return;
       last = now;
-      sparkles.push({
-        x: e.clientX,
-        y: e.clientY,
-        vx: (Math.random() - 0.5) * 1.2,
-        vy: 0.4 + Math.random() * 0.8,
-        life: 1,
-        size: 4 + Math.random() * 3,
-        colour: COLOURS[Math.floor(Math.random() * COLOURS.length)] ?? "#fff",
-        twinkle: Math.random() * 6,
-      });
+      const colours = document.documentElement.classList.contains("dark")
+        ? COLOURS
+        : COLOURS_LIGHT;
+      for (let i = 0; i < 2; i++) {
+        const star = Math.random() < 0.22;
+        sparkles.push({
+          x: e.clientX + (Math.random() - 0.5) * 10,
+          y: e.clientY + (Math.random() - 0.5) * 10,
+          vx: (Math.random() - 0.5) * 0.7,
+          vy: 0.15 + Math.random() * 0.5,
+          life: 0.7 + Math.random() * 0.3,
+          size: star ? 4.5 + Math.random() * 3 : 0.6 + Math.random() * 0.9,
+          star,
+          colour: colours[Math.floor(Math.random() * colours.length)] ?? "#fff",
+          twinkle: Math.random() * 6,
+        });
+      }
       if (!frame) frame = requestAnimationFrame(draw);
     };
 

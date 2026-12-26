@@ -149,6 +149,14 @@ export function SidebarNav({
         <ProfileSwitcher compact={collapsed} />
       </div>
 
+      {/* Balance Pill (only renders if currency defined) */}
+      <div
+        data-tour="balance"
+        className={`empty:hidden mt-3 ${collapsed ? "flex justify-center" : "px-1"}`}
+      >
+        <BalancePill compact={collapsed} fullWidth={!collapsed} />
+      </div>
+
       {/* Navigation Links */}
       <nav className="flex flex-col mt-4 flex-1 overflow-y-auto overflow-x-hidden">
         {navigationItems.map((item) => {
@@ -180,16 +188,8 @@ export function SidebarNav({
           );
         })}
 
-        {/* Balance Pill (only renders if currency defined) */}
-        <div
-          data-tour="balance"
-          className={`mt-4 ${collapsed ? "flex justify-center" : ""}`}
-        >
-          <BalancePill compact={collapsed} fullWidth={!collapsed} />
-        </div>
-
         {/* Compose Button */}
-        <Link to="/" className="mt-2 pb-2">
+        <Link to="/" className="mt-4 pb-2">
           <Button
             className={`tile-edge ${collapsed ? "w-12 h-12 p-0" : "w-full py-3 text-[0.9375rem]"}`}
             size={collapsed ? "icon" : "lg"}
