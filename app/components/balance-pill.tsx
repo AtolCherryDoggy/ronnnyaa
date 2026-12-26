@@ -4,7 +4,8 @@ import { useShopSummary } from "~/hooks/useShopSummary";
 
 /**
  * The coins in hand and the way to the shop, which has no other link in the
- * menu: without a currency (or before it loads) it still says 상점.
+ * menu: without a currency it says 상점 alone. While it loads, the amount is
+ * left blank, so nothing changes places when it comes.
  */
 export function BalancePill({
   compact = false,
@@ -20,9 +21,10 @@ export function BalancePill({
   const balance = currency
     ? (data?.balances.find((b) => b.currencyId === currency.id)?.amount ?? 0)
     : 0;
+  const shopOnly = !!data && !currency;
   const formatted = balance.toLocaleString("ko-KR");
   const title = currency ? `${formatted} ${currency.name} · 상점` : "상점";
-  const Icon = currency ? Coins : ShoppingBag;
+  const Icon = shopOnly ? ShoppingBag : Coins;
 
   if (compact) {
     return (
@@ -52,13 +54,13 @@ export function BalancePill({
       )}
       <span
         className={
-          currency ? "ml-auto text-[0.8125rem] text-muted-foreground" : ""
+          shopOnly ? "" : "ml-auto text-[0.8125rem] text-muted-foreground"
         }
       >
         상점
       </span>
       <ChevronRight
-        className={`h-3.5 w-3.5 text-muted-foreground ${currency ? "-ml-1" : "ml-auto"}`}
+        className={`h-3.5 w-3.5 text-muted-foreground ${shopOnly ? "ml-auto" : "-ml-1"}`}
       />
     </Link>
   );

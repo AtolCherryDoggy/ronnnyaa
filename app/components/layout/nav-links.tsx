@@ -24,8 +24,6 @@ interface NavItem {
   icon: LucideIcon;
   label: string;
   badge?: number;
-  /** Left out where the right rail shows what the page is for. */
-  narrowOnly?: boolean;
 }
 
 interface NavLinksProps {
@@ -99,13 +97,11 @@ export function NavLinks({
         ]
       : []),
     { tour: "nav-settings", to: "/settings", icon: Settings, label: "설정" },
-    // The morning check-in is only on this page where there is no right rail.
     {
       tour: "nav-events",
       to: "/events",
       icon: PartyPopper,
       label: "이벤트",
-      narrowOnly: true,
     },
     ...(isModerator
       ? [
@@ -139,9 +135,7 @@ export function NavLinks({
         aria-current={active ? "page" : undefined}
         title={item.label}
         onClick={onNavigate}
-        className={`flex items-center rounded-md tracking-tight transition-colors ${shape} ${look} ${
-          item.narrowOnly ? "xl:hidden" : ""
-        }`}
+        className={`flex items-center rounded-md tracking-tight transition-colors ${shape} ${look}`}
       >
         <span className="relative flex">
           <Icon className="h-5 w-5" strokeWidth={1.9} />
