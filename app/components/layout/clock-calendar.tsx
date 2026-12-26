@@ -45,9 +45,7 @@ export function ClockCalendar() {
 
   return (
     <div className="framed p-4">
-      <p
-        className="font-display text-4xl font-bold tabular-nums tracking-tight text-foreground"
-      >
+      <p className="font-display text-4xl font-bold tabular-nums tracking-tight text-foreground">
         {hh}
         <span className="text-primary">:</span>
         {mm}
@@ -79,7 +77,7 @@ export function ClockCalendar() {
                 aria-current={day === today ? "date" : undefined}
                 className={`mx-auto flex h-6 w-6 items-center justify-center ${
                   day === today
-                    ? "bg-primary font-bold text-primary-foreground"
+                    ? "tile-edge-sm bg-primary font-bold text-primary-foreground"
                     : i % 7 === 0
                       ? "text-primary"
                       : "text-foreground"

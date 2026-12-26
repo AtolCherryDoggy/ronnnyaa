@@ -49,8 +49,8 @@ export function SidebarNav({
       (path !== "/" && location.pathname.startsWith(path));
 
     const baseClasses = collapsed
-      ? "flex items-center justify-center p-3 rounded-md transition-colors"
-      : "flex items-center gap-3 px-3 py-2 text-base rounded-md transition-colors w-full";
+      ? "flex items-center justify-center px-3 py-1.5 rounded-md transition-colors"
+      : "flex items-center gap-3 px-3 py-px text-base rounded-md transition-colors w-full";
 
     if (isActive) {
       return `${baseClasses} text-primary-foreground nav-active-block font-bold`;
@@ -162,7 +162,9 @@ export function SidebarNav({
               title={item.label}
             >
               <div className="relative">
-                <Icon className="h-[22px] w-[22px]" strokeWidth={2} />
+                <span className="tile tile-icon">
+                  <Icon strokeWidth={2.1} />
+                </span>
                 {item.badge !== undefined && item.badge > 0 && (
                   <div className="marsh-badge">
                     <span>{item.badge > 99 ? "99+" : item.badge}</span>
@@ -185,9 +187,9 @@ export function SidebarNav({
         </div>
 
         {/* Compose Button */}
-        <Link to="/" className="mt-2">
+        <Link to="/" className="mt-2 pb-2">
           <Button
-            className={`${collapsed ? "w-12 h-12 p-0" : "w-full py-3 text-[15px]"}`}
+            className={`tile-edge ${collapsed ? "w-12 h-12 p-0" : "w-full py-3 text-[15px]"}`}
             size={collapsed ? "icon" : "lg"}
           >
             <PenSquare className={collapsed ? "h-5 w-5" : "h-5 w-5"} />

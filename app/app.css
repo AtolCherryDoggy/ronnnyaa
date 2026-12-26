@@ -345,7 +345,11 @@ button:active,
   .post-body-folded {
     mask-image:
       linear-gradient(#000, #000),
-      linear-gradient(to right, #000 calc(100% - 8em), transparent calc(100% - 5.5em));
+      linear-gradient(
+        to right,
+        #000 calc(100% - 8em),
+        transparent calc(100% - 5.5em)
+      );
     mask-size:
       100% calc(100% - 1lh),
       100% 1lh;
@@ -497,8 +501,7 @@ button.bg-primary:hover {
   background-color: color-mix(in srgb, var(--fill) 90%, transparent);
 }
 
-/* The menu's current page (sidebar-nav, mobile-nav-drawer,
-   mobile-bottom-nav). */
+/* The menu's current page (sidebar-nav, mobile-nav-drawer). */
 a.nav-active-block,
 a.nav-active-block:hover {
   background-color: var(--nav-active);
@@ -900,10 +903,12 @@ textarea,
 /* A softer mood: paper with a faint grain, the photo dimmed at its edges,
    and quotes set in the serif of the titles. */
 .bg-card,
+.bg-table,
 .app-main {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.28 0 0 0 0 0.18 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 .dark .bg-card,
+.dark .bg-table,
 .dark .app-main {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 0.95 0 0 0 0 0.85 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
@@ -1685,4 +1690,373 @@ h2 .profile-badge {
 }
 .profile-on-cover {
   text-shadow: 0 1px 3px rgb(0 0 0 / 0.5);
+}
+
+/* On air (broadcast.tsx). --bar is the height of what stays at the top of
+   the page: on phones LIVE and the scoreboard, elsewhere the scoreboard's
+   strip of sky, lower where the camera's corners would meet the board. */
+:root {
+  --bar: 70px;
+  --ivory: #f4f1e6;
+  --ivory-edge: #dcd6c4;
+  --tile-back: #1f5a45;
+}
+.dark {
+  --ivory: #e9e5d8;
+  --ivory-edge: #cbc5b3;
+  --tile-back: #24664e;
+}
+@media (min-width: 768px) {
+  :root {
+    --bar: 134px;
+  }
+}
+@media (min-width: 1280px) {
+  :root {
+    --bar: 98px;
+  }
+}
+
+/* DSEG7 Classic (keshikan, SIL OFL 1.1; assets/fonts/DSEG-LICENSE.txt). */
+@font-face {
+  font-family: "DSEG7";
+  src: url("./assets/fonts/DSEG7Classic-Bold.woff2") format("woff2");
+  font-display: block;
+}
+
+.camera {
+  position: fixed;
+  inset: 5px;
+  z-index: 45;
+  pointer-events: none;
+  color: #f1efe8;
+}
+.camera > i {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 0 solid currentColor;
+  filter: drop-shadow(0 0 1px rgb(0 0 0 / 0.6));
+}
+.camera > i:nth-child(1) {
+  top: 0;
+  left: 0;
+  border-width: 2px 0 0 2px;
+}
+.camera > i:nth-child(2) {
+  top: 0;
+  right: 0;
+  border-width: 2px 2px 0 0;
+}
+/* Above the phone's bottom menu. */
+.camera > i:nth-child(3) {
+  bottom: calc(env(safe-area-inset-bottom) + 76px);
+  left: 0;
+  border-width: 0 0 2px 2px;
+}
+.camera > i:nth-child(4) {
+  bottom: calc(env(safe-area-inset-bottom) + 76px);
+  right: 0;
+  border-width: 0 2px 2px 0;
+}
+.camera-live,
+.camera-rec {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  line-height: 1;
+}
+.camera-live {
+  top: 7px;
+  left: 12px;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+.camera-live b {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e23b3f;
+  box-shadow: 0 0 10px #e23b3f;
+  animation: on-air 2s ease-in-out infinite;
+}
+@keyframes on-air {
+  50% {
+    opacity: 0.35;
+  }
+}
+.camera-rec {
+  top: 8px;
+  right: 12px;
+  gap: 6px;
+  font-family: "DSEG7", monospace;
+  font-size: 11px;
+}
+.camera-rec em {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  opacity: 0.85;
+}
+.live-strip {
+  position: relative;
+  z-index: 10;
+  height: 30px;
+  background: #0a0b0e;
+}
+@media (min-width: 768px) {
+  .camera {
+    inset: 14px;
+  }
+  .camera > i {
+    width: 46px;
+    height: 46px;
+    border-width: 3px;
+  }
+  .camera > i:nth-child(1) {
+    border-width: 3px 0 0 3px;
+  }
+  .camera > i:nth-child(2) {
+    border-width: 3px 3px 0 0;
+  }
+  .camera > i:nth-child(3) {
+    bottom: 0;
+    border-width: 0 0 3px 3px;
+  }
+  .camera > i:nth-child(4) {
+    bottom: 0;
+    border-width: 0 3px 3px 0;
+  }
+  .camera-live {
+    top: 17px;
+    left: 18px;
+    gap: 8px;
+    font-size: 20px;
+  }
+  .camera-live b {
+    width: 12px;
+    height: 12px;
+  }
+  .camera-rec {
+    top: 19px;
+    right: 18px;
+    gap: 10px;
+    font-size: 15px;
+  }
+  .camera-rec em {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .camera-live b {
+    animation: none;
+  }
+}
+
+/* The scoreboard: seven-segment digits on black, whatever the theme. */
+.board-bar {
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  padding-top: calc(var(--bar) - 80px);
+  clip-path: inset(0 0 calc(100% - var(--bar)) 0);
+}
+.scoreboard {
+  display: flex;
+  height: 40px;
+  background: #0d0f11;
+  border: 0 solid #73797f;
+  border-width: 1.5px 0;
+  color: #efece4;
+}
+.scoreboard > div {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  padding: 0 9px;
+}
+.scoreboard > div + div {
+  border-left: 1.5px solid #3a3f44;
+}
+.scoreboard .tile {
+  width: 20px;
+  height: 23px;
+  margin-bottom: 4px;
+  font-size: 14px;
+}
+.scoreboard [data-team="man"] {
+  --digits: #ff5a52;
+  --ink: #b3262b;
+}
+.scoreboard [data-team="sak"] {
+  --digits: #4fd19a;
+  --ink: #1f5a45;
+}
+.scoreboard [data-team="tong"] {
+  --digits: #f1efe8;
+}
+.scoreboard-digits {
+  position: relative;
+  margin-left: auto;
+  font-family: "DSEG7", monospace;
+  white-space: nowrap;
+  font-size: 17px;
+  line-height: 1;
+  color: var(--digits);
+  text-shadow: 0 0 9px color-mix(in srgb, var(--digits) 55%, transparent);
+}
+/* The segments that are off. */
+.scoreboard-digits::before {
+  content: "8888";
+  position: absolute;
+  top: 0;
+  right: 0;
+  color: rgb(255 255 255 / 0.07);
+  text-shadow: none;
+}
+.scoreboard-name,
+.scoreboard-unit {
+  display: none;
+}
+@media (min-width: 768px) {
+  .scoreboard {
+    height: 62px;
+    border-width: 1.5px;
+    box-shadow: inset 0 0 0 4px #15181b;
+  }
+  .scoreboard > div {
+    gap: 14px;
+    padding: 0 20px;
+  }
+  .scoreboard .tile {
+    width: 30px;
+    height: 38px;
+    margin-bottom: 0;
+    font-size: 20px;
+  }
+  .scoreboard-digits {
+    font-size: 27px;
+  }
+  .scoreboard-name {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .scoreboard-unit {
+    display: block;
+    margin-left: -6px;
+    font-size: 11px;
+    font-weight: 700;
+    opacity: 0.65;
+  }
+}
+
+/* Mahjong tiles: an ivory face on a green back, seen a little from above. */
+.tile {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #c9c2ad;
+  border-radius: 4px;
+  background: linear-gradient(#fffdf6, var(--ivory) 60%);
+  box-shadow:
+    0 2px 0 var(--ivory-edge),
+    0 5px 0 var(--tile-back);
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink, #17191c);
+}
+.dark .tile {
+  background: linear-gradient(#f3f0e4, var(--ivory) 60%);
+}
+/* Around a menu's icon; the current page's is lifted from the hand. */
+.tile-icon {
+  width: 26px;
+  height: 30px;
+  margin: 0 2px 4px 0;
+  transition: transform 0.2s ease-out;
+}
+div:has(> .tile-icon) {
+  display: flex;
+}
+.tile-icon svg {
+  width: 17px;
+  height: 17px;
+}
+a:is(.nav-active-block, .nav-active-tint, [aria-current="page"]) .tile-icon {
+  --ink: #b3262b;
+  transform: translateY(-1px);
+}
+.dark
+  a:is(.nav-active-block, .nav-active-tint, [aria-current="page"])
+  .tile-icon {
+  --ink: #1f5a45;
+}
+.hand .tile-icon {
+  width: 34px;
+  height: 40px;
+  margin: 0 0 6px;
+}
+.hand .tile-icon svg {
+  width: 21px;
+  height: 21px;
+}
+.hand a[aria-current="page"] .tile-icon {
+  transform: translateY(-9px);
+  box-shadow:
+    0 2px 0 var(--ivory-edge),
+    0 6px 0 #b3262b;
+}
+.dark .hand a[aria-current="page"] .tile-icon {
+  box-shadow:
+    0 2px 0 var(--ivory-edge),
+    0 6px 0 #3f8f6e;
+}
+/* A tile's thickness under a button or a day. */
+button.tile-edge {
+  border-radius: 5px;
+  box-shadow:
+    0 2px 0 var(--ivory-edge),
+    0 6px 0 var(--tile-back);
+}
+.tile-edge-sm {
+  border-radius: 3px;
+  box-shadow:
+    0 2px 0 var(--ivory-edge),
+    0 4px 0 var(--tile-back);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tile-icon {
+    transition: none;
+  }
+}
+
+/* A post tagged #작탁: a mahjong table, green felt with a rim. */
+.bg-table {
+  --rim: #1f5a45;
+  background-color: #dbe5df;
+  border: 3px solid var(--rim);
+}
+.dark .bg-table {
+  --rim: #24664e;
+  background-color: #14251f;
+}
+.table-badge {
+  padding: 3px 9px;
+  border-radius: 3px;
+  background: var(--rim);
+  color: #f4f1e6;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
 }

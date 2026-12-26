@@ -4,6 +4,10 @@ import type MarkdownIt from "markdown-it";
 // `#` that starts a word, then letters, digits and underscores.
 const HASHTAG = /(^|\s)#([\p{L}\p{N}_]+)/gu;
 
+/** Whether a post's text carries the tag. */
+export const hasHashtag = (text: string, tag: string) =>
+  [...text.matchAll(HASHTAG)].some((match) => match[2] === tag);
+
 /** Where a tag leads: the search for it. */
 export const hashtagHref = (tag: string) =>
   `/search?q=${encodeURIComponent(`#${tag}`)}`;

@@ -1,4 +1,6 @@
 import { type ReactNode, useRef } from "react";
+import { BackgroundPhoto } from "~/components/background-photo";
+import { CameraFrame, Scoreboard } from "~/components/broadcast";
 import { CampfireHeaderButton } from "~/components/campfire";
 import { CarolRail } from "~/components/carol-player";
 import { EventsRail } from "~/components/events-rail";
@@ -19,6 +21,10 @@ interface MastodonLayoutProps {
   unreadMessageCount: number;
 }
 
+/** The page's columns; the scoreboard lines up with them. */
+const GRID =
+  "md:grid md:grid-cols-[76px_1fr] lg:grid-cols-[260px_1fr] xl:grid-cols-[260px_1fr_230px] md:gap-5 max-w-[1000px] xl:max-w-[1270px] mx-auto md:px-5";
+
 export function MastodonLayout({
   children,
   isAuthenticated,
@@ -36,34 +42,51 @@ export function MastodonLayout({
 
   return (
     <div className="min-h-screen">
-      {/* Mobile Header */}
       {showAuthenticatedLayout && (
-        <header
-          className={`sticky top-0 z-40 bg-card border-b-[1.5px] border-[var(--frame)] px-4 h-14 flex items-center gap-3 md:hidden transition-transform duration-300 ${headerHidden ? "-translate-y-full" : "translate-y-0"}`}
-        >
-          <MobileNavDrawer
-            communityName={communityName}
-            unreadCount={unreadCount}
-            unreadMessageCount={unreadMessageCount}
-          />
-          <h1 className="community-title font-display font-bold text-2xl tracking-tight truncate min-w-0">
-            {communityName || "\u00A0"}
-          </h1>
-          <CampfireHeaderButton />
-        </header>
+        <>
+          <CameraFrame />
+
+          {/* Phones: LIVE, the header (away while scrolling down) and the
+              scoreboard, which stays */}
+          <div className="sticky top-0 z-40 pointer-events-none md:hidden">
+            <div className="live-strip" />
+            <header
+              className={`pointer-events-auto bg-card border-b-[1.5px] border-[var(--frame)] px-4 h-14 flex items-center gap-3 transition-transform duration-300 ${headerHidden ? "-translate-y-full" : "translate-y-0"}`}
+            >
+              <MobileNavDrawer
+                communityName={communityName}
+                unreadCount={unreadCount}
+                unreadMessageCount={unreadMessageCount}
+              />
+              <h1 className="community-title font-display font-bold text-2xl tracking-tight truncate min-w-0">
+                {communityName || "\u00A0"}
+              </h1>
+              <CampfireHeaderButton />
+            </header>
+            <div
+              className={`relative z-10 pointer-events-auto transition-transform duration-300 ${headerHidden ? "-translate-y-14" : "translate-y-0"}`}
+            >
+              <Scoreboard />
+            </div>
+          </div>
+
+          {/* Wider screens: the scoreboard over the column of posts, on a
+              strip of the sky that the page scrolls behind */}
+          <div className="board-bar hidden md:block">
+            <BackgroundPhoto />
+            <div className={GRID}>
+              <div />
+              <Scoreboard />
+            </div>
+          </div>
+        </>
       )}
 
       {/* Responsive grid when authenticated, plain container otherwise */}
-      <div
-        className={
-          showAuthenticatedLayout
-            ? "md:grid md:grid-cols-[76px_1fr] lg:grid-cols-[260px_1fr] xl:grid-cols-[260px_1fr_230px] md:gap-5 max-w-[1000px] xl:max-w-[1270px] mx-auto md:px-5"
-            : ""
-        }
-      >
+      <div className={showAuthenticatedLayout ? GRID : ""}>
         {/* Sidebar: hidden on mobile, sticky on tablet+ */}
         {showAuthenticatedLayout && (
-          <div className="framed hidden md:block sticky top-6 self-start my-6 max-h-[calc(100vh-3rem)] overflow-y-auto overflow-x-hidden">
+          <div className="framed hidden md:block sticky top-[var(--bar)] self-start mt-[var(--bar)] mb-6 max-h-[calc(100vh-var(--bar)-1.5rem)] overflow-y-auto overflow-x-hidden">
             {/* Tablet: collapsed sidebar */}
             <div className="lg:hidden">
               <SidebarNav
@@ -89,7 +112,7 @@ export function MastodonLayout({
           ref={mainRef}
           className={
             showAuthenticatedLayout
-              ? "app-main min-w-0 min-h-screen pb-24 md:pb-0 md:min-h-[calc(100vh-3rem)] md:my-6 bg-background md:framed"
+              ? "app-main min-w-0 min-h-screen pb-24 md:pb-0 md:min-h-[calc(100vh-var(--bar)-1.5rem)] md:mt-[var(--bar)] md:mb-6 bg-background md:framed"
               : "app-main min-h-screen bg-background"
           }
         >
@@ -99,7 +122,7 @@ export function MastodonLayout({
         {/* Wide screens: clock and calendar on the right, the morning
             check-in and the events under them */}
         {showAuthenticatedLayout && (
-          <aside className="hidden xl:block sticky top-6 self-start my-6 max-h-[calc(100vh-3rem)] overflow-y-auto overflow-x-hidden pb-28 rail-scroll">
+          <aside className="hidden xl:block sticky top-[var(--bar)] self-start mt-[var(--bar)] mb-6 max-h-[calc(100vh-var(--bar)-1.5rem)] overflow-y-auto overflow-x-hidden pb-28 rail-scroll">
             <div data-tour="calendar">
               <ClockCalendar />
             </div>

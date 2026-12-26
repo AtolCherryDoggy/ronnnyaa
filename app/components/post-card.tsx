@@ -1,11 +1,5 @@
 import { ChevronDown, ChevronUp } from "lucide-react";
-import {
-  type MouseEvent,
-  memo,
-  useCallback,
-  useMemo,
-  useState,
-} from "react";
+import { type MouseEvent, memo, useCallback, useMemo, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import { toast } from "sonner";
 import { DirectMessageModal } from "~/components/DirectMessageModal";
@@ -13,6 +7,7 @@ import { ReportDialog } from "~/components/ReportDialog";
 import { useAuth } from "~/hooks/useAuth";
 import { useCurrentInstance } from "~/hooks/useCurrentInstance";
 import { useMarkdownWithMentions } from "~/hooks/useMarkdownWithMentions";
+import { hasHashtag } from "~/lib/markdown-hashtags";
 import { errorMessage, mutate } from "~/lib/naru";
 import type { Post, PostCardProps } from "~/types/post";
 import { MessageSender } from "./message-sender";
@@ -271,6 +266,10 @@ export const PostCard = memo(function PostCard({
     return { depth, isReply, cardSize, padding };
   }, [displayDepth, post.depth, post.replies, isContinuation]);
 
+  // A post that opens a game (#작탁) is a mahjong table.
+  const isTable =
+    !isReply && !post.announcement && hasHashtag(post.content, "작탁");
+
   return (
     <div
       className={`${
@@ -278,7 +277,7 @@ export const PostCard = memo(function PostCard({
           ? "bg-announce border-l-4 border-l-butter"
           : isReply
             ? ""
-            : `bg-card ${!hideBorder ? "border-b border-border" : ""}`
+            : `${isTable ? "bg-table" : "bg-card"} ${!hideBorder ? "border-b border-border" : ""}`
       } group/post overflow-hidden ${
         isReply && !isContinuation
           ? `border-l-[3px] ${THREAD_LINE[(depth - 1 + branchIndex) % THREAD_LINE.length]}`
@@ -299,6 +298,7 @@ export const PostCard = memo(function PostCard({
           updatedAt={post.updated_at}
           isAnnouncement={post.announcement}
           isPinned={!!post.pinned_at}
+          isTable={isTable}
           isReply={isReply}
           currentProfileId={currentProfileId}
           isModerator={isModerator}

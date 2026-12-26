@@ -30,6 +30,8 @@ interface PostCardHeaderProps {
   updatedAt?: string | null;
   isAnnouncement?: boolean;
   isPinned?: boolean;
+  /** A mahjong table (#작탁). */
+  isTable?: boolean;
   isReply?: boolean;
   currentProfileId?: string;
   isModerator?: boolean;
@@ -69,6 +71,7 @@ export function PostCardHeader({
   updatedAt,
   isAnnouncement = false,
   isPinned = false,
+  isTable = false,
   isReply = false,
   currentProfileId,
   isModerator = false,
@@ -130,6 +133,7 @@ export function PostCardHeader({
                 <span>공지사항</span>
               </div>
             )}
+            {isTable && <span className="table-badge">작탁</span>}
             {isPinned && (
               <div className="flex items-center gap-1 bg-lilac/40 text-lilac-ink dark:bg-lilac/25 px-2.5 py-0.5 rounded-full text-xs font-semibold">
                 <Pin className="h-3 w-3" />

@@ -58,7 +58,7 @@ export function MobileNavDrawer({
       (path !== "/" && location.pathname.startsWith(path));
 
     const baseClasses =
-      "flex items-center gap-3 px-4 py-2.5 text-base rounded-2xl transition-all duration-200 w-full";
+      "flex items-center gap-3 px-4 py-1 text-base rounded-2xl transition-all duration-200 w-full";
 
     if (isActive) {
       return `${baseClasses} nav-active-tint font-bold shadow-marsh`;
@@ -192,7 +192,9 @@ export function MobileNavDrawer({
                     onClick={() => setOpen(false)}
                   >
                     <div className="relative">
-                      <Icon className="h-[22px] w-[22px]" strokeWidth={2} />
+                      <span className="tile tile-icon">
+                        <Icon strokeWidth={2.1} />
+                      </span>
                       {item.badge !== undefined && item.badge > 0 && (
                         <div className="marsh-badge">
                           <span>{item.badge > 99 ? "99+" : item.badge}</span>

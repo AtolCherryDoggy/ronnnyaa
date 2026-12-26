@@ -19,6 +19,7 @@ import {
   ShoppingBag,
   SquareSlash,
   UserCog,
+  Trophy,
   Users,
   XCircle,
 } from "lucide-react";
@@ -122,6 +123,12 @@ const SECTIONS: {
     icon: Bot,
     title: "봇",
     description: "커뮤의 봇을 관리합니다",
+  },
+  {
+    to: "/admin/scores",
+    icon: Trophy,
+    title: "팀 점수",
+    description: "화면 위 전광판의 팀 점수를 입력합니다",
   },
   {
     to: "/admin/badges",
