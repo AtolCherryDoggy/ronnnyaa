@@ -715,8 +715,8 @@ body:has(.gift-arrival) .snowfall {
   --cut: 8px;
 }
 
-/* Announcements: a Christmas card. Pine green warming into gold toward the
-   bottom right, with snow-white writing, a candy-cane stripe along the top,
+/* Announcements: a card of its own. Pine green warming into gold toward the
+   bottom right, with snow-white writing, a riichi stick along the top,
    a holly-red bar on the left and a gold badge, so they stand apart from
    every other post. The colours inside are
    swapped through the theme's own variables, so the text, links and
@@ -744,7 +744,7 @@ body:has(.gift-arrival) .snowfall {
   --accent: color-mix(in srgb, var(--snow) 12%, transparent);
   --accent-foreground: var(--snow);
   position: relative;
-  padding-top: 6px;
+  padding-top: 12px;
   background: linear-gradient(135deg, var(--pine) 20%, var(--announce-end));
   border-left-color: var(--holly);
   color: var(--foreground);
@@ -782,17 +782,17 @@ body:has(.gift-arrival) .snowfall {
   content: none;
 }
 .bg-announce::before {
+  /* A riichi stick: ivory, with one red dot in the middle. */
   content: "";
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  height: 6px;
-  background: repeating-linear-gradient(
-    -45deg,
-    var(--holly) 0 8px,
-    var(--snow) 8px 16px
-  );
+  height: 12px;
+  background:
+    radial-gradient(circle at center, #b3262b 0 3.5px, transparent 4px),
+    linear-gradient(#f6f3ea, #e6e1d3);
+  border-bottom: 1px solid rgb(0 0 0 / 0.3);
 }
 .announce-badge {
   background: var(--gold);
@@ -800,7 +800,7 @@ body:has(.gift-arrival) .snowfall {
 }
 
 /* In the dark the page itself is pine-dark, so the card turns a dim sunset
-   instead, dark gold into deep rose, with a holly bar and stripe. */
+   instead, dark gold into deep rose, with a holly bar. */
 .dark .bg-announce {
   --snow: #fbefe0;
   --gold: #ffc95c;
@@ -811,13 +811,6 @@ body:has(.gift-arrival) .snowfall {
   --primary-foreground: #4a1418;
   background: linear-gradient(135deg, #4f4318, var(--announce-end));
   border-left-color: var(--holly);
-}
-.dark .bg-announce::before {
-  background: repeating-linear-gradient(
-    -45deg,
-    var(--holly) 0 8px,
-    var(--snow) 8px 16px
-  );
 }
 .dark .announce-badge {
   color: #4a1418;
@@ -858,12 +851,34 @@ textarea,
   caret-color: var(--accent-color);
 }
 
-/* Timeline posts: the block gives a little when pressed (not where something
-   is being written). New posts drop in from above. */
+/* Timeline posts: a bar slides in at the left edge under the pointer, and
+   the block gives a little when pressed (not where something is being
+   written). New posts drop in from above. */
 .timeline-item {
   position: relative;
   animation: timeline-in 0.35s ease-out backwards;
   transition: transform 0.1s ease-out;
+}
+.timeline-item:has([data-post-card])::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: var(--accent-color);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.2s ease-out;
+  pointer-events: none;
+  z-index: 1;
+}
+/* An announcement's left edge is red already: ivory there, as its stick. */
+.timeline-item:has(.bg-announce)::before {
+  background: #f6f3ea;
+}
+@media (hover: hover) {
+  .timeline-item:hover::before {
+    transform: scaleY(1);
+  }
 }
 .timeline-item:active {
   transform: translateY(1px);
@@ -880,6 +895,9 @@ textarea,
 @media (prefers-reduced-motion: reduce) {
   .timeline-item {
     animation: none;
+    transition: none;
+  }
+  .timeline-item:has([data-post-card])::before {
     transition: none;
   }
 }
