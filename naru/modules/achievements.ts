@@ -59,13 +59,6 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
     goals: [30, 90, 180],
   },
   {
-    key: "gifts",
-    name: "시켜줘 너의 명예 산타",
-    condition: "선물 교환식에 선물 내기",
-    unit: "회",
-    goals: [1, 5, 10],
-  },
-  {
     key: "boxes",
     name: "착한 아이에게는 선물을...",
     condition: "랜덤박스 열기",
@@ -151,8 +144,6 @@ export async function progressOf(
        WHERE profile_id = ${profileId} AND currency_id = ${coinId}
          AND kind = 'item_purchase') AS coins_spent,
       (SELECT count(*) FROM attendance WHERE profile_id = ${profileId}) AS check_ins,
-      (SELECT count(*) FROM gift_entries
-       WHERE profile_id = ${profileId} AND submitted_at IS NOT NULL) AS gifts,
       (SELECT count(*) FROM shop_transactions
        WHERE profile_id = ${profileId} AND kind = 'item_consume'
          AND reason = '랜덤박스 열기') AS boxes,

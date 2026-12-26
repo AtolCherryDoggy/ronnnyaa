@@ -1,6 +1,6 @@
 -- Achievements (modules/achievements.ts): each has three tiers, reached
 -- once and kept. Progress is counted from what is already recorded (posts'
--- reactions, coins, check-ins, gifts, boxes, purchases), so nothing here but
+-- reactions, coins, check-ins, boxes, purchases), so nothing here but
 -- the tiers reached. The last tier gives the achievement's badge (its
 -- title), a row of `badges` tied to it by `achievement`.
 CREATE TABLE achievement_tiers (
@@ -21,7 +21,6 @@ INSERT INTO badges (id, name, emoji, description, created_at, updated_at, achiev
   ('01900000-0000-7000-8000-0000000000a3', '큰 손', '🛍️', '업적 「큰 손」 Ⅲ단계', 0, 0, 'coins_spent'),
   ('01900000-0000-7000-8000-0000000000a4', '개근상', '📅', '업적 「개근상」 Ⅲ단계', 0, 0, 'streak'),
   ('01900000-0000-7000-8000-0000000000a5', '베테랑', '🎖️', '업적 「이렇게나 오래됐어」 Ⅲ단계', 0, 0, 'check_ins'),
-  ('01900000-0000-7000-8000-0000000000a6', '명예 산타', '🎅', '업적 「시켜줘 너의 명예 산타」 Ⅲ단계', 0, 0, 'gifts'),
   ('01900000-0000-7000-8000-0000000000a7', '착한 아이', '🎁', '업적 「착한 아이에게는 선물을...」 Ⅲ단계', 0, 0, 'boxes'),
   ('01900000-0000-7000-8000-0000000000a8', '바삭바삭', '🍪', '업적 「쿠키 먹기」 Ⅲ단계', 0, 0, 'cookies');
 

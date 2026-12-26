@@ -10,7 +10,7 @@ test("the first badge is there; the staff give badges, and the first one is feat
   // The first badge, the achievements' titles (0023), the 72 HTTP status
   // code badges (0026) and the Christmas badge (0034) are there.
   assert.equal(admin.badges.find((b) => b.id === FIRST_WEEK).emoji, "🎄");
-  assert.equal(admin.badges.length, 82);
+  assert.equal(admin.badges.length, 81);
   const teapot = admin.badges.find((b) => b.emoji === "[418]");
   assert.equal(teapot.name, "I'm a teapot");
   assert.equal(teapot.description, "418호 방에 살고 있습니다.");

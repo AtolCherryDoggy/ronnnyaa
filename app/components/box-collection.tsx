@@ -295,7 +295,7 @@ export function BoxRevealDialog({
     <Dialog open={!!draw} onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="max-w-sm text-center">
         {draw && (
-          <div className="gift-rise space-y-3 py-2">
+          <div className="card-rise space-y-3 py-2">
             <DialogDescription>{draw.category}</DialogDescription>
             <DialogTitle className="text-2xl">{draw.entry}</DialogTitle>
             <p className="text-sm text-muted-foreground">
