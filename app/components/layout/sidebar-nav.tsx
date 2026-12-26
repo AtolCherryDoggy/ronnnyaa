@@ -1,29 +1,11 @@
-import {
-  Bell,
-  Bookmark,
-  Home,
-  LayoutList,
-  LogOut,
-  Megaphone,
-  MessageCircle,
-  MessagesSquare,
-  PartyPopper,
-  PenSquare,
-  ScrollText,
-  Search,
-  Settings,
-  ShieldCheck,
-  ShoppingBag,
-  User,
-  UserCheck,
-} from "lucide-react";
-import { Link, useLocation } from "react-router";
+import { LogOut, MessagesSquare, PenSquare } from "lucide-react";
+import { Link } from "react-router";
 import { BalancePill } from "~/components/balance-pill";
 import { ProfileSwitcher } from "~/components/profile-switcher";
 import { ThemeToggle } from "~/components/ThemeToggle";
 import { Button } from "~/components/ui/button";
 import { useAuth } from "~/hooks/useAuth";
-import { useCurrentInstance } from "~/hooks/useCurrentInstance";
+import { NavLinks } from "./nav-links";
 
 interface SidebarNavProps {
   communityName: string;
@@ -38,83 +20,7 @@ export function SidebarNav({
   unreadMessageCount,
   collapsed = false,
 }: SidebarNavProps) {
-  const location = useLocation();
-  const { currentProfile, logout } = useAuth();
-  const { isModerator } = useCurrentInstance();
-
-  const getNavLinkClasses = (path: string) => {
-    const isActive =
-      location.pathname === path ||
-      (path === "/" && location.pathname === "/") ||
-      (path !== "/" && location.pathname.startsWith(path));
-
-    const baseClasses = collapsed
-      ? "flex items-center justify-center px-3 py-1.5 rounded-md transition-colors"
-      : "flex items-center gap-3 px-3 py-1 text-base rounded-md transition-colors w-full";
-
-    if (isActive) {
-      return `${baseClasses} text-primary-foreground nav-active-block font-bold`;
-    }
-
-    return `${baseClasses} text-foreground hover:bg-accent`;
-  };
-
-  const navigationItems = [
-    { tour: "nav-home", to: "/", icon: Home, label: "홈" },
-    {
-      tour: "nav-notifications",
-      to: "/notifications",
-      icon: Bell,
-      label: "알림",
-      badge: unreadCount,
-    },
-    {
-      tour: "nav-messages",
-      to: "/messages",
-      icon: MessageCircle,
-      label: "메시지",
-      badge: unreadMessageCount,
-    },
-    {
-      tour: "nav-announcements",
-      to: "/announcements",
-      icon: Megaphone,
-      label: "공지사항",
-    },
-    { tour: "nav-boards", to: "/boards", icon: LayoutList, label: "게시판" },
-    { tour: "nav-shop", to: "/shop", icon: ShoppingBag, label: "상점" },
-    { tour: "nav-uses", to: "/uses", icon: ScrollText, label: "사용 로그" },
-    { tour: "nav-events", to: "/events", icon: PartyPopper, label: "이벤트" },
-    {
-      tour: "nav-bookmarks",
-      to: "/bookmarks",
-      icon: Bookmark,
-      label: "북마크",
-    },
-    { tour: "nav-search", to: "/search", icon: Search, label: "검색" },
-    { tour: "nav-profiles", to: "/profiles", icon: UserCheck, label: "멤버" },
-    ...(currentProfile
-      ? [
-          {
-            tour: "nav-profile",
-            to: `/@${currentProfile.username}`,
-            icon: User,
-            label: "프로필",
-          },
-        ]
-      : []),
-    { tour: "nav-settings", to: "/settings", icon: Settings, label: "설정" },
-    ...(isModerator
-      ? [
-          {
-            tour: "nav-admin",
-            to: "/admin",
-            icon: ShieldCheck,
-            label: "커뮤 관리",
-          },
-        ]
-      : []),
-  ];
+  const { logout } = useAuth();
 
   return (
     <aside
@@ -149,44 +55,22 @@ export function SidebarNav({
         <ProfileSwitcher compact={collapsed} />
       </div>
 
-      {/* Balance Pill (only renders if currency defined) */}
+      {/* Balance Pill (the way to the shop) */}
       <div
         data-tour="balance"
-        className={`empty:hidden mt-3 ${collapsed ? "flex justify-center" : "px-1"}`}
+        className={`mt-3 ${collapsed ? "flex justify-center" : "px-1"}`}
       >
-        <BalancePill compact={collapsed} fullWidth={!collapsed} />
+        <BalancePill compact={collapsed} />
       </div>
 
       {/* Navigation Links */}
       <nav className="flex flex-col mt-4 flex-1 overflow-y-auto overflow-x-hidden">
-        {navigationItems.map((item) => {
-          const Icon = item.icon;
-          return (
-            <Link
-              key={item.to}
-              to={item.to}
-              data-tour={item.tour}
-              className={getNavLinkClasses(item.to)}
-              title={item.label}
-            >
-              <div className="relative">
-                <span className="tile tile-icon">
-                  <Icon strokeWidth={2.1} />
-                </span>
-                {item.badge !== undefined && item.badge > 0 && (
-                  <div className="marsh-badge">
-                    <span>{item.badge > 99 ? "99+" : item.badge}</span>
-                  </div>
-                )}
-              </div>
-              {!collapsed && (
-                <span className="text-[0.9375rem] tracking-tight">
-                  {item.label}
-                </span>
-              )}
-            </Link>
-          );
-        })}
+        <NavLinks
+          unreadCount={unreadCount}
+          unreadMessageCount={unreadMessageCount}
+          collapsed={collapsed}
+          activeClass="nav-active-block text-primary-foreground"
+        />
 
         {/* Compose Button */}
         <Link to="/" className="mt-4 pb-2">

@@ -43,7 +43,6 @@ interface Step {
 const MENU_TARGETS = new Set([
   "profile-switcher",
   "balance",
-  "nav-shop",
   "nav-uses",
   "nav-events",
   "nav-bookmarks",
@@ -166,13 +165,8 @@ const STEPS: Step[] = [
   },
   {
     target: "balance",
-    title: "잔액",
-    body: "지금 가진 코인입니다. 상점에서 아이템을 살 때 씁니다.",
-  },
-  {
-    target: "nav-shop",
-    title: "상점",
-    body: "코인으로 아이템을 사고, 가진 아이템을 확인할 수 있습니다.",
+    title: "코인과 상점",
+    body: "지금 가진 코인입니다. 누르면 상점으로 가서 아이템을 사고, 가진 아이템을 확인할 수 있습니다.",
   },
   {
     target: "nav-uses",

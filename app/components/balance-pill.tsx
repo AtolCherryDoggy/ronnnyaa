@@ -1,24 +1,28 @@
-import { Coins } from "lucide-react";
+import { ChevronRight, Coins, ShoppingBag } from "lucide-react";
 import { Link } from "react-router";
 import { useShopSummary } from "~/hooks/useShopSummary";
 
+/**
+ * The coins in hand and the way to the shop, which has no other link in the
+ * menu: without a currency (or before it loads) it still says 상점.
+ */
 export function BalancePill({
   compact = false,
-  fullWidth = false,
+  onNavigate,
 }: {
   compact?: boolean;
-  fullWidth?: boolean;
+  onNavigate?: () => void;
 }) {
   const { data } = useShopSummary();
-  if (!data || !data.has_currency) return null;
-
-  const currency = data.default_currency ?? data.currencies[0];
-  if (!currency) return null;
-
-  const balance =
-    data.balances.find((b) => b.currencyId === currency.id)?.amount ?? 0;
+  const currency = data?.has_currency
+    ? (data.default_currency ?? data.currencies[0])
+    : undefined;
+  const balance = currency
+    ? (data?.balances.find((b) => b.currencyId === currency.id)?.amount ?? 0)
+    : 0;
   const formatted = balance.toLocaleString("ko-KR");
-  const title = `${formatted} ${currency.name}`;
+  const title = currency ? `${formatted} ${currency.name} · 상점` : "상점";
+  const Icon = currency ? Coins : ShoppingBag;
 
   if (compact) {
     return (
@@ -27,7 +31,7 @@ export function BalancePill({
         title={title}
         className="inline-flex items-center justify-center w-10 h-10 rounded-md border border-border bg-card text-foreground hover:bg-accent transition-colors"
       >
-        <Coins className="h-4 w-4" />
+        <Icon className="h-4 w-4" />
       </Link>
     );
   }
@@ -36,13 +40,26 @@ export function BalancePill({
     <Link
       to="/shop"
       title={title}
-      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-border bg-card text-foreground text-sm font-medium hover:bg-accent transition-colors ${
-        fullWidth ? "w-full justify-center" : ""
-      }`}
+      onClick={onNavigate}
+      className="flex w-full items-center gap-1.5 px-3 py-1.5 rounded-md border border-border bg-card text-foreground text-sm font-medium hover:bg-accent transition-colors"
     >
-      <Coins className="h-4 w-4" />
-      <span className="tabular-nums">{formatted}</span>
-      <span className="text-butter-ink/80">{currency.name}</span>
+      <Icon className="h-4 w-4" />
+      {currency && (
+        <>
+          <span className="tabular-nums">{formatted}</span>
+          <span className="text-butter-ink/80">{currency.name}</span>
+        </>
+      )}
+      <span
+        className={
+          currency ? "ml-auto text-[0.8125rem] text-muted-foreground" : ""
+        }
+      >
+        상점
+      </span>
+      <ChevronRight
+        className={`h-3.5 w-3.5 text-muted-foreground ${currency ? "-ml-1" : "ml-auto"}`}
+      />
     </Link>
   );
 }

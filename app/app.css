@@ -1602,7 +1602,8 @@ h2 .profile-badge {
 .dark .tile {
   background: linear-gradient(#f3f0e4, var(--ivory) 60%);
 }
-/* Around a menu's icon; the current page's is lifted from the hand. */
+/* Around an icon of the phone's bottom menu; the current page's is lifted
+   from the hand. */
 .tile-icon {
   width: 1.5625rem;
   height: 1.75rem;
@@ -1616,12 +1617,10 @@ div:has(> .tile-icon) {
   width: 1.0625rem;
   height: 1.0625rem;
 }
-a:is(.nav-active-block, .nav-active-tint, [aria-current="page"]) .tile-icon {
+.hand a[aria-current="page"] .tile-icon {
   --ink: #b3262b;
 }
-.dark
-  a:is(.nav-active-block, .nav-active-tint, [aria-current="page"])
-  .tile-icon {
+.dark .hand a[aria-current="page"] .tile-icon {
   --ink: #1f5a45;
 }
 /* The phone's bottom menu: wider than the column of posts, on a dark strip
