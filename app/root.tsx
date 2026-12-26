@@ -10,9 +10,7 @@ import {
 } from "react-router";
 import { AppLayout } from "~/components/app-layout";
 import { BackgroundPhoto } from "~/components/background-photo";
-import { Campfire } from "~/components/campfire";
 import { AchievementWatcher } from "~/components/achievements";
-import { CarolDock } from "~/components/carol-player";
 import {
   CommunityOwnerLook,
   CommunityThemeInjector,
@@ -82,8 +80,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Snowfall />
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           {children}
-          <Campfire />
-          <CarolDock />
           <SparkleCursor />
           <Toaster />
           <ScrollRestoration />

@@ -1,11 +1,10 @@
-// Events: the morning check-in, the random box's book, the achievements and
-// the music, a tab each.
+// Events: the morning check-in, the random box's book and the
+// achievements, a tab each.
 import { CalendarCheck, PartyPopper } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router";
 import { AchievementsTab } from "~/components/achievements";
 import { BoxCollectionBook } from "~/components/box-collection";
-import { CarolTab } from "~/components/carol-player";
 import { CheckInButton } from "~/components/events-rail";
 import { LoadingState } from "~/components/shared/LoadingState";
 import { useEventsStatus } from "~/lib/events";
@@ -21,7 +20,7 @@ export default function EventsPage() {
   const { data, isLoading } = useEventsStatus();
   // #collection opens the random box's book.
   const { hash } = useLocation();
-  const [tab, setTab] = useState<"events" | "book" | "achievements" | "music">(
+  const [tab, setTab] = useState<"events" | "book" | "achievements">(
     hash === "#collection" ? "book" : "events",
   );
   useEffect(() => {
@@ -68,20 +67,9 @@ export default function EventsPage() {
         >
           업적
         </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={tab === "music"}
-          className={tab === "music" ? "is-open" : ""}
-          onClick={() => setTab("music")}
-        >
-          음악
-        </button>
       </div>
 
-      {tab === "music" ? (
-        <CarolTab />
-      ) : tab === "achievements" ? (
+      {tab === "achievements" ? (
         <AchievementsTab />
       ) : tab === "book" ? (
         <BoxCollectionBook />

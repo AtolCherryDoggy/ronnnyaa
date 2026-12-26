@@ -67,7 +67,7 @@ export function Scoreboard() {
           <span className="tile" aria-hidden>
             {team.glyph}
           </span>
-          <span className="scoreboard-name">{team.name}</span>
+          <span className="sr-only">{team.name}</span>
           <span className="scoreboard-digits">{team.score}</span>
           <span className="scoreboard-unit" aria-hidden>
             P

@@ -1,8 +1,6 @@
 import { type ReactNode, useRef } from "react";
 import { BackgroundPhoto } from "~/components/background-photo";
 import { CameraFrame, Scoreboard } from "~/components/broadcast";
-import { CampfireHeaderButton } from "~/components/campfire";
-import { CarolRail } from "~/components/carol-player";
 import { EventsRail } from "~/components/events-rail";
 import { OnboardingTour } from "~/components/onboarding-tour";
 import { usePageTransition } from "~/hooks/usePageTransition";
@@ -61,7 +59,6 @@ export function MastodonLayout({
               <h1 className="community-title font-display font-bold text-2xl tracking-tight truncate min-w-0">
                 {communityName || "\u00A0"}
               </h1>
-              <CampfireHeaderButton />
             </header>
             <div
               className={`relative z-10 pointer-events-auto transition-transform duration-300 ${headerHidden ? "-translate-y-14" : "translate-y-0"}`}
@@ -127,7 +124,6 @@ export function MastodonLayout({
               <ClockCalendar />
             </div>
             <EventsRail />
-            <CarolRail />
           </aside>
         )}
       </div>

@@ -4,11 +4,13 @@ import {
   Palette,
   Settings as SettingsIcon,
   ShieldCheck,
+  Sparkles,
   User,
   Users,
 } from "lucide-react";
 import { Link, useNavigate } from "react-router";
 import { replayTour } from "~/components/onboarding-tour";
+import { useSparkleCursor } from "~/components/sparkle-cursor";
 import { Spinner } from "~/components/ui/spinner";
 import { useAuth } from "~/hooks/useAuth";
 import { useCurrentInstance } from "~/hooks/useCurrentInstance";
@@ -16,6 +18,7 @@ import { useCurrentInstance } from "~/hooks/useCurrentInstance";
 export default function Settings() {
   const { user, isLoading: authLoading } = useAuth();
   const navigate = useNavigate();
+  const sparkles = useSparkleCursor();
   const {
     isModerator,
     isOwner,
@@ -157,6 +160,27 @@ export default function Settings() {
                 </div>
                 <p className="text-muted-foreground ml-16">
                   처음 접속했을 때 나온 메뉴 안내를 다시 봅니다
+                </p>
+              </div>
+            </button>
+            {/* Computers only, where the sparkles are. */}
+            <button
+              type="button"
+              aria-pressed={sparkles.on}
+              onClick={() => sparkles.setOn(!sparkles.on)}
+              className="hidden [@media(hover:hover)_and_(pointer:fine)]:block w-full text-left group"
+            >
+              <div className="bg-card rounded-2xl shadow-sm border border-border p-6 transition-all hover:shadow-md hover:border-primary/30">
+                <div className="flex items-center gap-4 mb-3">
+                  <div className="flex-shrink-0 w-12 h-12 bg-primary rounded-lg flex items-center justify-center">
+                    <Sparkles className="h-6 w-6 text-primary-foreground" />
+                  </div>
+                  <h2 className="text-xl font-bold text-foreground">
+                    반짝이 커서 {sparkles.on ? "끄기" : "켜기"}
+                  </h2>
+                </div>
+                <p className="text-muted-foreground ml-16">
+                  마우스를 따라다니는 반짝이를 켜고 끕니다
                 </p>
               </div>
             </button>
