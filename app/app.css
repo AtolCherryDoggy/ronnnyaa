@@ -1367,23 +1367,23 @@ h2 .profile-badge {
 .camera > i:nth-child(1) {
   top: 0;
   left: 0;
-  border-width: 2px 0 0 2px;
+  border-width: 1.5px 0 0 1.5px;
 }
 .camera > i:nth-child(2) {
   top: 0;
   right: 0;
-  border-width: 2px 2px 0 0;
+  border-width: 1.5px 1.5px 0 0;
 }
 /* On phones around the bottom menu (.hand-bar), which leaves them room. */
 .camera > i:nth-child(3) {
   bottom: -2px;
   left: -2px;
-  border-width: 0 0 2px 2px;
+  border-width: 0 0 1.5px 1.5px;
 }
 .camera > i:nth-child(4) {
   bottom: -2px;
   right: -2px;
-  border-width: 0 2px 2px 0;
+  border-width: 0 1.5px 1.5px 0;
 }
 .camera-live,
 .camera-rec {
@@ -1441,23 +1441,23 @@ h2 .profile-badge {
   .camera > i {
     width: 2.875rem;
     height: 2.875rem;
-    border-width: 3px;
+    border-width: 1.5px;
   }
   .camera > i:nth-child(1) {
-    border-width: 3px 0 0 3px;
+    border-width: 1.5px 0 0 1.5px;
   }
   .camera > i:nth-child(2) {
-    border-width: 3px 3px 0 0;
+    border-width: 1.5px 1.5px 0 0;
   }
   .camera > i:nth-child(3) {
     bottom: 0;
     left: 0;
-    border-width: 0 0 3px 3px;
+    border-width: 0 0 1.5px 1.5px;
   }
   .camera > i:nth-child(4) {
     bottom: 0;
     right: 0;
-    border-width: 0 3px 3px 0;
+    border-width: 0 1.5px 1.5px 0;
   }
   .camera-live {
     top: 1.0625rem;

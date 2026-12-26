@@ -240,7 +240,7 @@ const STEPS: Step[] = [
   {
     target: "calendar",
     title: "커뮤 속 시간",
-    body: "커뮤 안의 날짜는 항상 12월 25일입니다. 시간만 흘러갑니다.",
+    body: "오늘 날짜와 지금 시각을 보여 줍니다.",
   },
   // The right rail's stops, on wide screens only (passed over elsewhere).
   {

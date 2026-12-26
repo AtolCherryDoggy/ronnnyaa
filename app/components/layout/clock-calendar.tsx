@@ -22,16 +22,12 @@ function useNow(): Date {
   return now;
 }
 
-/** The in-world date: always Christmas, only the clock moves. */
-const FIXED_MONTH = 11;
-const FIXED_DAY = 25;
-
-/** A small clock and the in-world calendar for the right-hand rail. */
+/** A small clock and the month's calendar for the right-hand rail. */
 export function ClockCalendar() {
   const now = useNow();
   const year = now.getFullYear();
-  const month = FIXED_MONTH;
-  const today = FIXED_DAY;
+  const month = now.getMonth();
+  const today = now.getDate();
   const todayWeekday = new Date(year, month, today).getDay();
   const firstWeekday = new Date(year, month, 1).getDay();
   const daysInMonth = new Date(year, month + 1, 0).getDate();
