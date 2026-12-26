@@ -297,16 +297,11 @@ button:active,
   margin-bottom: 0.35em;
 }
 
-/* The timeline's 홈/게시물 tabs, on the composer's bottom edge: a line in
-   the deep green of the frames (in dark mode the yellow of the posts'
-   times) runs under them, and the active tab's outline rises out of it,
-   open at the bottom into the timeline. */
+/* The timeline's 홈/게시물 tabs, on the composer's bottom edge: a green line
+   (--tab-line, with the colours below) runs under them, and the active
+   tab's outline rises out of it, open at the bottom into the timeline. */
 :root {
-  --tab-line: var(--theme, var(--primary));
   --tab-line-width: 2px;
-}
-.dark {
-  --tab-line: #f2c94c;
 }
 .composer-tabs-line {
   border-bottom: var(--tab-line-width) solid var(--tab-line);
@@ -364,19 +359,29 @@ button:active,
 
 /* ======================================================================
    BLOCKS: three colours and framed blocks.
-   Ground (cream), theme (deep green: text, frames) and one accent (red).
+   Light: marble greys, ink text; dark: ink black. In both, the accent is the
+   red of the mahjong tiles, with small touches of their green.
    No blur and no soft shadows: each block has a thin solid frame and its
-   top right corner cut off. Greys are the theme colour at lower strength.
+   top right corner cut off. 
    ====================================================================== */
 
 :root {
-  --ground: #efe8cb;
-  --ground-raised: #f7f2de;
-  --ground-sunk: #e4dbb4;
-  --theme: #324e44;
-  --theme-soft: #55695f;
-  --accent-color: #c2361a;
-  --frame: var(--theme);
+  --ground: #dfe2e4;
+  --ground-raised: #ebedee;
+  --ground-sunk: #ced3d6;
+  --theme: #17191c;
+  --theme-soft: #50575e;
+  --accent-color: #a81f26;
+  --frame: #5f6870;
+  /* Solid red blocks (buttons, badges) and the pale writing on them. */
+  --fill: var(--accent-color);
+  /* The green touches: the logo, the tabs' line, links in posts. */
+  --green: #1f5a45;
+  --tab-line: var(--green);
+  --link: var(--green);
+  /* The menu's current page: its block, and its tint and text on phones. */
+  --nav-active: var(--fill);
+  --nav-active-text: var(--accent-color);
   --cut: 12px;
 
   --radius: 0.375rem;
@@ -398,7 +403,7 @@ button:active,
   --accent: var(--ground-sunk);
   --accent-foreground: var(--theme);
   --destructive: var(--accent-color);
-  --border: #bfb692;
+  --border: #b0b7bc;
   --input: var(--theme-soft);
   --ring: var(--accent-color);
   --sidebar: var(--ground-raised);
@@ -429,21 +434,28 @@ button:active,
   --masquerade: var(--accent-color);
   --announce-from: var(--ground-raised);
   --announce-to: var(--ground-raised);
-  --logo-gradient: linear-gradient(var(--theme), var(--theme));
-  --badge-gradient: linear-gradient(var(--accent-color), var(--accent-color));
+  --logo-gradient: linear-gradient(var(--green), var(--green));
+  --badge-gradient: linear-gradient(var(--fill), var(--fill));
   --badge-shadow: none;
   --shadow-marsh: none;
   --shadow-marsh-lg: none;
 }
 
 .dark {
-  --ground: #18211d;
-  --ground-raised: #1f2b26;
-  --ground-sunk: #2a3832;
-  --theme: #efe8cb;
-  --theme-soft: #bdb79c;
-  --accent-color: #ec6146;
-  --frame: #8f9984;
+  --ground: #111215;
+  --ground-raised: #1a1c20;
+  --ground-sunk: #2a2d33;
+  --theme: #e7e4de;
+  --theme-soft: #aaadb1;
+  --accent-color: #e8584f;
+  --frame: #73797f;
+  /* Red writing is lightened to read on black; solid blocks keep the red. */
+  --fill: #b3262b;
+  --green: #24664e;
+  --tab-line: #3f8f6e;
+  --link: #74b898;
+  --nav-active: var(--green);
+  --nav-active-text: var(--link);
   --background: var(--ground);
   --foreground: var(--theme);
   --card: var(--ground-raised);
@@ -451,7 +463,7 @@ button:active,
   --popover: var(--ground-raised);
   --popover-foreground: var(--theme);
   --primary: var(--accent-color);
-  --primary-foreground: var(--ground);
+  --primary-foreground: #f0f1ee;
   --secondary: var(--ground-sunk);
   --secondary-foreground: var(--theme);
   --muted: var(--ground-sunk);
@@ -459,8 +471,8 @@ button:active,
   --accent: var(--ground-sunk);
   --accent-foreground: var(--theme);
   --destructive: var(--accent-color);
-  --border: #3d4d45;
-  --input: #6f7a6c;
+  --border: #383c42;
+  --input: #73797f;
   --ring: var(--accent-color);
   --blossom-ink: var(--accent-color);
   --mint-ink: var(--theme);
@@ -471,22 +483,61 @@ button:active,
   --announce-to: var(--ground-raised);
 }
 
+/* Solid red blocks: in the dark, deeper than the red of the writing. */
+.bg-primary {
+  background-color: var(--fill);
+  /* Links inside (one's own message bubble) stay as pale as its text. */
+  --link: var(--primary-foreground);
+}
+.dark .bg-destructive {
+  background-color: var(--fill);
+}
+a.bg-primary:hover,
+button.bg-primary:hover {
+  background-color: color-mix(in srgb, var(--fill) 90%, transparent);
+}
+
+/* The menu's current page (sidebar-nav, mobile-nav-drawer,
+   mobile-bottom-nav). */
+a.nav-active-block,
+a.nav-active-block:hover {
+  background-color: var(--nav-active);
+  border: 1.5px solid var(--frame);
+}
+.nav-active-tint {
+  background-color: color-mix(in srgb, var(--nav-active-text) 14%, transparent);
+  color: var(--nav-active-text);
+}
+
+/* Links in posts: green. */
+.prose {
+  --tw-prose-links: var(--link);
+  --tw-prose-invert-links: var(--link);
+}
+a.mention {
+  color: var(--link);
+}
+a.mention:hover {
+  opacity: 0.8;
+}
+
 body,
 .dark body {
   background: var(--background);
   background-image: none;
 }
 
-/* Background photo behind the windows: a snowy forest at sunset. A fixed
+/* Background photo behind the windows: the night sky over the dome. A fixed
    layer rather than background-attachment: fixed, which mobile Safari
-   ignores. A wash of the ground colour keeps it calm behind the frames.
-   The photo itself is set inline in root.tsx: Naru serves this stylesheet
-   from another host, where a url() written here would not resolve. */
+   ignores. The photo itself is set inline (background-photo.tsx): Naru
+   serves this stylesheet from another host, where a url() written here
+   would not resolve. */
 .bg-photo {
   position: fixed;
   inset: 0;
   z-index: -1;
-  background-color: var(--ground);
+  /* The sky's own black until the photo loads. */
+  background-color: #08080c;
   background-position: center top;
   background-size: cover;
   background-repeat: no-repeat;
@@ -531,9 +582,9 @@ body,
   letter-spacing: 0.2em;
 }
 
-/* #tags in posts (markdown-hashtags.ts): the accent, underlined on hover. */
+/* #tags in posts (markdown-hashtags.ts): the links' green, underlined on hover. */
 .prose a.hashtag {
-  color: var(--primary);
+  color: var(--link);
   font-weight: 600;
   text-decoration: none;
 }
@@ -687,6 +738,8 @@ body:has(.gift-arrival) .snowfall {
   --card: var(--pine-light);
   --background: var(--pine-light);
   --primary: var(--gold);
+  --fill: var(--gold);
+  --link: var(--gold);
   --primary-foreground: var(--pine);
   --accent: color-mix(in srgb, var(--snow) 12%, transparent);
   --accent-foreground: var(--snow);
@@ -848,7 +901,7 @@ textarea,
   background: radial-gradient(
     ellipse at center,
     transparent 55%,
-    rgb(30 22 12 / 0.35) 100%
+    rgb(0 0 0 / 0.3) 100%
   );
 }
 .prose blockquote {
@@ -865,7 +918,8 @@ textarea,
 }
 
 /* Firelight (campfire.tsx): a warm wash over the whole page, glowing from
-   the corner where the fire sits, stronger and flickering once it is lit. */
+   the corner where the fire sits and flickering, only while it is lit: it
+   would tint the colours otherwise. */
 .cozy-filter {
   position: fixed;
   inset: 0;
@@ -879,7 +933,7 @@ textarea,
       transparent 55%
     ), rgb(255 170 90 / 0.18);
   transition: opacity 1.5s ease;
-  opacity: 0.8;
+  opacity: 0;
 }
 .fire-lit .cozy-filter {
   opacity: 1;

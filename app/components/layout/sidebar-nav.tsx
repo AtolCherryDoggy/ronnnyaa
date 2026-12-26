@@ -53,7 +53,7 @@ export function SidebarNav({
       : "flex items-center gap-3 px-3 py-2 text-base rounded-md transition-colors w-full";
 
     if (isActive) {
-      return `${baseClasses} text-primary-foreground bg-primary font-bold`;
+      return `${baseClasses} text-primary-foreground nav-active-block font-bold`;
     }
 
     return `${baseClasses} text-foreground hover:bg-accent`;

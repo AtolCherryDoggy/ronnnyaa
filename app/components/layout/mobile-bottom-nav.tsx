@@ -56,7 +56,7 @@ export function MobileBottomNav({
               aria-label={item.label}
               className={`relative flex items-center justify-center flex-1 h-11 mx-0.5 rounded-full transition-all duration-200 ${
                 active
-                  ? "text-primary bg-primary/12 scale-105"
+                  ? "nav-active-tint scale-105"
                   : "text-muted-foreground hover:text-foreground hover:bg-accent/60"
               }`}
             >

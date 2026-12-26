@@ -61,7 +61,7 @@ export function MobileNavDrawer({
       "flex items-center gap-3 px-4 py-2.5 text-base rounded-2xl transition-all duration-200 w-full";
 
     if (isActive) {
-      return `${baseClasses} text-primary bg-primary/12 font-bold shadow-marsh`;
+      return `${baseClasses} nav-active-tint font-bold shadow-marsh`;
     }
 
     return `${baseClasses} text-foreground/80 hover:text-foreground hover:bg-accent/70`;
