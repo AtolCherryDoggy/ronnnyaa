@@ -1,5 +1,5 @@
-import { getCurrencyByName, grantCurrency } from "../shop.js";
 import { defineCommand, orShopMessage } from "../command-kit.js";
+import { getCurrencyByName, grantCurrency } from "../shop.js";
 export default defineCommand({
     name: "grant",
     description: "소유자 전용. 사용법: /grant <사용자명> <금액> <통화> [사유]",

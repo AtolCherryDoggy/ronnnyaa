@@ -1,7 +1,7 @@
 // Group chats: commung's GET /app/group-chats, /group-chats/:id and its
 // messages. Pages keep them current with subscribe().
 import { actingProfile } from "../modules/access.js";
-import { argsOf, id, iso, limitOf, list as jsonList, offsetOf, optionalId, } from "../modules/core.js";
+import { argsOf, id, iso, list as jsonList, limitOf, offsetOf, optionalId, } from "../modules/core.js";
 import { briefsById, groupChatDetails, groupChatOf, imagesByMessage, membersByChat, reactionsByMessage, requireGroupMember, } from "../modules/messages.js";
 /**
  * The profile's group chats, latest message first, each with its last

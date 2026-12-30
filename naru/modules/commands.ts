@@ -7,7 +7,8 @@
 //
 // Each command is a file in commands/ (see command-kit.ts and
 // docs/commands.md); to add one, write its file and list it here.
-import { syncCommunityBotOwner } from "./ownership.js";
+
+import type { Command, CommandRole, CommandTrigger } from "./command-kit.js";
 import balance from "./commands/balance.js";
 import buy from "./commands/buy.js";
 import choose from "./commands/choose.js";
@@ -18,8 +19,8 @@ import inventory from "./commands/inventory.js";
 import items from "./commands/items.js";
 import roll from "./commands/roll.js";
 import use from "./commands/use.js";
-import type { Command, CommandRole, CommandTrigger } from "./command-kit.js";
 import { type Ctx, type MutationCtx, uuidv7 } from "./core.js";
+import { syncCommunityBotOwner } from "./ownership.js";
 
 export type { CommandTrigger };
 

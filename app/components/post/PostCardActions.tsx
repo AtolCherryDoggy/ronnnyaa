@@ -1,3 +1,4 @@
+import { useQueryClient } from "@tanstack/react-query";
 import { Bookmark, MessageCircle, Pin, SendIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -34,6 +35,7 @@ export function PostCardActions({
   onPinChange,
   onOpenDMModal,
 }: PostCardActionsProps) {
+  const queryClient = useQueryClient();
   const [isBookmarked, setIsBookmarked] = useState(initialBookmarked);
   const [isBookmarkLoading, setIsBookmarkLoading] = useState(false);
   const [isPinned, setIsPinned] = useState(initialPinned);
@@ -51,7 +53,7 @@ export function PostCardActions({
 
   const toggleBookmark = async () => {
     if (!currentProfileId) {
-      toast.error("프로필를 선택해주세요.");
+      toast.error("프로필을 선택해주세요.");
       return;
     }
 
@@ -69,6 +71,7 @@ export function PostCardActions({
         onBookmarkChange(true);
         toast.success("북마크에 추가되었습니다");
       }
+      queryClient.invalidateQueries({ queryKey: ["bookmarks"] });
     } catch (error) {
       toast.error(errorMessage(error, "북마크 처리에 실패했습니다"));
     } finally {

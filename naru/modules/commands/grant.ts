@@ -1,5 +1,5 @@
-import { getCurrencyByName, grantCurrency } from "../shop.js";
 import { defineCommand, orShopMessage } from "../command-kit.js";
+import { getCurrencyByName, grantCurrency } from "../shop.js";
 
 export default defineCommand({
   name: "grant",

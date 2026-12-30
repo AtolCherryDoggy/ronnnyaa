@@ -285,7 +285,7 @@ export async function listFor(ctx: Ctx, profileId: string) {
         })),
         badge: null,
       };
-    const next = at.findIndex((t) => t === undefined);
+    const next = at.indexOf(undefined);
     const badge = badges.get(a.key);
     return {
       key: a.key,

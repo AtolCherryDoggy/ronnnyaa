@@ -140,9 +140,9 @@ export default function Bookmarks() {
             <EmptyMedia variant="icon">
               <Bookmark />
             </EmptyMedia>
-            <EmptyTitle>프로필를 선택해주세요</EmptyTitle>
+            <EmptyTitle>프로필을 선택해주세요</EmptyTitle>
             <EmptyDescription>
-              북마크를 보려면 프로필를 선택해주세요.
+              북마크를 보려면 프로필을 선택해주세요.
             </EmptyDescription>
           </EmptyHeader>
           <Link

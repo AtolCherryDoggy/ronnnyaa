@@ -11,14 +11,13 @@ import {
   argsOf,
   id,
   iso,
-  limitOf,
   list as jsonList,
+  limitOf,
   notFound,
   type QueryCtx,
   type SqlValue,
 } from "../modules/core.js";
 import { imagesById } from "../modules/images.js";
-import { purgeWhere } from "../modules/posts.js";
 import {
   ancestors,
   authorsById,
@@ -37,6 +36,7 @@ import {
   viewerProfile,
   visiblePost,
 } from "../modules/post-data.js";
+import { purgeWhere } from "../modules/posts.js";
 
 const cursorOf = (value: unknown) =>
   typeof value === "string" && value ? value : null;

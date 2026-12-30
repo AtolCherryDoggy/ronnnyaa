@@ -34,6 +34,8 @@ async function call(kind, name, args, headers = {}) {
 /** A browser of its own for `who`, signed in as that member. */
 async function person(who) {
   const context = await browser.newContext();
+  // The first visit's tour would lie over the page.
+  await context.addInitScript(() => localStorage.setItem("commung-tour-seen-v1", "1"));
   if (who) await naru.signIn(context, who);
   const page = await context.newPage();
   page.on("pageerror", (error) => errors.push(`${who}: ${error.message}`));

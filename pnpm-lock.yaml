@@ -65,9 +65,6 @@ importers:
       isbot:
         specifier: ^5
         version: 5.2.2
-      linkify-it:
-        specifier: ^5.0.0
-        version: 5.0.2
       lucide-react:
         specifier: ^0.544.0
         version: 0.544.0(react@19.3.1)

@@ -118,13 +118,7 @@ function TokenDisplay({ token }: { token: string }) {
   );
 }
 
-function CreateBotDialog({
-  slug,
-  onSuccess,
-}: {
-  slug: string;
-  onSuccess: () => void;
-}) {
+function CreateBotDialog({ onSuccess }: { onSuccess: () => void }) {
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
@@ -239,11 +233,9 @@ function CreateBotDialog({
 }
 
 function CreateTokenDialog({
-  slug,
   botId,
   onSuccess,
 }: {
-  slug: string;
   botId: string;
   onSuccess: (token: NewBotToken) => void;
 }) {
@@ -417,7 +409,6 @@ function BotCard({ bot, slug }: { bot: BotData; slug: string }) {
           <div className="flex items-center justify-between">
             <h4 className="text-sm font-medium">API 토큰</h4>
             <CreateTokenDialog
-              slug={slug}
               botId={bot.id}
               onSuccess={(token) => {
                 setNewToken(token);
@@ -572,7 +563,6 @@ function CommunityBots() {
         <div className="flex items-center justify-between">
           <BackToAdmin />
           <CreateBotDialog
-            slug={slug}
             onSuccess={() => {
               queryClient.invalidateQueries({ queryKey: ["bots", slug] });
             }}

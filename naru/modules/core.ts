@@ -1,10 +1,6 @@
 // What every query and mutation shares: IDs, times, argument checks and
 // refusals. Naru runs this in QuickJS: no crypto, Intl or console.
-import type {
-  MutationCtx,
-  QueryCtx,
-  SqlValue,
-} from "@naru-pub/sdk/functions";
+import type { MutationCtx, QueryCtx, SqlValue } from "@naru-pub/sdk/functions";
 import { randomInt } from "./random.js";
 
 export type { MutationCtx, QueryCtx, SqlValue };
@@ -32,8 +28,7 @@ export const iso = (ms: SqlValue | undefined): string | null =>
 /** An ISO string (or milliseconds) from a page, as milliseconds; null if blank. */
 export function msOf(ctx: Ctx, value: unknown, field: string): number | null {
   if (value === null || value === undefined || value === "") return null;
-  const ms =
-    typeof value === "number" ? value : Date.parse(String(value));
+  const ms = typeof value === "number" ? value : Date.parse(String(value));
   if (!Number.isFinite(ms)) invalid(ctx, `${field} 값이 올바르지 않습니다.`);
   return ms;
 }
@@ -69,7 +64,8 @@ export function text(
   if (typeof value !== "string") invalid(ctx, `${field}을(를) 입력해 주세요.`);
   const out = raw ? value : value.trim();
   if (out.length < min) invalid(ctx, `${field}을(를) 입력해 주세요.`);
-  if (out.length > max) invalid(ctx, `${field}은(는) ${max}자 이하여야 합니다.`);
+  if (out.length > max)
+    invalid(ctx, `${field}은(는) ${max}자 이하여야 합니다.`);
   return out;
 }
 
@@ -81,10 +77,12 @@ export function optionalText(
   { max = 10000 } = {},
 ): string | null {
   if (value === null || value === undefined) return null;
-  if (typeof value !== "string") invalid(ctx, `${field} 값이 올바르지 않습니다.`);
+  if (typeof value !== "string")
+    invalid(ctx, `${field} 값이 올바르지 않습니다.`);
   const out = value.trim();
   if (!out) return null;
-  if (out.length > max) invalid(ctx, `${field}은(는) ${max}자 이하여야 합니다.`);
+  if (out.length > max)
+    invalid(ctx, `${field}은(는) ${max}자 이하여야 합니다.`);
   return out;
 }
 

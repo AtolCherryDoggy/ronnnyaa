@@ -1,0 +1,1 @@
+import{t as r,q as s}from"./utils-BRYnaDNf.js";import{u as a}from"./useAuth-DV3M_8aI.js";function m(){const{currentProfile:e}=a(),u=e==null?void 0:e.id;return r({queryKey:["shop-summary",u],queryFn:async()=>u?await s("shop:summary",{profile_id:u}).catch(()=>null):null,enabled:!!u,staleTime:3e4})}export{m as u};

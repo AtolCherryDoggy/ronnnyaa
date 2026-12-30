@@ -1,5 +1,5 @@
-import { listBalances } from "../shop.js";
 import { defineCommand } from "../command-kit.js";
+import { listBalances } from "../shop.js";
 
 export default defineCommand({
   name: "balance",

@@ -101,7 +101,6 @@ export function BoardPostCard({
           profilePictureUrl={post.author.profile_picture?.url}
           name={post.author.name}
           username={post.author.username}
-          profileId={post.author.id}
           size="sm"
         />
         <div className="flex-1 min-w-0">

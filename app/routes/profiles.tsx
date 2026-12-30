@@ -140,9 +140,7 @@ export default function Profiles() {
                   profilePictureUrl={profile.profile_picture_url || undefined}
                   name={profile.name}
                   username={profile.username}
-                  profileId={profile.id}
                   size="md"
-                  showOnlineStatus={true}
                 />
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors truncate">

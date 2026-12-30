@@ -4,7 +4,6 @@ import { NavigationProgress } from "~/components/NavigationProgress";
 import { UnreadCountProvider } from "~/contexts/UnreadCountContext";
 import { useAuth } from "~/hooks/useAuth";
 import { useCurrentInstance } from "~/hooks/useCurrentInstance";
-import { useActivityHeartbeat } from "~/hooks/useOnlineStatus";
 import { usePrefetchRoutes } from "~/hooks/usePrefetchRoutes";
 import { subscribe } from "~/lib/naru";
 
@@ -45,10 +44,9 @@ export function AppLayout({ children }: AppLayoutProps) {
   usePrefetchRoutes();
   const headerRef = useRef<HTMLDivElement>(null);
 
-  // Members only: the acting profile's activity and unread counts, which
+  // Members only: the acting profile's unread counts, which
   // live queries keep current instead of polling.
   const profileId = belongsToCurrentInstance ? currentProfile?.id : undefined;
-  useActivityHeartbeat(profileId);
   const unreadCount = useLiveCount(
     "notifications:unreadCount",
     profileId,

@@ -5,7 +5,6 @@
 // allows ten wrong secrets an hour.
 import { enabledCommands, parseSlashCommand } from "./commands.js";
 import { settingsOf } from "./community.js";
-import { hostWord } from "./random.js";
 import {
   type Ctx,
   denied,
@@ -17,6 +16,7 @@ import {
   type SqlValue,
   uuidv7,
 } from "./core.js";
+import { hostWord } from "./random.js";
 
 const USERNAME_PATTERN = /^[a-zA-Z0-9_]+$/;
 

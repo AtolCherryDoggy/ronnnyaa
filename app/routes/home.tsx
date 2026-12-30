@@ -13,7 +13,6 @@ import {
 } from "~/components/scheduled-posts-list";
 import { EmptyState } from "~/components/shared/EmptyState";
 import { useAuth } from "~/hooks/useAuth";
-import { useCurrentInstance } from "~/hooks/useCurrentInstance";
 import { mutate, subscribe } from "~/lib/naru";
 import { DEMO_POST, useTourDemo } from "~/lib/tour-demo";
 
@@ -86,7 +85,6 @@ export default function Home() {
     consoleUrl,
     currentProfile,
   } = useAuth();
-  const { currentInstance } = useCurrentInstance();
   const showDemo = useTourDemo("post");
   const [tab, setTab] = useState<TimelineTab>(savedTab);
   const changeTab = (next: TimelineTab) => {

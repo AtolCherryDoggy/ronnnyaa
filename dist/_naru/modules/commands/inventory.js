@@ -1,5 +1,5 @@
-import { listInventory } from "../shop.js";
 import { defineCommand } from "../command-kit.js";
+import { listInventory } from "../shop.js";
 export default defineCommand({
     name: "inventory",
     description: "보유 중인 상품 목록을 봅니다.",

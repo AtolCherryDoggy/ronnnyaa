@@ -66,7 +66,7 @@ export default function ProfileSharingSettings() {
 
             <div className="bg-card rounded-2xl shadow-sm border border-border p-8 text-center">
               <h1 className="text-2xl font-bold text-foreground mb-3">
-                프로필를 찾을 수 없습니다
+                프로필을 찾을 수 없습니다
               </h1>
               <p className="text-muted-foreground mb-4">
                 요청하신 프로필이 존재하지 않거나 접근 권한이 없습니다.

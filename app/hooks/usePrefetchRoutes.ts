@@ -8,23 +8,11 @@ import type { Page, Post } from "~/types/post";
 
 const ITEMS_PER_PAGE = 20;
 
-// Prefetches the pages whose first answer is the posts area's; the other
-// areas' pages load on their own.
-function prefetchPosts(qc: QueryClient, profileId: string) {
-  qc.prefetchInfiniteQuery({
-    queryKey: ["posts", profileId],
-    queryFn: () =>
-      query<Page<Post>>("posts:list", {
-        limit: ITEMS_PER_PAGE,
-        profile_id: profileId,
-      }),
-    initialPageParam: undefined as string | undefined,
-  });
-}
-
+// Prefetches the first page of what the menus lead to, under the keys those
+// pages read (the timeline loads its own).
 function prefetchNotifications(qc: QueryClient, profileId: string) {
   qc.prefetchInfiniteQuery({
-    queryKey: ["notifications", profileId],
+    queryKey: ["notifications", profileId, "all"],
     queryFn: () =>
       query("notifications:list", {
         profile_id: profileId,
@@ -57,7 +45,6 @@ function prefetchBookmarks(qc: QueryClient, profileId: string) {
 type PrefetchFn = (qc: QueryClient, profileId: string) => void;
 
 const routePrefetchers: Record<string, PrefetchFn> = {
-  "/": prefetchPosts,
   "/notifications": prefetchNotifications,
   "/announcements": prefetchAnnouncements,
   "/bookmarks": prefetchBookmarks,

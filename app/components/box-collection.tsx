@@ -15,6 +15,7 @@ import {
 } from "~/components/ui/dialog";
 import { useAuth } from "~/hooks/useAuth";
 import { useCurrentInstance } from "~/hooks/useCurrentInstance";
+import { EVENTS_KEY } from "~/lib/events";
 import { errorMessage, mutate, query } from "~/lib/naru";
 
 export interface BoxBook {
@@ -93,7 +94,7 @@ export function useRegisterBox(onDone?: () => void) {
           ? `${result.entry}을(를) 도감에 처음 등록했습니다! ${result.currency} ${result.coins}개를 받았습니다.`
           : `${result.entry}을(를) 도감에 등록했습니다.`,
       );
-      queryClient.invalidateQueries({ queryKey: ["events-status"] });
+      queryClient.invalidateQueries({ queryKey: [EVENTS_KEY] });
       queryClient.invalidateQueries({ queryKey: BOOK_KEY });
       queryClient.invalidateQueries({ queryKey: ["shop-summary"] });
       onDone?.();

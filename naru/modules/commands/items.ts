@@ -1,5 +1,5 @@
-import { listItems } from "../shop.js";
 import { defineCommand } from "../command-kit.js";
+import { listItems } from "../shop.js";
 
 export default defineCommand({
   name: "items",

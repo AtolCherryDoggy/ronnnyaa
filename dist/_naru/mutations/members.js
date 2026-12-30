@@ -1,9 +1,9 @@
 // Members' roles and leaving (commung's membership.service updateMemberRole,
 // removeMember and leaveCommunity).
-import { syncCommunityBotOwner } from "../modules/ownership.js";
 import { requireMembership } from "../modules/access.js";
 import { endMembership, membershipIdOf, revokeSharedProfiles, } from "../modules/admin.js";
 import { argsOf, denied, invalid, iso, notFound, } from "../modules/core.js";
+import { syncCommunityBotOwner } from "../modules/ownership.js";
 async function ownerOnly(ctx, message) {
     const me = await requireMembership(ctx);
     if (me.role !== "owner" && me.role !== "co_owner")

@@ -93,9 +93,7 @@ export function PostEditHistory({ postId }: PostEditHistoryProps) {
                       profilePictureUrl={entry.edited_by.profile_picture_url}
                       name={entry.edited_by.name}
                       username={entry.edited_by.username}
-                      profileId={entry.edited_by.id}
                       size="sm"
-                      showOnlineStatus={false}
                     />
                   </Link>
                   <div>

@@ -461,7 +461,11 @@ export default function Notifications() {
                         <span
                           className={`text-sm truncate ${unread ? "font-semibold text-foreground" : "text-foreground/85"}`}
                         >
-                          {notification.content}
+                          {/* A mention's own text is the post's, shown below. */}
+                          {notification.type === "mention" &&
+                          notification.sender
+                            ? `${notification.sender.name}님이 회원님을 언급했습니다`
+                            : notification.content}
                         </span>
                         <span className="text-xs text-muted-foreground flex-shrink-0">
                           {formatTime(notification.created_at)}

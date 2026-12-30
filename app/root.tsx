@@ -26,11 +26,11 @@ import "./app.css";
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
-      staleTime: 1000 * 60 * 5, // 5 minutes - data considered fresh for 5 minutes
+      staleTime: 5_000, // Long enough that parts of one page share an answer
       gcTime: 1000 * 60 * 30, // 30 minutes - keep unused data in cache for 30 minutes
       retry: false,
       refetchOnWindowFocus: false, // Don't refetch on window focus to reduce network requests
-      refetchOnMount: false, // Don't refetch on component mount if data is fresh
+      refetchOnMount: true, // A page opened again shows what is new since
     },
   },
 });

@@ -1,5 +1,5 @@
+import { defineCommand, itemNotFound, orShopMessage } from "../command-kit.js";
 import { getItemByName, purchaseItem } from "../shop.js";
-import { defineCommand, orShopMessage, itemNotFound } from "../command-kit.js";
 
 export default defineCommand({
   name: "buy",

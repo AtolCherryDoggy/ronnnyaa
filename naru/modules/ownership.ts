@@ -1,12 +1,13 @@
 // The profiles area's checks: usernames, and the profiles a member owns
 // (commung's canManageProfile), refused with commung's own messages.
+
+import type { ErrorCode } from "@naru-pub/sdk/functions";
 import {
   type Membership,
   type ProfileRow,
   requireMembership,
 } from "./access.js";
-import type { ErrorCode } from "@naru-pub/sdk/functions";
-import { type Ctx, type MutationCtx, id, invalid } from "./core.js";
+import { type Ctx, id, invalid, type MutationCtx } from "./core.js";
 
 /** A username as commung's usernameSchema took it: 1–50 of [a-zA-Z0-9_], lowercased. */
 export function usernameOf(ctx: Ctx, value: unknown): string {

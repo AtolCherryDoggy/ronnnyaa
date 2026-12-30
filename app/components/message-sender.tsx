@@ -57,7 +57,7 @@ export function MessageSender({
       scheduled_at?: string;
     }) => {
       if (!currentProfile) {
-        toast.error("프로필를 선택해주세요.");
+        toast.error("프로필을 선택해주세요.");
         return;
       }
 

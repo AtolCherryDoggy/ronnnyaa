@@ -6,7 +6,8 @@ export const PROFILE_COLUMNS = `p.id, p.name, p.username, p.bio, p.is_primary,
   p.activated_at, p.created_at, p.updated_at, p.muted_at,
   p.online_status_visible, pic.url AS profile_picture_url`;
 /** Joins the picture's image for `PROFILE_COLUMNS`. */
-export const PROFILE_PICTURE_JOIN = "LEFT JOIN images pic ON pic.id = p.picture_id";
+export const PROFILE_PICTURE_JOIN =
+  "LEFT JOIN images pic ON pic.id = p.picture_id";
 
 export interface ProfileJsonRow {
   id: string;

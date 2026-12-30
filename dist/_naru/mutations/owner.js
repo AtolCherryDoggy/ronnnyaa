@@ -1,11 +1,11 @@
 // What only the site's owner does, signed in as the owner (`admin` handle):
 // opening the community and claiming its owner membership. Everything else
 // the community's owner does as a member whose role is `owner`.
-import { syncCommunityBotOwner } from "../modules/ownership.js";
 import { requireSiteOwner } from "../modules/access.js";
 import { settingsValuesOf, writeSettings } from "../modules/admin.js";
 import { settingsJson, settingsOf } from "../modules/community.js";
 import { argsOf, invalid, optionalText, text, uuidv7, } from "../modules/core.js";
+import { syncCommunityBotOwner } from "../modules/ownership.js";
 /**
  * Opens the community once (commung's create): its name and dates, and any
  * other settings the community settings page writes.

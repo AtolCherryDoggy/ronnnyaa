@@ -1,8 +1,8 @@
 // The community's settings and links (commung's console community detail,
 // settings and links routes).
 import { requireOwner, requireSiteOwner } from "../modules/access.js";
-import { settingsJson, settingsOf } from "../modules/community.js";
 import { linkJson } from "../modules/admin.js";
+import { settingsJson, settingsOf } from "../modules/community.js";
 /** The settings as the owner's settings page reads them. */
 export async function settings(ctx) {
     await requireOwner(ctx);

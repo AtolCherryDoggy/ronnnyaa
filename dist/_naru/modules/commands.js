@@ -7,7 +7,6 @@
 //
 // Each command is a file in commands/ (see command-kit.ts and
 // docs/commands.md); to add one, write its file and list it here.
-import { syncCommunityBotOwner } from "./ownership.js";
 import balance from "./commands/balance.js";
 import buy from "./commands/buy.js";
 import choose from "./commands/choose.js";
@@ -19,6 +18,7 @@ import items from "./commands/items.js";
 import roll from "./commands/roll.js";
 import use from "./commands/use.js";
 import { uuidv7 } from "./core.js";
+import { syncCommunityBotOwner } from "./ownership.js";
 /** The built-in commands, in the order the composer suggests them and /help lists them. */
 export const BUILTIN_COMMANDS = [
     roll,

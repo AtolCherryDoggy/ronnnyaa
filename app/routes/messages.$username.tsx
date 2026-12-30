@@ -73,7 +73,7 @@ export default function MessageConversation() {
         ? "사용자를 찾을 수 없습니다"
         : errorMessage(thread.error, "메시지를 불러올 수 없습니다")
       : !authLoading && isAuthenticated && !currentProfile
-        ? "프로필를 선택해주세요"
+        ? "프로필을 선택해주세요"
         : "";
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const messagesContainerRef = useRef<HTMLDivElement>(null);

@@ -5,8 +5,8 @@
 // allows ten wrong secrets an hour.
 import { enabledCommands, parseSlashCommand } from "./commands.js";
 import { settingsOf } from "./community.js";
-import { hostWord } from "./random.js";
 import { denied, invalid, iso, list, notFound, uuidv7, } from "./core.js";
+import { hostWord } from "./random.js";
 const USERNAME_PATTERN = /^[a-zA-Z0-9_]+$/;
 /** A bot as the console's API answered it (its row, camelCase). */
 export const botJson = (row) => ({

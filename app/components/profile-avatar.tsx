@@ -1,5 +1,4 @@
 import { User } from "lucide-react";
-import { useProfileOnlineStatus } from "~/hooks/useOnlineStatus";
 import { getGradientForUser } from "~/lib/gradient-utils";
 import { cn } from "~/lib/utils";
 
@@ -7,10 +6,8 @@ interface ProfileAvatarProps {
   profilePictureUrl?: string | null;
   name: string;
   username?: string;
-  profileId?: string;
   size?: "sm" | "md" | "lg" | "xl";
   className?: string;
-  showOnlineStatus?: boolean;
 }
 
 const sizeClasses = {
@@ -27,32 +24,17 @@ const iconSizeClasses = {
   xl: "h-10 w-10",
 };
 
-const onlineIndicatorSizeClasses = {
-  sm: "w-2 h-2 border",
-  md: "w-2.5 h-2.5 border",
-  lg: "w-3 h-3 border-2",
-  xl: "w-4 h-4 border-2",
-};
-
 export function ProfileAvatar({
   profilePictureUrl,
   name,
   username,
-  profileId,
   size = "lg",
   className,
-  showOnlineStatus = false,
 }: ProfileAvatarProps) {
   const gradient = getGradientForUser(username, name);
   const baseClasses = `bg-gradient-to-br ${gradient} rounded-[28%] flex items-center justify-center overflow-hidden`;
   const sizeClass = sizeClasses[size];
   const iconSizeClass = iconSizeClasses[size];
-  const onlineIndicatorSizeClass = onlineIndicatorSizeClasses[size];
-
-  // const isOnline = useProfileOnlineStatus(
-  //   showOnlineStatus ? profileId : undefined,
-  // );
-  const isOnline = false;
 
   return (
     <div className="relative inline-block">
@@ -69,15 +51,6 @@ export function ProfileAvatar({
           <User className={cn(iconSizeClass, "text-white")} />
         )}
       </div>
-      {showOnlineStatus && isOnline && (
-        <div
-          className={cn(
-            "absolute bottom-0 right-0 rounded-full bg-online border-2 border-background",
-            onlineIndicatorSizeClass,
-          )}
-          title="온라인"
-        />
-      )}
     </div>
   );
 }

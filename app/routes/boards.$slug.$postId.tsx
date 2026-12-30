@@ -267,7 +267,6 @@ export default function BoardPostDetail() {
               profilePictureUrl={reply.author.profile_picture?.url}
               name={reply.author.name}
               username={reply.author.username}
-              profileId={reply.author.id}
               size="sm"
             />
             <div className="flex-1 min-w-0">
@@ -360,7 +359,6 @@ export default function BoardPostDetail() {
                   profilePictureUrl={post.author.profile_picture?.url}
                   name={post.author.name}
                   username={post.author.username}
-                  profileId={post.author.id}
                   size="md"
                 />
                 <div className="min-w-0">
@@ -450,7 +448,6 @@ export default function BoardPostDetail() {
                   profilePictureUrl={currentProfile?.profile_picture_url}
                   name={currentProfile?.name ?? ""}
                   username={currentProfile?.username}
-                  profileId={currentProfile?.id}
                   size="sm"
                 />
                 <div className="flex-1">

@@ -194,7 +194,7 @@ export const PostCard = memo(function PostCard({
     const profileIdToUse = currentProfileId;
 
     if (!profileIdToUse) {
-      toast.error("프로필를 선택해주세요.");
+      toast.error("프로필을 선택해주세요.");
       return;
     }
 

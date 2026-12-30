@@ -3,7 +3,7 @@
 import { actingProfile, membersOfProfiles } from "../modules/access.js";
 import { argsOf, denied, id, ids, invalid, iso, list, notFound, text, uuidv7, } from "../modules/core.js";
 import { imageJson, ownImages } from "../modules/images.js";
-import { attachImages, blockedWith, briefOfProfile, clip, contentOf, DELETE_FOR_ALL_WINDOW_MS, deleteModeOf, emojiOf, imageIdsOf, groupChatDetails, groupChatOf, pushBody, requireGroupMember, requireLiveProfiles, requireSomething, } from "../modules/messages.js";
+import { attachImages, blockedWith, briefOfProfile, clip, contentOf, DELETE_FOR_ALL_WINDOW_MS, deleteModeOf, emojiOf, groupChatDetails, groupChatOf, imageIdsOf, pushBody, requireGroupMember, requireLiveProfiles, requireSomething, } from "../modules/messages.js";
 const nameOf = (ctx, value) => text(ctx, value, "그룹 이름", { max: 100 });
 /** Refuses inviting profiles whose members blocked, or were blocked by, the caller. */
 async function requireNotBlocked(ctx, member, profileIds) {

@@ -2,7 +2,7 @@
 // boards, their posts and replies; staff list them for management.
 import { actingProfile, requireMembership, requireStaff, } from "../modules/access.js";
 import { boardById, boardBySlug, boardJson, boardPost, commentsDisabled, POST_SELECT, postJson, postNotFound, REPLY_SELECT, replyTree, } from "../modules/boards.js";
-import { argsOf, id, iso, limitOf, list as jsonList, optionalId, } from "../modules/core.js";
+import { argsOf, id, iso, list as jsonList, limitOf, optionalId, } from "../modules/core.js";
 /** The community's boards, oldest first (GET /boards). */
 export async function list(ctx) {
     await requireMembership(ctx);

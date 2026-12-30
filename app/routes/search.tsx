@@ -94,11 +94,7 @@ export default function SearchPage() {
     isLoading: authLoading,
     consoleUrl,
   } = useAuth();
-  const {
-    currentInstance,
-    isOwner: isCommunityOwner,
-    isModerator,
-  } = useCurrentInstance();
+  const { isOwner: isCommunityOwner, isModerator } = useCurrentInstance();
   const POSTS_PER_PAGE = 20;
 
   // Get query from URL or empty string

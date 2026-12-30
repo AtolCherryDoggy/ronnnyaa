@@ -1,8 +1,8 @@
 // Registering an upload as an image: the page uploads to Naru Media
 // (member.media.upload), measures it, and names it here before using it.
 import { memberId } from "../modules/access.js";
-import { argsOf, invalid, text } from "../modules/core.js";
 import type { MutationCtx } from "../modules/core.js";
+import { argsOf, invalid, text } from "../modules/core.js";
 import { type ImageRow, imageJson } from "../modules/images.js";
 
 export async function register(ctx: MutationCtx, args: unknown) {

@@ -1,0 +1,1 @@
+import{t as s,q as u}from"./utils-BRYnaDNf.js";const t=["profiles"];function i(e=!0){return s({queryKey:t,queryFn:()=>u("profiles:list"),enabled:e})}function a(){const{data:e,isLoading:r,refetch:o}=i();return{profiles:e??[],loading:r,refetch:o}}export{a,i as u};

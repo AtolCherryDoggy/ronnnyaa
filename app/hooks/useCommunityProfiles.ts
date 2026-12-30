@@ -21,7 +21,6 @@ export function useCommunityProfilesQuery(enabled = true) {
   return useQuery({
     queryKey: COMMUNITY_PROFILES_KEY,
     queryFn: () => query<CommunityProfile[]>("profiles:list"),
-    staleTime: 30000,
     enabled,
   });
 }

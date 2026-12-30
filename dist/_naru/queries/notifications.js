@@ -1,8 +1,8 @@
 // A profile's notifications: commung's GET /app/notifications and
 // /notifications/unread-count.
-import { argsOf, iso, limitOf, list as jsonList, } from "../modules/core.js";
-import { recipientProfile } from "../modules/post-notifications.js";
+import { argsOf, iso, list as jsonList, limitOf, } from "../modules/core.js";
 import { authorsById } from "../modules/post-data.js";
+import { recipientProfile } from "../modules/post-notifications.js";
 /** Notification types about the use log (migration 0014). */
 const USE_TYPES = ["gift", "use_approved", "use_request"];
 /**

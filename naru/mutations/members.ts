@@ -1,6 +1,6 @@
 // Members' roles and leaving (commung's membership.service updateMemberRole,
 // removeMember and leaveCommunity).
-import { syncCommunityBotOwner } from "../modules/ownership.js";
+
 import { requireMembership } from "../modules/access.js";
 import {
   endMembership,
@@ -15,6 +15,7 @@ import {
   type MutationCtx,
   notFound,
 } from "../modules/core.js";
+import { syncCommunityBotOwner } from "../modules/ownership.js";
 
 async function ownerOnly(ctx: MutationCtx, message: string) {
   const me = await requireMembership(ctx);

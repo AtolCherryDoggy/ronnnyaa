@@ -1,5 +1,5 @@
+import { defineCommand, itemNotFound, orShopMessage } from "../command-kit.js";
 import { getItemByName, purchaseItem } from "../shop.js";
-import { defineCommand, orShopMessage, itemNotFound } from "../command-kit.js";
 export default defineCommand({
     name: "buy",
     description: "상품을 구매합니다. 사용법: /buy <상품 이름>",
