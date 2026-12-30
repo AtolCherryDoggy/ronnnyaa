@@ -63,7 +63,7 @@ const MENU_TARGETS = new Set([
 const STEPS: Step[] = [
   {
     page: "/",
-    title: "어서 오세요! 🎄",
+    title: "어서 오세요!",
     body: "커뮤에서 쓰는 메뉴를 하나씩 짚어 드리겠습니다. '건너뛰기'로 닫을 수 있습니다.",
   },
   {
@@ -255,14 +255,12 @@ const STEPS: Step[] = [
   },
 ];
 
-/** The first element for `target` that is shown, inside `scope` when given. */
+/** The first element for `target` that is shown, inside `scope` (or it) when given. */
 function findTarget(target: string, scope?: string): HTMLElement | null {
-  const root = scope
-    ? document.querySelector(`[data-tour-scope="${scope}"]`)
-    : document;
-  if (!root) return null;
-  for (const el of root.querySelectorAll<HTMLElement>(
-    `[data-tour="${target}"]`,
+  const here = `[data-tour="${target}"]`;
+  const area = scope && `[data-tour-scope="${scope}"]`;
+  for (const el of document.querySelectorAll<HTMLElement>(
+    area ? `${area} ${here}, ${area}${here}` : here,
   )) {
     const rect = el.getBoundingClientRect();
     if (rect.width > 0 && rect.height > 0) return el;
